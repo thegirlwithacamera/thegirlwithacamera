@@ -99,11 +99,12 @@ async function creerConteneurs(env, p) {
   }
   // carrousel : d'abord un conteneur par photo ou video
   const enfants = [];
-  for (const cle of medias) {
+  for (const [i, cle] of medias.entries()) {
     const corps = estVideo(cle)
       ? { media_type: "VIDEO", video_url: url(cle), is_carousel_item: true }
       : { image_url: url(cle), is_carousel_item: true };
-    if (etiquettes.length && !estVideo(cle)) corps.user_tags = etiquettes;
+    // Comme Sandrine : les comptes identifies sur la derniere photo seulement.
+    if (etiquettes.length && i === medias.length - 1 && !estVideo(cle)) corps.user_tags = etiquettes;
     enfants.push((await meta(env, `${ig}/media`, corps)).id);
   }
   return { statut: "enfants", enfants: JSON.stringify(enfants) };
