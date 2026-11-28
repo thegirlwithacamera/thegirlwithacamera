@@ -79,7 +79,7 @@ export const DONNEES = {
   },
   pitchs: [
     { titre: "Kyoto by the Sea", pour: "Tourism board", video: "umi_no_kyoto.mp4", duree: "13 s",
-      texte: "Hook “Kyoto has a sea. Most people never see it.”, then Ine's boathouses, the train driver, the Kyoto by the Sea train, the station, and a white end card: “A proposal for Kyoto by the Sea”. No logo. No music yet: pick the sound when you send it.",
+      texte: "Hook “Kyoto has a sea. Most people never see it.”, then Ine's boathouses, the train driver, the Kyoto by the Sea train, the station, and a white end card: “A proposal for Kyoto by the Sea”. No logo. Music: Snowfall by Asher Fulero, from the YouTube Audio Library (free, no attribution needed).",
       statut: "Draft" },
   ],
   idees: ["Hotel: “from 5 a.m. to breakfast” (needs hotel footage)", "Camera: “one camera, one trip” with settings", "Bag: “what I carry at 5 a.m.”"],
