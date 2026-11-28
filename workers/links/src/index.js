@@ -13,6 +13,7 @@
 // La cle de lecture est un secret du Worker (STATS_KEY), jamais dans le code.
 
 import { corriger, depot, kit, lire, noter, page as pageInsta } from "./insta.js";
+import { POLICES, BASE, entete } from "./theme.js";
 
 const LINKS = new Set([
   "collabs",
@@ -119,8 +120,8 @@ function table(title, rows) {
         .join("")
     : `<tr><td colspan="5" class="empty">Aucun clic pour l'instant.</td></tr>`;
   return (
-    `<h2>${esc(title)}</h2><table><thead><tr><th></th><th>Aujourd'hui</th><th>7 jours</th><th>30 jours</th><th>Total</th></tr></thead>` +
-    `<tbody>${body}</tbody></table>`
+    `<h2>${esc(title)}</h2><div class="bloc"><table><thead><tr><th></th><th>Aujourd'hui</th><th>7 jours</th><th>30 jours</th><th>Total</th></tr></thead>` +
+    `<tbody>${body}</tbody></table></div>`
   );
 }
 
@@ -138,7 +139,7 @@ function sum(rows, keyOf, nameOf) {
   return [...map.values()].sort((a, b) => b.d30 - a.d30 || b.total - a.total);
 }
 
-function page(rows) {
+function page(rows, cle) {
   const byLink = sum(rows, (r) => r.link, (k) => LABELS[k] || k);
   const bySource = sum(
     rows,
@@ -149,20 +150,21 @@ function page(rows) {
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>Clics de la page lien en bio</title>
+${POLICES}
 <style>
-body{margin:0;padding:28px 18px 60px;background:#fff;color:#111;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Inter",sans-serif}
-main{max-width:640px;margin:0 auto}
-h1{font:italic 30px/1.2 "EB Garamond",Georgia,serif;margin:0 0 4px}
-p.sub{color:#666;margin:0 0 28px;font-size:13px}
-h2{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#666;font-weight:500;margin:34px 0 10px}
+${BASE}
+p.sub{color:var(--muted);margin:-14px 0 8px;font-size:13.5px;max-width:52ch}
+.bloc{background:var(--matcha-soft);border-radius:20px;padding:8px 18px 10px}
 table{width:100%;border-collapse:collapse}
-th{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#888;font-weight:500;text-align:right;padding:6px 0 6px 10px}
-td{padding:11px 0 11px 10px;border-top:1px solid #e6e6e6;text-align:right;font-variant-numeric:tabular-nums}
-td.name{text-align:left;padding-left:0;position:relative}
-td.empty{text-align:left;color:#888;padding-left:0}
-.bar{position:absolute;left:0;bottom:4px;height:2px;background:#b02c1e}
+th{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;text-align:right;padding:10px 0 8px 10px}
+td{padding:12px 0 12px 10px;border-top:1px solid var(--matcha-mid);text-align:right;font-variant-numeric:tabular-nums}
+td:nth-child(4){color:var(--fraise-deep);font-weight:600}
+td.name{text-align:left;padding-left:0;position:relative;font-weight:500}
+td.empty{text-align:left;color:var(--muted);font-style:italic;padding-left:0}
+.bar{position:absolute;left:0;bottom:5px;height:3px;border-radius:3px;background:var(--fraise)}
+@media(max-width:520px){th,td{padding-left:6px;font-size:13px}}
 </style></head><body><main>
-<h1>Clics de la page lien en bio</h1>
+${entete("Clics du <em>lien en bio</em>", "clics", cle)}
 <p class="sub">Mis à jour à chaque ouverture de cette page. Aucune donnée sur les visiteurs, seulement le nombre de clics par lien.</p>
 ${table("Par lien", byLink)}
 ${table("D'où viennent les clics", bySource)}
@@ -194,7 +196,7 @@ export default {
       if (url.pathname === "/stats.json") {
         return Response.json(rows, { headers: { "cache-control": "no-store" } });
       }
-      return new Response(page(rows), {
+      return new Response(page(rows, url.searchParams.get("key")), {
         headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
       });
     }

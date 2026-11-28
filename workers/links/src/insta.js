@@ -1,3 +1,4 @@
+import { POLICES, BASE, entete } from "./theme.js";
 // Tableau de bord Instagram (prive).
 //
 // Les chiffres sont releves sur le Mac de Sandrine par
@@ -129,74 +130,66 @@ export function page(tout, cle) {
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <title>Mes chiffres Instagram</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+${POLICES}
 <style>
-*{box-sizing:border-box}
-body{margin:0;padding:26px 16px 70px;background:#fff;color:#111;font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,sans-serif}
-main{max-width:720px;margin:0 auto}
-a{color:inherit}
-.sur{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#777}
-h1{font:italic 34px/1.15 "EB Garamond",Georgia,serif;margin:6px 0 2px;font-weight:400}
-.maj{color:#777;font-size:12px;margin:0 0 6px}
-.nav{display:flex;gap:18px;font-size:12px;margin:0 0 26px}
-.nav a{color:#777}
-h2{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#777;font-weight:500;margin:38px 0 12px}
-.grand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
-.grand b{font:400 54px/1 "EB Garamond",Georgia,serif}
-.grand span{color:#555}
-.plus{color:#1c6b3a}.moins{color:#b02c1e}
-.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#e6e6e6;border:1px solid #e6e6e6}
-.case{background:#fff;padding:14px 12px}
-.case b{display:block;font:400 26px/1.1 "EB Garamond",Georgia,serif}
-.case span{font-size:11px;color:#777}
-svg.courbe{display:block;width:100%;height:90px;margin-top:10px}
-.legende{display:flex;justify-content:space-between;font-size:11px;color:#777;margin-top:4px}
-.onglets,.choix{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
-button{font:inherit;font-size:12px;border:1px solid #d9d9d9;background:#fff;color:#111;padding:8px 12px;min-height:38px;cursor:pointer;border-radius:0}
-button.on{background:#111;color:#fff;border-color:#111}
-.choix button{border:none;padding:6px 8px;min-height:32px;color:#777}
-.choix button.on{background:none;color:#111;text-decoration:underline;text-underline-offset:4px}
-.resume{color:#555;margin:6px 0 14px}
-.ligne{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:12px 0;border-top:1px solid #e6e6e6;text-decoration:none}
-.ligne img,.ligne .vide{width:52px;height:69px;object-fit:cover;background:#f1f1f1;display:block}
-.texte{display:block;font:17px/1.25 "EB Garamond",Georgia,serif;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.meta{font-size:11px;color:#777;margin:2px 0 6px}
-.badge{display:inline-block;background:#b02c1e;color:#fff;font-size:10px;letter-spacing:.06em;padding:1px 6px;margin-left:6px}
-.chiffres{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#555;font-variant-numeric:tabular-nums}
-.chiffres b{color:#111;font-weight:500}
-.chiffres .tri b{color:#b02c1e}
-.vide-msg{color:#777;padding:16px 0;border-top:1px solid #e6e6e6}
-.corr{display:inline-block;font-size:10px;letter-spacing:.06em;color:#777;border:1px solid #ccc;padding:0 5px;margin-left:6px}
-.edit{background:none;border:none;color:#777;text-decoration:underline;text-underline-offset:3px;font-size:11px;padding:4px 0;min-height:30px;margin-top:2px}
+${BASE}
+.maj{color:var(--muted);font-size:12.5px;margin:0 0 6px}
+.grand{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.grand b{font-family:var(--display);font-weight:500;font-size:64px;line-height:1;color:var(--matcha-deep);font-variant-numeric:lining-nums tabular-nums}
+.grand span{color:var(--muted)}
+.plus{color:var(--matcha);font-weight:600}.moins{color:var(--fraise-deep);font-weight:600}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.case{background:var(--matcha-soft);border-radius:18px;padding:16px 16px 14px}
+.case b{display:block;font-family:var(--display);font-weight:500;font-size:34px;line-height:1.05;color:var(--matcha-deep);font-variant-numeric:lining-nums tabular-nums}
+.case:nth-child(3n+2) b{color:var(--fraise)}
+.case span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+svg.courbe{display:block;width:100%;height:90px;margin-top:12px}
+.legende{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:4px}
+.onglets,.choix{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+button{font:500 13px var(--body);border:1px solid var(--matcha-mid);background:var(--panel);color:var(--matcha-deep);padding:7px 14px;min-height:36px;cursor:pointer;border-radius:999px}
+button.on{background:var(--fraise);color:#fff;border-color:var(--fraise)}
+.choix button{border-color:transparent;padding:5px 10px;min-height:30px;color:var(--muted);background:transparent}
+.choix button.on{background:var(--matcha-soft);color:var(--matcha-deep);border-color:var(--matcha-mid)}
+.resume{color:var(--muted);margin:6px 0 14px}
+.resume b{color:var(--fraise-deep)}
+.ligne{display:grid;grid-template-columns:58px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line);text-decoration:none}
+.ligne img,.ligne .vide{width:58px;height:77px;object-fit:cover;background:var(--matcha-soft);display:block;border-radius:12px}
+.texte{display:block;font:500 19px/1.25 var(--display);color:var(--ink);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.meta{font-size:11.5px;color:var(--muted);margin:2px 0 6px}
+.badge{display:inline-block;background:var(--fraise);color:#fff;font:600 10px var(--body);letter-spacing:.08em;padding:2px 8px;margin-left:6px;border-radius:999px}
+.chiffres{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.chiffres b{color:var(--ink);font-weight:600}
+.chiffres .tri b{color:var(--fraise-deep)}
+.vide-msg{color:var(--muted);font-style:italic;padding:16px 0;border-top:1px solid var(--line)}
+.corr{display:inline-block;font:600 10px var(--body);letter-spacing:.06em;color:var(--matcha-deep);background:var(--matcha-soft);padding:2px 8px;margin-left:6px;border-radius:999px}
+.edit{background:none;border:none;color:var(--fraise-deep);text-decoration:underline;text-underline-offset:3px;font-size:12px;padding:4px 0;min-height:30px;margin-top:2px;border-radius:0}
 .form{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
-.form[hidden]{display:none}
-.form input{font:inherit;font-size:13px;width:110px;padding:7px 8px;border:1px solid #ccc;border-radius:0}
-.form button{min-height:34px;padding:6px 10px}
-.form .aide{flex-basis:100%;font-size:11px;color:#777}
-.notes{display:block;font-size:12px;color:#333;margin:2px 0 4px}
-.notes i{font-style:normal;color:#777}
-.groupes{display:grid;grid-template-columns:1fr;gap:18px;margin:4px 0 18px}
-.groupes h3{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#777;font-weight:500;margin:0 0 4px}
-.groupes table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
-.groupes th{font-weight:400;color:#999;text-align:right;padding:4px 0 4px 8px;font-size:10px}
+.form input{font:13px var(--body);color:var(--ink);width:120px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.form input:focus{outline:2px solid var(--fraise-mid);outline-offset:1px;border-color:transparent}
+.form button{min-height:34px;padding:6px 14px;background:var(--matcha-deep);border-color:var(--matcha-deep);color:var(--on)}
+.form .aide{flex-basis:100%;font-size:11.5px;color:var(--muted)}
+.notes{display:block;font-size:12.5px;color:var(--ink);margin:2px 0 4px}
+.notes i{font-style:normal;color:var(--muted)}
+.groupes{display:grid;grid-template-columns:1fr;gap:14px;margin:4px 0 18px}
+.groupes>div{background:var(--matcha-soft);border-radius:18px;padding:14px 16px}
+.groupes h3{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--fraise);font-weight:600;margin:0 0 4px}
+.groupes table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+.groupes th{font-weight:500;color:var(--muted);text-align:right;padding:4px 0 4px 8px;font-size:10px;text-transform:uppercase;letter-spacing:.08em}
 .groupes th:first-child,.groupes td:first-child{text-align:left;padding-left:0}
-.groupes td{border-top:1px solid #eee;padding:7px 0 7px 8px;text-align:right}
+.groupes td{border-top:1px solid var(--matcha-mid);padding:7px 0 7px 8px;text-align:right}
 .groupes tr.clic{cursor:pointer}
-.groupes tr.clic:hover td{background:#faf8f6}
-.groupes tr.sel td{font-weight:500}
-.groupes .vide-g{color:#999;font-size:12px}
-.filtre{font-size:12px;margin:0 0 10px}
-.filtre button{min-height:28px;padding:2px 8px;font-size:11px;margin-left:6px}
+.groupes tr.clic:hover td{color:var(--fraise-deep)}
+.groupes tr.sel td{font-weight:600;color:var(--fraise-deep)}
+.groupes .vide-g{color:var(--muted);font-size:12.5px;font-style:italic}
+.filtre{font-size:12.5px;margin:0 0 10px}
+.filtre button{min-height:28px;padding:2px 10px;font-size:11.5px;margin-left:6px}
 .form.note input{width:100%}
 @media(min-width:620px){.groupes{grid-template-columns:1fr 1fr}.form.note input{width:calc(33% - 6px)}}
-.alerte{background:#fbf1ef;color:#7a1f15;padding:10px 12px;font-size:12px;margin-top:20px}
-@media(max-width:420px){.grand b{font-size:46px}.case b{font-size:22px}}
+.alerte{background:var(--fraise-soft);color:var(--fraise-deep);padding:12px 14px;font-size:12.5px;margin-top:20px;border-radius:14px}
+@media(max-width:520px){.grand b{font-size:50px}.case b{font-size:26px}.cases{grid-template-columns:repeat(2,1fr)}}
 </style></head><body><main>
-<div class="sur">The Girl With A Camera</div>
-<h1>Mes chiffres Instagram</h1>
+${entete("Mes chiffres <em>Instagram</em>", "insta", cle)}
 <p class="maj" id="maj"></p>
-<div class="nav"><a href="/stats?key=${encodeURIComponent(cle)}">Clics du lien en bio</a></div>
 <div id="app"></div>
 </main>
 <script id="d" type="application/json">${json}</script>
@@ -240,7 +233,7 @@ function barres(points) {
   const max = Math.max(1, ...points), w = 700, h = 90, pas = w / points.length;
   return '<svg class="courbe" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none">' + points.map((v, i) => {
     const hh = Math.max(1, (v / max) * (h - 6));
-    return '<rect x="' + (i * pas + 1).toFixed(1) + '" y="' + (h - hh).toFixed(1) + '" width="' + Math.max(1, pas - 2).toFixed(1) + '" height="' + hh.toFixed(1) + '" fill="#111"/>';
+    return '<rect x="' + (i * pas + 1).toFixed(1) + '" y="' + (h - hh).toFixed(1) + '" width="' + Math.max(1, pas - 2).toFixed(1) + '" height="' + hh.toFixed(1) + '" fill="#6f8f4e"/>';
   }).join('') + '</svg>';
 }
 function jourCourt(j) { const [a, m, d] = j.split('-'); return d + '/' + m; }
@@ -254,7 +247,7 @@ function haut() {
   }
   h += '</div>';
   if (H.length >= 2) {
-    h += courbe(H.map(x => x.n), '#b02c1e') + '<div class="legende"><span>' + jourCourt(H[0].jour) + ' : ' + n(H[0].n) + '</span><span>' + jourCourt(H[H.length - 1].jour) + ' : ' + n(H[H.length - 1].n) + '</span></div>';
+    h += courbe(H.map(x => x.n), '#e0566f') + '<div class="legende"><span>' + jourCourt(H[0].jour) + ' : ' + n(H[0].n) + '</span><span>' + jourCourt(H[H.length - 1].jour) + ' : ' + n(H[H.length - 1].n) + '</span></div>';
   } else {
     h += '<p class="maj">La courbe des abonnés se dessine à partir d\\'aujourd\\'hui, un point par jour.</p>';
   }
