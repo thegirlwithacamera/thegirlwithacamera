@@ -24,6 +24,7 @@ import { pageCommentaires } from "./page-commentaires.js";
 import { pageProgrammation } from "./page-programmation.js";
 import { lire, noter, corriger, page as pageChiffres } from "../../links/src/insta.js";
 import { readStats, pageClics } from "../../links/src/index.js";
+import { pageMarketing } from "./page-marketing.js";
 
 const GRAPH = "https://graph.facebook.com/v25.0";
 const GENRES = ["essai", "reel", "photo", "carrousel", "story"];
@@ -410,6 +411,28 @@ export default {
     const html = (h) => new Response(h, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
     if (p === "/chiffres") return html(pageChiffres(await lire(env), url.searchParams.get("key"), "publier"));
     if (p === "/clics") return html(pageClics(await readStats(env), url.searchParams.get("key"), "publier"));
+    if (p === "/marketing") return html(pageMarketing(url.searchParams.get("key")));
+    const mm = /^\/marketing\/media\/([a-z0-9_-]{1,60}\.mp4)$/.exec(p);
+    if (mm) {
+      // Videos exemples de pitch, dans R2 sous marketing/ (deposees depuis le Mac avec wrangler r2 object put).
+      const cleR2 = "marketing/" + mm[1];
+      const tete = await env.R2.head(cleR2);
+      if (!tete) return new Response("Introuvable", { status: 404 });
+      const taille = tete.size, h = new Headers({ "content-type": "video/mp4", "accept-ranges": "bytes", "cache-control": "private, max-age=3600" });
+      // Safari ne lit une video que par morceaux (en-tete Range).
+      const r = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get("range") || "");
+      if (r && (r[1] || r[2])) {
+        let debut = r[1] ? Number(r[1]) : Math.max(0, taille - Number(r[2]));
+        let fin = r[1] && r[2] ? Math.min(Number(r[2]), taille - 1) : taille - 1;
+        if (debut >= taille || debut > fin) return new Response(null, { status: 416, headers: { "content-range": "bytes */" + taille } });
+        const o = await env.R2.get(cleR2, { range: { offset: debut, length: fin - debut + 1 } });
+        h.set("content-range", "bytes " + debut + "-" + fin + "/" + taille); h.set("content-length", String(fin - debut + 1));
+        return new Response(o.body, { status: 206, headers: h });
+      }
+      const o = await env.R2.get(cleR2);
+      h.set("content-length", String(taille));
+      return new Response(o.body, { headers: h });
+    }
     if (p === "/insta/note" && request.method === "POST") return noter(request, env);
     if (p === "/insta/correction" && request.method === "POST") return corriger(request, env);
     if (p.startsWith("/api/envoi/")) return envoi(request, env, url, p.split("/")[3]);

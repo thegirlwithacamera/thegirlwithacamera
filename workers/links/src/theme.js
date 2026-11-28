@@ -28,7 +28,7 @@ export function entete(actif, cle, ou) {
   const l = (id, url, nom) => '<a href="' + url + '"' + (id === actif ? ' class="ici" aria-current="page"' : "") + ">" + nom + "</a>";
   // ou === "publier" : les pages sous le lien secret du planner (tgwac-publier), avec le planner en premier.
   const liens = ou === "publier"
-    ? l("planner", "/?key=" + k, "Social media planner") + l("insta", "/chiffres?key=" + k, "Statistics") + l("clics", "/clics?key=" + k, "Links")
+    ? l("planner", "/?key=" + k, "Social media planner") + l("insta", "/chiffres?key=" + k, "Statistics") + l("clics", "/clics?key=" + k, "Links") + l("marketing", "/marketing?key=" + k, "Marketing")
     : l("insta", "/insta?key=" + k, "Statistics") + l("clics", "/stats?key=" + k, "Links");
   return '<h1>The Girl with a Camera <em>Studio</em></h1><nav class="liens">' + liens + "</nav>";
 }

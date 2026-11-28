@@ -122,7 +122,7 @@ button:disabled{opacity:.45;cursor:wait}
 </style></head><body><main>
 <div class="hero">
   <div><h1>The Girl with a Camera <em>Studio</em></h1>
-  <nav class="liens"><a class="ici" aria-current="page" id="lienPlanner">Social media planner</a><a id="lienChiffres">Statistics</a><a id="lienClics">Links</a></nav>
+  <nav class="liens"><a class="ici" aria-current="page" id="lienPlanner">Social media planner</a><a id="lienChiffres">Statistics</a><a id="lienClics">Links</a><a id="lienMarketing">Marketing</a></nav>
   <p class="lead">Instagram, Threads, YouTube, Pinterest and TikTok in one place. Drop your files, pick a time, and it posts itself.</p></div>
   <div class="stats" aria-live="polite">
     <div class="stat a"><b id="nPrevus">·</b><span>scheduled</span></div>
@@ -204,7 +204,7 @@ button:disabled{opacity:.45;cursor:wait}
 </main>
 <script>
 const CLE = new URLSearchParams(location.search).get('key') || '';
-for (const [id, ch] of [['lienPlanner', '/'], ['lienChiffres', '/chiffres'], ['lienClics', '/clics']]) document.getElementById(id).href = ch + '?key=' + encodeURIComponent(CLE);
+for (const [id, ch] of [['lienPlanner', '/'], ['lienChiffres', '/chiffres'], ['lienClics', '/clics'], ['lienMarketing', '/marketing']]) document.getElementById(id).href = ch + '?key=' + encodeURIComponent(CLE);
 const q = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const api = (chemin, opts = {}) => fetch(chemin + (chemin.includes('?') ? '&' : '?') + 'key=' + encodeURIComponent(CLE), opts);
