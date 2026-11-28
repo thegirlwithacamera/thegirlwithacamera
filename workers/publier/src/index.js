@@ -22,6 +22,8 @@ import * as pinterest from "./pinterest.js";
 import * as tiktok from "./tiktok.js";
 import { pageCommentaires } from "./page-commentaires.js";
 import { pageProgrammation } from "./page-programmation.js";
+import { lire, noter, corriger, page as pageChiffres } from "../../links/src/insta.js";
+import { readStats, pageClics } from "../../links/src/index.js";
 
 const GRAPH = "https://graph.facebook.com/v25.0";
 const GENRES = ["essai", "reel", "photo", "carrousel", "story"];
@@ -404,6 +406,12 @@ export default {
     if (mv && VERIF[mv[1]]) return new Response("tiktok-developers-site-verification=" + mv[1], { headers: { "content-type": "text/plain" } });
     if (!autorise(env, url)) return new Response("Introuvable", { status: 404 });
     if (p === "/") return new Response(page(), { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
+    // Les pages de chiffres (meme base D1 que tgwac-links), sous le lien secret du planner : 3 pages, 1 lien.
+    const html = (h) => new Response(h, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
+    if (p === "/chiffres") return html(pageChiffres(await lire(env), url.searchParams.get("key"), "publier"));
+    if (p === "/clics") return html(pageClics(await readStats(env), url.searchParams.get("key"), "publier"));
+    if (p === "/insta/note" && request.method === "POST") return noter(request, env);
+    if (p === "/insta/correction" && request.method === "POST") return corriger(request, env);
     if (p.startsWith("/api/envoi/")) return envoi(request, env, url, p.split("/")[3]);
     if (p === "/api/posts" && request.method === "GET") return json(await liste(env));
     if (p === "/api/posts" && request.method === "POST") return programmer(request, env);

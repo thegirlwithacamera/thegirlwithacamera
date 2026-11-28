@@ -116,10 +116,14 @@ button:disabled{opacity:.45;cursor:wait}
 .vide{color:var(--muted);font-style:italic}
 .pied{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 20px;font-size:12.5px;color:var(--muted)}
 .pied span{flex-basis:100%}
+.liens{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 16px}
+.liens a{font:500 13px var(--body);color:var(--matcha-deep);background:var(--panel);border:1px solid var(--matcha-mid);padding:6px 14px;border-radius:999px;text-decoration:none;cursor:pointer}
+.liens a.ici{color:#fff;background:var(--fraise);border-color:var(--fraise)}
 </style></head><body><main>
 <div class="hero">
   <div><div class="sur"><i></i><span>The Girl with a Camera</span></div>
   <h1>My social media <em>planner</em></h1>
+  <nav class="liens"><a class="ici" aria-current="page" id="lienPlanner">Planner</a><a id="lienChiffres">Mes chiffres Instagram</a><a id="lienClics">Clics du lien en bio</a></nav>
   <p class="lead">Instagram, Threads, YouTube, Pinterest and TikTok in one place. Drop your files, pick a time, and it posts itself.</p></div>
   <div class="stats" aria-live="polite">
     <div class="stat a"><b id="nPrevus">·</b><span>scheduled</span></div>
@@ -201,6 +205,7 @@ button:disabled{opacity:.45;cursor:wait}
 </main>
 <script>
 const CLE = new URLSearchParams(location.search).get('key') || '';
+for (const [id, ch] of [['lienPlanner', '/'], ['lienChiffres', '/chiffres'], ['lienClics', '/clics']]) document.getElementById(id).href = ch + '?key=' + encodeURIComponent(CLE);
 const q = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const api = (chemin, opts = {}) => fetch(chemin + (chemin.includes('?') ? '&' : '?') + 'key=' + encodeURIComponent(CLE), opts);

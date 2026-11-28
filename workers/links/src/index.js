@@ -88,7 +88,7 @@ async function hit(request, env, url) {
   });
 }
 
-async function readStats(env) {
+export async function readStats(env) {
   const since7 = today(6);
   const since30 = today(29);
   const { results } = await env.DB.prepare(
@@ -139,7 +139,7 @@ function sum(rows, keyOf, nameOf) {
   return [...map.values()].sort((a, b) => b.d30 - a.d30 || b.total - a.total);
 }
 
-function page(rows, cle) {
+export function pageClics(rows, cle, ou) {
   const byLink = sum(rows, (r) => r.link, (k) => LABELS[k] || k);
   const bySource = sum(
     rows,
@@ -164,7 +164,7 @@ td.empty{text-align:left;color:var(--muted);font-style:italic;padding-left:0}
 .bar{position:absolute;left:0;bottom:5px;height:3px;border-radius:3px;background:var(--fraise)}
 @media(max-width:520px){th,td{padding-left:6px;font-size:13px}}
 </style></head><body><main>
-${entete("Clics du <em>lien en bio</em>", "clics", cle)}
+${entete("Clics du <em>lien en bio</em>", "clics", cle, ou)}
 <p class="sub">Mis à jour à chaque ouverture de cette page. Aucune donnée sur les visiteurs, seulement le nombre de clics par lien.</p>
 ${table("Par lien", byLink)}
 ${table("D'où viennent les clics", bySource)}
@@ -196,7 +196,7 @@ export default {
       if (url.pathname === "/stats.json") {
         return Response.json(rows, { headers: { "cache-control": "no-store" } });
       }
-      return new Response(page(rows, url.searchParams.get("key")), {
+      return new Response(pageClics(rows, url.searchParams.get("key")), {
         headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
       });
     }

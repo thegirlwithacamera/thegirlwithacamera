@@ -124,7 +124,7 @@ export async function corriger(request, env) {
   return Response.json({ ok: true, code: c, vues, portee });
 }
 
-export function page(tout, cle) {
+export function page(tout, cle, ou) {
   const json = JSON.stringify(tout).replace(/</g, "\\u003c");
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
@@ -188,7 +188,7 @@ button.on{background:var(--fraise);color:#fff;border-color:var(--fraise)}
 .alerte{background:var(--fraise-soft);color:var(--fraise-deep);padding:12px 14px;font-size:12.5px;margin-top:20px;border-radius:14px}
 @media(max-width:520px){.grand b{font-size:50px}.case b{font-size:26px}.cases{grid-template-columns:repeat(2,1fr)}}
 </style></head><body><main>
-${entete("Mes chiffres <em>Instagram</em>", "insta", cle)}
+${entete("Mes chiffres <em>Instagram</em>", "insta", cle, ou)}
 <p class="maj" id="maj"></p>
 <div id="app"></div>
 </main>

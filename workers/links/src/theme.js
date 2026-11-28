@@ -22,9 +22,12 @@ h2{font-family:var(--display);font-weight:500;font-size:30px;line-height:1.05;ma
 .liens a{font:500 13px var(--body);color:var(--matcha-deep);background:var(--panel);border:1px solid var(--matcha-mid);padding:6px 14px;border-radius:999px;text-decoration:none}
 .liens a.ici{color:#fff;background:var(--fraise);border-color:var(--fraise)}`;
 
-export function entete(titre, actif, cle) {
+export function entete(titre, actif, cle, ou) {
   const k = encodeURIComponent(cle || "");
   const l = (id, url, nom) => '<a href="' + url + '"' + (id === actif ? ' class="ici" aria-current="page"' : "") + ">" + nom + "</a>";
-  return '<div class="sur"><i></i>The Girl with a Camera</div><h1>' + titre + "</h1>" +
-    '<nav class="liens">' + l("insta", "/insta?key=" + k, "Mes chiffres Instagram") + l("clics", "/stats?key=" + k, "Clics du lien en bio") + "</nav>";
+  // ou === "publier" : les trois pages sous le lien secret du planner (tgwac-publier), avec le planner en premier.
+  const liens = ou === "publier"
+    ? l("planner", "/?key=" + k, "Planner") + l("insta", "/chiffres?key=" + k, "Mes chiffres Instagram") + l("clics", "/clics?key=" + k, "Clics du lien en bio")
+    : l("insta", "/insta?key=" + k, "Mes chiffres Instagram") + l("clics", "/stats?key=" + k, "Clics du lien en bio");
+  return '<div class="sur"><i></i>The Girl with a Camera</div><h1>' + titre + "</h1>" + '<nav class="liens">' + liens + "</nav>";
 }
