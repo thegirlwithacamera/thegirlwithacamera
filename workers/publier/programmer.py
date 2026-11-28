@@ -145,6 +145,7 @@ def main():
     for p in posts:
         cles = [envoyer(preparer(f)) for f in p["fichiers"]]
         a_programmer.append({"reseau": p["reseau"], "genre": p["genre"], "medias": cles, "legende": p.get("legende", ""),
+                             "identifier": p.get("identifier", []),
                              "quand": p["_quand"].astimezone(ZoneInfo("UTC")).isoformat()})
     r = api("/api/posts", {"posts": a_programmer})
     print(f"Programme : {len(r.get('ids', []))} post(s).")

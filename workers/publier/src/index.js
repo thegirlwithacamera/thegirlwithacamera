@@ -88,8 +88,13 @@ async function creerConteneurs(env, p) {
     const c = await meta(env, `${ig}/media`, corps);
     return { statut: "traitement", conteneur: c.id };
   }
+  // Comptes identifies sur les photos (deux colonnes, comme Sandrine les place a la main).
+  const noms = JSON.parse(p.extra || "{}").identifier || [];
+  const etiquettes = noms.map((username, i) => ({ username, x: i % 2 ? 0.66 : 0.25, y: Math.round((0.12 + Math.floor(i / 2) * 0.08) * 100) / 100 }));
   if (p.genre === "photo") {
-    const c = await meta(env, `${ig}/media`, { image_url: url(medias[0]), caption: p.legende || "" });
+    const corps = { image_url: url(medias[0]), caption: p.legende || "" };
+    if (etiquettes.length) corps.user_tags = etiquettes;
+    const c = await meta(env, `${ig}/media`, corps);
     return { statut: "traitement", conteneur: c.id };
   }
   // carrousel : d'abord un conteneur par photo ou video
@@ -98,6 +103,7 @@ async function creerConteneurs(env, p) {
     const corps = estVideo(cle)
       ? { media_type: "VIDEO", video_url: url(cle), is_carousel_item: true }
       : { image_url: url(cle), is_carousel_item: true };
+    if (etiquettes.length && !estVideo(cle)) corps.user_tags = etiquettes;
     enfants.push((await meta(env, `${ig}/media`, corps)).id);
   }
   return { statut: "enfants", enfants: JSON.stringify(enfants) };
@@ -349,6 +355,11 @@ async function programmer(request, env) {
       const brouillon = p.mode === "brouillon";
       if (!brouillon && !p.confidentialite) return json({ erreur: "Choose who can watch the video on TikTok." }, 400);
       extra = JSON.stringify({ mode: brouillon ? "brouillon" : "direct", confidentialite: String(p.confidentialite), commentaires: p.commentaires !== false, duo: p.duo !== false, collage: p.collage !== false });
+    }
+    if (reseau === "instagram" && Array.isArray(p.identifier) && p.identifier.length) {
+      const noms = p.identifier.map((n) => String(n).replace(/^@/, "").trim()).filter(Boolean);
+      if (noms.length > 20 || noms.some((n) => !/^[A-Za-z0-9._]{1,30}$/.test(n))) return json({ erreur: "Tags: 20 valid Instagram usernames max." }, 400);
+      extra = JSON.stringify({ identifier: noms });
     }
     if (p.genre === "video" && !estVideo(medias[0])) return json({ erreur: "A video post needs a video file." }, 400);
     if (reseau === "threads" && p.genre === "carrousel" && medias.length > 20) return json({ erreur: "Threads takes 20 files max." }, 400);
