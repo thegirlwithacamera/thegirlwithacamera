@@ -67,8 +67,9 @@ button:disabled{opacity:.45;cursor:wait}
 #ttCompte{display:flex;align-items:center;gap:8px;margin-top:14px}
 .studio{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
 .sitem{position:relative;display:flex;flex-direction:column;gap:4px;padding:0;min-height:0;background:transparent;border:0;color:var(--ink);font:500 11px/1.25 var(--body);text-align:left;cursor:pointer}
-.sitem video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#000;border:2px solid transparent}
-.sitem[aria-pressed="true"] video{border-color:var(--fraise);box-shadow:0 0 0 3px var(--fraise-soft)}
+.sitem video,.sitem img,.sitem .txt{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#000;border:2px solid transparent}
+.sitem .txt{background:var(--panel);color:var(--ink);font:400 10.5px/1.35 var(--body);padding:8px;overflow:hidden;box-sizing:border-box}
+.sitem[aria-pressed="true"] :is(video,img,.txt){border-color:var(--fraise);box-shadow:0 0 0 3px var(--fraise-soft)}
 .sitem span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .sitem i{position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.9);color:#2c3622;font:600 13px/20px var(--body);text-align:center;font-style:normal;opacity:0}
 .sitem:hover i{opacity:1}
@@ -279,19 +280,11 @@ async function envoyer(f, progres) {
 
 q('#go').addEventListener('click', async () => {
   const g = q('#genre').value, msg = q('#msg'), reseau = q('#reseau').value;
-  if (g === 'texte') {
-    const t = q('#legende').value.trim(), d0 = new Date(q('#quand').value);
-    if (!t) { msg.textContent = 'Write the text first.'; return; }
-    if (isNaN(d0)) { msg.textContent = 'Pick a date.'; return; }
-    const r = await (await api('/api/posts', { method: 'POST', body: JSON.stringify({ posts: [{ reseau, genre: g, medias: [], legende: t, quand: d0.toISOString() }] }) })).json();
-    msg.textContent = r.erreur || 'Post scheduled.';
-    if (!r.erreur) { q('#legende').value = ''; charger(); }
-    return;
-  }
   if (studioChoisi) {
     const d0 = new Date(q('#quand').value);
     if (isNaN(d0)) { msg.textContent = 'Pick a date.'; return; }
-    const p = Object.assign({ reseau, genre: studioChoisi.photos ? 'carrousel' : g, medias: studioChoisi.photos ? JSON.parse(studioChoisi.photos) : [studioChoisi.cle], legende: q('#legende').value, quand: d0.toISOString() },
+    const p = Object.assign({ reseau, genre: g, medias: studioChoisi.photos ? JSON.parse(studioChoisi.photos) : studioChoisi.cle ? [studioChoisi.cle] : [], legende: q('#legende').value, quand: d0.toISOString() },
+      reseau === 'pinterest' ? { tableau: q('#tableau').value, lien: q('#lienPin').value.trim() } : {},
       reseau === 'tiktok' ? { mode: q('#ttMode').value, confidentialite: q('#ttPriv').value, commentaires: q('#ttCom').checked, duo: q('#ttDuo').checked, collage: q('#ttCol').checked } : {});
     q('#go').disabled = true;
     const r = await (await api('/api/posts', { method: 'POST', body: JSON.stringify({ posts: [p] }) })).json();
@@ -301,6 +294,15 @@ q('#go').addEventListener('click', async () => {
     msg.textContent = 'Scheduled from the studio.';
     studioChoisi = null; q('#legende').value = ''; choisi = cleJour(d0); mois = new Date(d0.getFullYear(), d0.getMonth(), 1);
     chargerStudio(); charger(); return;
+  }
+  if (g === 'texte') {
+    const t = q('#legende').value.trim(), d0 = new Date(q('#quand').value);
+    if (!t) { msg.textContent = 'Write the text first.'; return; }
+    if (isNaN(d0)) { msg.textContent = 'Pick a date.'; return; }
+    const r = await (await api('/api/posts', { method: 'POST', body: JSON.stringify({ posts: [{ reseau, genre: g, medias: [], legende: t, quand: d0.toISOString() }] }) })).json();
+    msg.textContent = r.erreur || 'Post scheduled.';
+    if (!r.erreur) { q('#legende').value = ''; charger(); }
+    return;
   }
   if (!fichiers.length) { msg.textContent = 'Pick at least one file, or one from the studio.'; return; }
   const debut = new Date(q('#quand').value);
@@ -327,13 +329,20 @@ q('#go').addEventListener('click', async () => {
 });
 
 // ---- studio tray
+function genreStudio(x) { return x.genre || (x.photos ? 'carrousel' : 'video'); }
+function convient(x, r, g) { if (x.reseau !== r) return false; const gx = genreStudio(x); return gx === 'video' ? ['video', 'reel', 'essai'].includes(g) : gx === g; }
+function apercuStudio(x) {
+  if (!x.cle) return '<div class="txt">' + esc((x.legende || '').slice(0, 160)) + '</div>';
+  if (x.photos || /\.jpg$/.test(x.cle)) return '<img loading="lazy" src="/media/' + esc(x.cle) + '">';
+  return '<video muted playsinline preload="metadata" src="/media/' + esc(x.cle) + '#t=1"></video>';
+}
 async function chargerStudio() { try { studio = await (await api('/api/studio')).json(); } catch (e) { studio = []; } dessinerStudio(); }
 function dessinerStudio() {
-  const r = q('#reseau').value, g = q('#genre').value, l = studio.filter(x => x.reseau === r && (g === 'carrousel') === !!x.photos);
+  const r = q('#reseau').value, g = q('#genre').value, l = studio.filter(x => convient(x, r, g));
   if (studioChoisi && studioChoisi.reseau !== r) studioChoisi = null;
   if (studioChoisi && !l.some(x => x.id === studioChoisi.id)) studioChoisi = null;
-  q('#blocStudio').hidden = !l.length || g === 'texte' || g === 'photo' || g === 'epingle' || (g === 'carrousel' && r !== 'tiktok');
-  q('#studio').innerHTML = l.map(x => '<button type="button" class="sitem" data-id="' + esc(x.id) + '" aria-pressed="' + (studioChoisi && studioChoisi.id === x.id) + '">' + (x.photos ? '<video poster="/media/' + esc(x.cle) + '"></video>' : '<video muted playsinline preload="metadata" src="/media/' + esc(x.cle) + '#t=1"></video>') + '<span>' + (x.photos ? JSON.parse(x.photos).length + ' photos · ' : '') + esc(x.titre || x.id) + '</span><i data-retirer="' + esc(x.id) + '" title="Remove from the tray">×</i></button>').join('');
+  q('#blocStudio').hidden = !l.length;
+  q('#studio').innerHTML = l.map(x => '<button type="button" class="sitem" data-id="' + esc(x.id) + '" aria-pressed="' + (studioChoisi && studioChoisi.id === x.id) + '">' + apercuStudio(x) + '<span>' + (x.photos ? JSON.parse(x.photos).length + ' photos · ' : '') + esc(x.titre || x.id) + '</span><i data-retirer="' + esc(x.id) + '" title="Remove from the tray">×</i></button>').join('');
   q('#choisi').hidden = !studioChoisi;
   if (studioChoisi) q('#choisi').innerHTML = '<span>Using <b>' + esc(studioChoisi.titre || studioChoisi.id) + '</b> from the studio</span><button type="button" class="leger" id="lacher">Change</button>';
   q('#blocFichiers').hidden = g === 'texte' || !!studioChoisi;
@@ -344,7 +353,7 @@ q('#studio').addEventListener('click', async e => {
   const b = e.target.closest('.sitem'); if (!b) return;
   const it = studio.find(s => s.id === b.dataset.id);
   studioChoisi = studioChoisi && studioChoisi.id === it.id ? null : it;
-  if (studioChoisi) { q('#legende').value = it.legende || ''; fichiers = []; q('#fichiers').value = ''; dessinerFichiers(); }
+  if (studioChoisi) { q('#legende').value = it.legende || ''; if (it.lien && q('#lienPin')) q('#lienPin').value = it.lien; fichiers = []; q('#fichiers').value = ''; dessinerFichiers(); }
   dessinerStudio();
 });
 q('#choisi').addEventListener('click', e => { if (e.target.id === 'lacher') { studioChoisi = null; q('#legende').value = ''; dessinerStudio(); } });

@@ -38,5 +38,7 @@ CREATE TABLE IF NOT EXISTS studio (
   empreinte TEXT,
   statut TEXT NOT NULL DEFAULT 'pret',
   ajoute TEXT NOT NULL,
-  photos TEXT
+  photos TEXT,
+  genre TEXT,
+  lien TEXT
 );

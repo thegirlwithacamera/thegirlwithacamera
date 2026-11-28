@@ -422,12 +422,16 @@ export default {
     }
     if (p === "/api/studio" && request.method === "POST") {
       const d = await request.json();
-      if (!/^[A-Za-z0-9-]{1,40}$/.test(d.id || "") || !/^[0-9a-f-]{36}\.(mp4|mov|jpg)$/.test(d.cle || "")) return json({ erreur: "Bad studio reel" }, 400);
-      const reseau = ["instagram", "tiktok", "youtube", "threads"].includes(d.reseau) ? d.reseau : "instagram";
+      const reseau = ["instagram", "tiktok", "youtube", "threads", "pinterest"].includes(d.reseau) ? d.reseau : "instagram";
+      const permis = { instagram: GENRES, threads: GENRES_THREADS, youtube: GENRES_YOUTUBE, pinterest: GENRES_PINTEREST, tiktok: GENRES_TIKTOK }[reseau];
+      const genre = permis.includes(d.genre) ? d.genre : null;
+      const cleOk = /^[0-9a-f-]{36}\.(mp4|mov|jpg)$/.test(d.cle || "") || (genre === "texte" && !d.cle);
+      if (!/^[A-Za-z0-9-]{1,40}$/.test(d.id || "") || !cleOk) return json({ erreur: "Bad studio item" }, 400);
       const photos = Array.isArray(d.photos) ? d.photos.filter((c) => /^[0-9a-f-]{36}\.jpg$/.test(c)).slice(0, 35) : [];
-      await env.DB.prepare("INSERT INTO studio (id, reseau, titre, legende, cle, duree, empreinte, statut, ajoute, photos) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, 'pret', ?8, ?9) " +
-        "ON CONFLICT (id) DO UPDATE SET reseau = ?2, titre = ?3, legende = ?4, cle = ?5, duree = ?6, empreinte = ?7, statut = 'pret', ajoute = ?8, photos = ?9")
-        .bind(d.id, reseau, String(d.titre || "").slice(0, 200), String(d.legende || "").slice(0, 2200), d.cle, String(d.duree || "").slice(0, 20), String(d.empreinte || "").slice(0, 64), maintenant(), photos.length ? JSON.stringify(photos) : null).run();
+      const lien = /^https:\/\//.test(d.lien || "") ? String(d.lien).slice(0, 500) : null;
+      await env.DB.prepare("INSERT INTO studio (id, reseau, titre, legende, cle, duree, empreinte, statut, ajoute, photos, genre, lien) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, 'pret', ?8, ?9, ?10, ?11) " +
+        "ON CONFLICT (id) DO UPDATE SET reseau = ?2, titre = ?3, legende = ?4, cle = ?5, duree = ?6, empreinte = ?7, statut = 'pret', ajoute = ?8, photos = ?9, genre = ?10, lien = ?11")
+        .bind(d.id, reseau, String(d.titre || "").slice(0, 200), String(d.legende || "").slice(0, 2200), d.cle || "", String(d.duree || "").slice(0, 20), String(d.empreinte || "").slice(0, 64), maintenant(), photos.length ? JSON.stringify(photos) : null, genre, lien).run();
       return json({ ok: true });
     }
     if (p === "/api/studio/empreintes" && request.method === "GET") {
