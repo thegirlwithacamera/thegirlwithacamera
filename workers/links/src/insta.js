@@ -124,16 +124,8 @@ export async function corriger(request, env) {
   return Response.json({ ok: true, code: c, vues, portee });
 }
 
-export function page(tout, cle, ou) {
-  const json = JSON.stringify(tout).replace(/</g, "\\u003c");
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<meta name="referrer" content="no-referrer">
-<title>Statistics · The Girl with a Camera Studio</title>
-${POLICES}
-<style>
-${BASE}
-.maj{color:var(--muted);font-size:12.5px;margin:0 0 6px}
+// Styles de la page Statistics, partages avec les pages YouTube et Threads (tgwac-publier).
+export const CSS_CHIFFRES = `.maj{color:var(--muted);font-size:12.5px;margin:0 0 6px}
 .grand{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
 .grand b{font-family:var(--display);font-weight:500;font-size:64px;line-height:1;color:var(--matcha-deep);font-variant-numeric:lining-nums tabular-nums}
 .grand span{color:var(--muted)}
@@ -187,6 +179,18 @@ button.on{background:var(--fraise);color:#fff;border-color:var(--fraise)}
 @media(min-width:620px){.groupes{grid-template-columns:1fr 1fr}.form.note input{width:calc(33% - 6px)}}
 .alerte{background:var(--fraise-soft);color:var(--fraise-deep);padding:12px 14px;font-size:12.5px;margin-top:20px;border-radius:14px}
 @media(max-width:520px){.grand b{font-size:50px}.case b{font-size:26px}.cases{grid-template-columns:repeat(2,1fr)}}
+`;
+
+export function page(tout, cle, ou) {
+  const json = JSON.stringify(tout).replace(/</g, "\\u003c");
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Statistics · The Girl with a Camera Studio</title>
+${POLICES}
+<style>
+${BASE}
+${CSS_CHIFFRES}
 </style></head><body><main>
 ${entete("insta", cle, ou)}
 <p class="maj" id="maj"></p>

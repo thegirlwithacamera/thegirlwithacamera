@@ -22,10 +22,11 @@ import * as pinterest from "./pinterest.js";
 import * as tiktok from "./tiktok.js";
 import { pageCommentaires } from "./page-commentaires.js";
 import { pageProgrammation } from "./page-programmation.js";
-import { lire, noter, corriger, page as pageChiffres } from "../../links/src/insta.js";
+import { lire, noter, corriger, page as pageChiffres, CSS_CHIFFRES } from "../../links/src/insta.js";
 import { readStats, pageClics } from "../../links/src/index.js";
 import { pageMarketing } from "./page-marketing.js";
-import { sectionsReseaux, NAV_RESEAUX } from "./page-reseaux.js";
+import { pageReseau, navReseaux } from "./page-reseaux.js";
+import { POLICES, BASE, entete } from "../../links/src/theme.js";
 
 const GRAPH = "https://graph.facebook.com/v25.0";
 const GENRES = ["essai", "reel", "photo", "carrousel", "story"];
@@ -411,11 +412,15 @@ export default {
     // Les pages de chiffres (meme base D1 que tgwac-links), sous le lien secret du planner : 3 pages, 1 lien.
     const html = (h) => new Response(h, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
     if (p === "/chiffres") {
-      // Instagram (releve du Mac) + YouTube et Threads lus en direct, chacun a part pour qu'une panne n'empeche pas le reste.
-      const [tout, yt, th] = await Promise.all([lire(env), youtube.chiffres(env).catch((e) => ({ erreur: e.message })), threads.chiffres(env).catch((e) => ({ erreur: e.message }))]);
-      let h = pageChiffres(tout, url.searchParams.get("key"), "publier");
-      h = h.replace('<p class="maj" id="maj"></p>', NAV_RESEAUX + '<p class="maj" id="maj"></p>').replace("</main>", sectionsReseaux(yt, th) + "</main>");
-      return html(h);
+      const h = pageChiffres(await lire(env), url.searchParams.get("key"), "publier");
+      return html(h.replace('<p class="maj" id="maj"></p>', navReseaux("instagram", url.searchParams.get("key")) + '<p class="maj" id="maj"></p>'));
+    }
+    const mr = /^\/chiffres\/(youtube|threads|tiktok|pinterest)$/.exec(p);
+    if (mr) {
+      // Un reseau par page, lu en direct ; une panne s'affiche dans la page au lieu de la casser.
+      const lit = { youtube: () => youtube.chiffres(env), threads: () => threads.chiffres(env) }[mr[1]];
+      const d = lit ? await lit().catch((e) => ({ erreur: e.message })) : null;
+      return html(pageReseau(mr[1], d, url.searchParams.get("key"), { POLICES, BASE, CSS_CHIFFRES, entete }));
     }
     if (p === "/clics") return html(pageClics(await readStats(env), url.searchParams.get("key"), "publier"));
     if (p === "/marketing") return html(pageMarketing(url.searchParams.get("key")));
