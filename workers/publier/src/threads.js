@@ -125,3 +125,27 @@ export async function publier(env, conteneur) {
   try { lien = (await appel(env, d.id, { fields: "permalink" })).permalink || null; } catch {}
   return { id: d.id, lien };
 }
+
+// Chiffres du compte pour la page Statistics (lecture seule). Les statistiques demandent
+// la permission threads_manage_insights : si elle manque, on renvoie ce qu'on a et la raison.
+export async function chiffres(env) {
+  const moi = await appel(env, "me", { fields: "id,username" });
+  const out = { pseudo: moi.username, posts: [], totaux: null, manque: null };
+  try {
+    const depuis = Math.floor(Date.now() / 1000) - 28 * 86400;
+    const d = await appel(env, "me/threads_insights", { metric: "views,likes,replies,reposts,quotes,followers_count", since: depuis, until: Math.floor(Date.now() / 1000) });
+    const t = {};
+    for (const m of d.data || []) t[m.name] = m.total_value ? m.total_value.value : (m.values || []).reduce((s, v) => s + (v.value || 0), 0);
+    out.totaux = t;
+  } catch (e) { out.manque = e.message; }
+  const l = await appel(env, "me/threads", { fields: "id,text,timestamp,permalink,media_type", limit: 12 });
+  for (const p of l.data || []) {
+    const post = { texte: p.text || "", date: p.timestamp, lien: p.permalink, type: p.media_type };
+    try {
+      const i = await appel(env, `${p.id}/insights`, { metric: "views,likes,replies,reposts,quotes" });
+      for (const m of i.data || []) post[m.name] = (m.values && m.values[0] ? m.values[0].value : m.total_value?.value) || 0;
+    } catch (e) { if (!out.manque) out.manque = e.message; }
+    out.posts.push(post);
+  }
+  return out;
+}

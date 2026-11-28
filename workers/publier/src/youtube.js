@@ -114,3 +114,30 @@ export async function publier(env, p) {
   if (!up.ok || !d.id) throw new Error(`Envoi YouTube interrompu (${up.status}) ${JSON.stringify(d.error || {}).slice(0, 200)}`);
   return { id: d.id, lien: `https://youtu.be/${d.id}` };
 }
+
+// Chiffres de la chaine pour la page Statistics (lecture seule, scope youtube.readonly).
+export async function chiffres(env) {
+  const t = await acces(env);
+  const get = async (u) => {
+    compteur();
+    const r = await fetch("https://www.googleapis.com/youtube/v3/" + u, { headers: { authorization: `Bearer ${t}` } });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || d.error) throw new Error((d.error && d.error.message) || `HTTP ${r.status}`);
+    return d;
+  };
+  const c = (await get("channels?part=statistics,contentDetails,snippet&mine=true")).items?.[0];
+  if (!c) throw new Error("Aucune chaine trouvee.");
+  const up = c.contentDetails?.relatedPlaylists?.uploads;
+  let videos = [];
+  if (up) {
+    const ids = ((await get(`playlistItems?part=contentDetails&maxResults=15&playlistId=${up}`)).items || []).map((i) => i.contentDetails.videoId);
+    if (ids.length) {
+      videos = ((await get(`videos?part=snippet,statistics&id=${ids.join(",")}`)).items || []).map((v) => ({
+        titre: v.snippet.title, date: v.snippet.publishedAt, lien: `https://www.youtube.com/shorts/${v.id}`,
+        image: v.snippet.thumbnails?.medium?.url || "", vues: Number(v.statistics.viewCount || 0),
+        likes: Number(v.statistics.likeCount || 0), commentaires: Number(v.statistics.commentCount || 0),
+      }));
+    }
+  }
+  return { nom: c.snippet.title, abonnes: Number(c.statistics.subscriberCount || 0), vues: Number(c.statistics.viewCount || 0), nb: Number(c.statistics.videoCount || 0), videos };
+}

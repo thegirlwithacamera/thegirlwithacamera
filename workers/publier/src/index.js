@@ -25,6 +25,7 @@ import { pageProgrammation } from "./page-programmation.js";
 import { lire, noter, corriger, page as pageChiffres } from "../../links/src/insta.js";
 import { readStats, pageClics } from "../../links/src/index.js";
 import { pageMarketing } from "./page-marketing.js";
+import { sectionsReseaux, NAV_RESEAUX } from "./page-reseaux.js";
 
 const GRAPH = "https://graph.facebook.com/v25.0";
 const GENRES = ["essai", "reel", "photo", "carrousel", "story"];
@@ -409,7 +410,13 @@ export default {
     if (p === "/") return new Response(page(), { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
     // Les pages de chiffres (meme base D1 que tgwac-links), sous le lien secret du planner : 3 pages, 1 lien.
     const html = (h) => new Response(h, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
-    if (p === "/chiffres") return html(pageChiffres(await lire(env), url.searchParams.get("key"), "publier"));
+    if (p === "/chiffres") {
+      // Instagram (releve du Mac) + YouTube et Threads lus en direct, chacun a part pour qu'une panne n'empeche pas le reste.
+      const [tout, yt, th] = await Promise.all([lire(env), youtube.chiffres(env).catch((e) => ({ erreur: e.message })), threads.chiffres(env).catch((e) => ({ erreur: e.message }))]);
+      let h = pageChiffres(tout, url.searchParams.get("key"), "publier");
+      h = h.replace('<p class="maj" id="maj"></p>', NAV_RESEAUX + '<p class="maj" id="maj"></p>').replace("</main>", sectionsReseaux(yt, th) + "</main>");
+      return html(h);
+    }
     if (p === "/clics") return html(pageClics(await readStats(env), url.searchParams.get("key"), "publier"));
     if (p === "/marketing") return html(pageMarketing(url.searchParams.get("key")));
     const mm = /^\/marketing\/media\/([a-z0-9_-]{1,60}\.mp4)$/.exec(p);
