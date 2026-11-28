@@ -126,10 +126,10 @@ export async function corriger(request, env) {
 
 export function page(tout, cle, ou) {
   const json = JSON.stringify(tout).replace(/</g, "\\u003c");
-  return `<!doctype html><html lang="fr"><head><meta charset="utf-8">
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<title>Mes chiffres Instagram</title>
+<title>Statistics · The Girl with a Camera Studio</title>
 ${POLICES}
 <style>
 ${BASE}
@@ -188,7 +188,7 @@ button.on{background:var(--fraise);color:#fff;border-color:var(--fraise)}
 .alerte{background:var(--fraise-soft);color:var(--fraise-deep);padding:12px 14px;font-size:12.5px;margin-top:20px;border-radius:14px}
 @media(max-width:520px){.grand b{font-size:50px}.case b{font-size:26px}.cases{grid-template-columns:repeat(2,1fr)}}
 </style></head><body><main>
-${entete("Mes chiffres <em>Instagram</em>", "insta", cle, ou)}
+${entete("insta", cle, ou)}
 <p class="maj" id="maj"></p>
 <div id="app"></div>
 </main>
@@ -197,7 +197,7 @@ ${entete("Mes chiffres <em>Instagram</em>", "insta", cle, ou)}
 const T = JSON.parse(document.getElementById('d').textContent);
 const D = T.donnees, H = T.abonnes || [];
 const app = document.getElementById('app');
-const nf = new Intl.NumberFormat('fr-BE');
+const nf = new Intl.NumberFormat('en-GB');
 const n = v => (v === null || v === undefined) ? '·' : nf.format(v);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const signe = v => (v > 0 ? '+' : '') + nf.format(v);
@@ -210,14 +210,14 @@ function groupes(posts) {
     const lignes = [...g.entries()].map(([v, l]) => ({ v, n: l.length, k: l.filter(p => (p.vues || 0) >= 2000).length, med: mediane(l.map(p => p.vues || 0)) }))
       .sort((a, b) => (b.k / b.n) - (a.k / a.n) || b.med - a.med);
     let h = '<div><h3>' + titre + '</h3>';
-    if (!lignes.length) return h + '<p class="vide-g">Rien de noté pour l\\'instant.</p></div>';
-    return h + '<table><tr><th></th><th>essais</th><th>2K+</th><th>vues médianes</th></tr>' + lignes.slice(0, 8).map(l => {
+    if (!lignes.length) return h + '<p class="vide-g">Nothing noted yet.</p></div>';
+    return h + '<table><tr><th></th><th>trials</th><th>2K+</th><th>median views</th></tr>' + lignes.slice(0, 8).map(l => {
       const sel = filtre && filtre.cle === cle && filtre.val === l.v;
       return '<tr class="clic' + (sel ? ' sel' : '') + '" data-fc="' + cle + '" data-fv="' + esc(l.v) + '"><td>' + esc(l.v) + '</td><td>' + l.n + '</td><td>' + l.k + ' (' + Math.round(l.k / l.n * 100) + '%)</td><td>' + n(l.med) + '</td></tr>';
     }).join('') + '</table></div>';
   };
-  return '<div class="groupes">' + bloc('Par format', 'format', p => p.format) + bloc('Par musique', 'musique', p => p.musique) +
-    bloc('Musique ou son original', 'son', p => p.son) + bloc('Durée regardée', 'duree', p => p.duree_moyenne_s == null ? null : (p.duree_moyenne_s < 3 ? 'moins de 3 s' : p.duree_moyenne_s < 5 ? '3 à 5 s' : p.duree_moyenne_s < 8 ? '5 à 8 s' : '8 s et plus')) + '</div>';
+  return '<div class="groupes">' + bloc('By format', 'format', p => p.format) + bloc('By music', 'musique', p => p.musique) +
+    bloc('Music or original sound', 'son', p => p.son) + bloc('Watch time', 'duree', p => p.duree_moyenne_s == null ? null : (p.duree_moyenne_s < 3 ? 'under 3 s' : p.duree_moyenne_s < 5 ? '3 to 5 s' : p.duree_moyenne_s < 8 ? '5 to 8 s' : '8 s and more')) + '</div>';
 }
 function listeDe(cle) { return [...new Set(D.posts.map(p => p[cle]).filter(Boolean))].sort(); }
 
@@ -240,23 +240,23 @@ function jourCourt(j) { const [a, m, d] = j.split('-'); return d + '/' + m; }
 
 function haut() {
   const c = D.compte, t = D.totaux_28j || {};
-  let h = '<h2>Abonnés</h2><div class="grand"><b>' + n(c.abonnes) + '</b>';
+  let h = '<h2>Followers</h2><div class="grand"><b>' + n(c.abonnes) + '</b>';
   if (t.nouveaux_abonnes != null) {
     const net = (t.nouveaux_abonnes || 0) - (t.desabonnes || 0);
-    h += '<span><span class="' + (net >= 0 ? 'plus' : 'moins') + '">' + signe(net) + '</span> sur 28 jours (' + n(t.nouveaux_abonnes) + ' arrivés, ' + n(t.desabonnes || 0) + ' partis)</span>';
+    h += '<span><span class="' + (net >= 0 ? 'plus' : 'moins') + '">' + signe(net) + '</span> over 28 days (' + n(t.nouveaux_abonnes) + ' new, ' + n(t.desabonnes || 0) + ' left)</span>';
   }
   h += '</div>';
   if (H.length >= 2) {
     h += courbe(H.map(x => x.n), '#e0566f') + '<div class="legende"><span>' + jourCourt(H[0].jour) + ' : ' + n(H[0].n) + '</span><span>' + jourCourt(H[H.length - 1].jour) + ' : ' + n(H[H.length - 1].n) + '</span></div>';
   } else {
-    h += '<p class="maj">La courbe des abonnés se dessine à partir d\\'aujourd\\'hui, un point par jour.</p>';
+    h += '<p class="maj">The follower curve starts today, one point a day.</p>';
   }
-  h += '<h2>Les 28 derniers jours</h2><div class="cases">' + [
-    ['Vues', t.views], ['Comptes touchés', t.reach], ['Interactions', t.total_interactions],
-    ['Enregistrements', t.saves], ['Partages', t.shares], ['Visites du profil', t.profile_views],
+  h += '<h2>Last 28 days</h2><div class="cases">' + [
+    ['Views', t.views], ['Accounts reached', t.reach], ['Interactions', t.total_interactions],
+    ['Saves', t.saves], ['Shares', t.shares], ['Profile visits', t.profile_views],
   ].map(x => '<div class="case"><b>' + n(x[1]) + '</b><span>' + x[0] + '</span></div>').join('') + '</div>';
   const pj = (D.par_jour || []).filter(x => x.portee != null);
-  if (pj.length) h += '<h2>Comptes touchés, jour par jour</h2>' + barres(pj.map(x => x.portee)) +
+  if (pj.length) h += '<h2>Accounts reached, day by day</h2>' + barres(pj.map(x => x.portee)) +
     '<div class="legende"><span>' + jourCourt(pj[0].jour) + '</span><span>' + jourCourt(pj[pj.length - 1].jour) + '</span></div>';
   return h;
 }
@@ -266,59 +266,59 @@ function liste() {
   let posts = D.posts.filter(p => new Date(p.date + 'Z').getTime() >= depuis);
   posts = onglet === 'essai' ? posts.filter(p => p.essai) : posts.filter(p => p.genre === onglet && !p.essai);
   posts.sort((a, b) => tri === 'date' ? (a.date < b.date ? 1 : -1) : ((b[tri] || 0) - (a[tri] || 0)));
-  let h = '<h2>Ce qui marche</h2><div class="onglets">' +
-    [['reel', 'Reels'], ['post', 'Posts'], ['essai', 'Reels d\\'essai']].map(o => '<button data-o="' + o[0] + '" class="' + (onglet === o[0] ? 'on' : '') + '">' + o[1] + '</button>').join('') + '</div>' +
-    '<div class="choix">' + [[7, '7 jours'], [30, '30 jours'], [90, '90 jours'], [0, 'Tout']].map(o => '<button data-p="' + o[0] + '" class="' + (periode === o[0] ? 'on' : '') + '">' + o[1] + '</button>').join('') + '</div>' +
-    '<div class="choix">' + [['vues', 'Vues'], ['enregistrements', 'Enregistrements'], ['partages', 'Partages'], ['portee', 'Portée'], ['date', 'Date']].map(o => '<button data-t="' + o[0] + '" class="' + (tri === o[0] ? 'on' : '') + '">' + o[1] + '</button>').join('') + '</div>';
+  let h = '<h2>What works</h2><div class="onglets">' +
+    [['reel', 'Reels'], ['post', 'Posts'], ['essai', 'Trial reels']].map(o => '<button data-o="' + o[0] + '" class="' + (onglet === o[0] ? 'on' : '') + '">' + o[1] + '</button>').join('') + '</div>' +
+    '<div class="choix">' + [[7, '7 days'], [30, '30 days'], [90, '90 days'], [0, 'All']].map(o => '<button data-p="' + o[0] + '" class="' + (periode === o[0] ? 'on' : '') + '">' + o[1] + '</button>').join('') + '</div>' +
+    '<div class="choix">' + [['vues', 'Views'], ['enregistrements', 'Saves'], ['partages', 'Shares'], ['portee', 'Reach'], ['date', 'Date']].map(o => '<button data-t="' + o[0] + '" class="' + (tri === o[0] ? 'on' : '') + '">' + o[1] + '</button>').join('') + '</div>';
   if (onglet === 'essai' && posts.length) {
     const gagnants = posts.filter(p => (p.vues || 0) >= 2000).length;
     const notes = posts.filter(p => p.accroche || p.format || p.musique).length;
-    h += '<p class="resume">' + posts.length + ' essais sur la période, <b>' + gagnants + '</b> au-dessus de 2 000 vues. ' + notes + ' notés.</p>' + groupes(posts);
+    h += '<p class="resume">' + posts.length + ' trials in this period, <b>' + gagnants + '</b> above 2,000 views. ' + notes + ' noted.</p>' + groupes(posts);
     if (filtre) {
-      const duree = p => p.duree_moyenne_s == null ? null : (p.duree_moyenne_s < 3 ? 'moins de 3 s' : p.duree_moyenne_s < 5 ? '3 à 5 s' : p.duree_moyenne_s < 8 ? '5 à 8 s' : '8 s et plus');
+      const duree = p => p.duree_moyenne_s == null ? null : (p.duree_moyenne_s < 3 ? 'under 3 s' : p.duree_moyenne_s < 5 ? '3 to 5 s' : p.duree_moyenne_s < 8 ? '5 to 8 s' : '8 s and more');
       posts = posts.filter(p => (filtre.cle === 'duree' ? duree(p) : p[filtre.cle]) === filtre.val);
-      h += '<p class="filtre">Seulement : <b>' + esc(filtre.val) + '</b><button data-fx="1">Tout montrer</button></p>';
+      h += '<p class="filtre">Only: <b>' + esc(filtre.val) + '</b><button data-fx="1">Show all</button></p>';
     }
   }
-  if (!posts.length) return h + '<div class="vide-msg">Rien sur cette période.</div>';
+  if (!posts.length) return h + '<div class="vide-msg">Nothing in this period.</div>';
   h += posts.slice(0, 60).map(p => {
     const c = (k, nom, v) => '<span class="' + (tri === k ? 'tri' : '') + '"><b>' + n(v) + '</b> ' + nom + '</span>';
-    const date = new Date(p.date + 'Z').toLocaleDateString('fr-BE', { day: 'numeric', month: 'short' });
+    const date = new Date(p.date + 'Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
     const lien = '<a href="' + esc(p.lien) + '" target="_blank" rel="noopener noreferrer"';
     return '<div class="ligne">' + lien + '>' +
       (p.image ? '<img loading="lazy" referrerpolicy="no-referrer" src="' + esc(p.image) + '" alt="">' : '<span class="vide"></span>') + '</a>' +
-      '<span>' + lien + ' style="text-decoration:none"><span class="texte">' + (esc(p.texte) || 'Sans texte') + '</span></a>' +
-      '<span class="meta">' + date + (p.son ? ' · ' + p.son : '') + (p.duree_moyenne_s ? ' · regardé ' + String(p.duree_moyenne_s).replace('.', ',') + ' s en moyenne' : '') +
+      '<span>' + lien + ' style="text-decoration:none"><span class="texte">' + (esc(p.texte) || 'No caption') + '</span></a>' +
+      '<span class="meta">' + date + (p.son ? ' · ' + p.son : '') + (p.duree_moyenne_s ? ' · watched ' + p.duree_moyenne_s + ' s on average' : '') +
       ((p.essai && (p.vues || 0) >= 2000) ? '<span class="badge">2K+</span>' : '') +
-      (p.corrige ? '<span class="corr">CHIFFRE DE L\\'APP</span>' : '') + '</span>' +
-      ((p.accroche || p.format || p.musique) ? '<span class="notes">' + [p.accroche ? '<i>Accroche</i> « ' + esc(p.accroche) + ' »' : '', p.format ? '<i>Format</i> ' + esc(p.format) : '', p.musique ? '<i>Musique</i> ' + esc(p.musique) : ''].filter(Boolean).join(' · ') + '</span>' : '') +
-      '<span class="chiffres">' + c('vues', 'vues', p.vues) + c('enregistrements', 'enreg.', p.enregistrements) + c('partages', 'partages', p.partages) + c('portee', 'portée', p.portee) + '<span><b>' + n(p.likes) + '</b> likes</span></span>' +
-      (p.genre === 'reel' ? '<button class="edit" data-noter="' + esc(p.lien) + '">' + ((p.accroche || p.format || p.musique) ? 'Modifier mes notes' : 'Noter l\\'accroche, le format, la musique') + '</button> ' +
+      (p.corrige ? '<span class="corr">APP NUMBER</span>' : '') + '</span>' +
+      ((p.accroche || p.format || p.musique) ? '<span class="notes">' + [p.accroche ? '<i>Hook</i> “' + esc(p.accroche) + '”' : '', p.format ? '<i>Format</i> ' + esc(p.format) : '', p.musique ? '<i>Music</i> ' + esc(p.musique) : ''].filter(Boolean).join(' · ') + '</span>' : '') +
+      '<span class="chiffres">' + c('vues', 'views', p.vues) + c('enregistrements', 'saves', p.enregistrements) + c('partages', 'shares', p.partages) + c('portee', 'reach', p.portee) + '<span><b>' + n(p.likes) + '</b> likes</span></span>' +
+      (p.genre === 'reel' ? '<button class="edit" data-noter="' + esc(p.lien) + '">' + ((p.accroche || p.format || p.musique) ? 'Edit my notes' : 'Note the hook, format and music') + '</button> ' +
       '<span class="form note" data-fnote="' + esc(p.lien) + '" hidden>' +
-      '<input placeholder="Accroche (le texte ou la phrase du début)" value="' + esc(p.accroche || '') + '">' +
+      '<input placeholder="Hook (the opening text or line)" value="' + esc(p.accroche || '') + '">' +
       '<input list="dl-format" placeholder="Format" value="' + esc(p.format || '') + '">' +
-      '<input list="dl-musique" placeholder="Musique" value="' + esc(p.musique || '') + '">' +
-      '<button data-snote="' + esc(p.lien) + '">Enregistrer</button>' +
-      '<span class="aide">Format et musique : tes réponses déjà tapées reviennent en proposition, pour que les reels se rangent ensemble.</span></span>' : '') +
-      '<button class="edit" data-edit="' + esc(p.lien) + '">' + (p.corrige ? 'Modifier le chiffre de l\\'app' : 'Corriger avec le chiffre de l\\'app') + '</button>' +
+      '<input list="dl-musique" placeholder="Music" value="' + esc(p.musique || '') + '">' +
+      '<button data-snote="' + esc(p.lien) + '">Save</button>' +
+      '<span class="aide">Format and music: your earlier answers come back as suggestions, so reels group together.</span></span>' : '') +
+      '<button class="edit" data-edit="' + esc(p.lien) + '">' + (p.corrige ? 'Edit the app number' : 'Correct with the app number') + '</button>' +
       '<span class="form" data-form="' + esc(p.lien) + '" hidden>' +
-      '<input inputmode="numeric" placeholder="Vues" value="' + (p.corrige && p.vues != null ? p.vues : '') + '">' +
-      '<input inputmode="numeric" placeholder="Comptes touchés" value="' + (p.corrige && p.portee != null ? p.portee : '') + '">' +
-      '<button data-save="' + esc(p.lien) + '">Enregistrer</button>' +
-      '<span class="aide">Les chiffres de l\\'app, dans Voir les statistiques. Videz les deux cases pour revenir au chiffre de Meta' + (p.corrige ? ' (' + n(p.vues_meta) + ' vues)' : '') + '.</span>' +
+      '<input inputmode="numeric" placeholder="Views" value="' + (p.corrige && p.vues != null ? p.vues : '') + '">' +
+      '<input inputmode="numeric" placeholder="Accounts reached" value="' + (p.corrige && p.portee != null ? p.portee : '') + '">' +
+      '<button data-save="' + esc(p.lien) + '">Save</button>' +
+      '<span class="aide">The numbers from the app, in View insights. Empty both boxes to go back to Meta\\'s number' + (p.corrige ? ' (' + n(p.vues_meta) + ' views)' : '') + '.</span>' +
       '</span></span></div>';
   }).join('');
-  if (posts.length > 60) h += '<div class="vide-msg">Les 60 premiers sur ' + posts.length + '.</div>';
+  if (posts.length > 60) h += '<div class="vide-msg">First 60 of ' + posts.length + '.</div>';
   return h;
 }
 
 function dessiner() {
-  if (!D) { app.innerHTML = '<p>Aucun relevé pour l\\'instant.</p>'; return; }
-  document.getElementById('maj').textContent = '@' + D.compte.pseudo + ' · relevé du ' + new Date(D.releve).toLocaleString('fr-BE', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+  if (!D) { app.innerHTML = '<p>No data yet.</p>'; return; }
+  document.getElementById('maj').textContent = '@' + D.compte.pseudo + ' · updated ' + new Date(D.releve).toLocaleString('en-GB', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
   app.innerHTML = '<datalist id="dl-format">' + listeDe('format').map(v => '<option value="' + esc(v) + '">').join('') + '</datalist>' +
     '<datalist id="dl-musique">' + listeDe('musique').map(v => '<option value="' + esc(v) + '">').join('') + '</datalist>' +
     haut() + '<div id="liste">' + liste() + '</div>' +
-    ((D.alertes || []).length ? '<div class="alerte">Certains chiffres n\\'ont pas pu être lus : ' + esc(D.alertes.join(' ; ')) + '</div>' : '');
+    ((D.alertes || []).length ? '<div class="alerte">Some numbers could not be read: ' + esc(D.alertes.join(' ; ')) + '</div>' : '');
 }
 const CLE = new URLSearchParams(location.search).get('key') || '';
 app.addEventListener('click', async e => {
@@ -344,7 +344,7 @@ app.addEventListener('click', async e => {
       const p = D.posts.find(x => x.lien === b.dataset.snote);
       if (p) { p.accroche = a.value.trim() || undefined; p.format = fo.value.trim() || undefined; p.musique = mu.value.trim() || undefined; }
       const y = window.scrollY; dessiner(); window.scrollTo(0, y);
-    } catch { b.disabled = false; b.textContent = 'Réessayer'; }
+    } catch { b.disabled = false; b.textContent = 'Try again'; }
     return;
   }
   if (b.dataset.edit) {
@@ -360,7 +360,7 @@ app.addEventListener('click', async e => {
       const rep = await fetch('/insta/correction?key=' + encodeURIComponent(CLE), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ lien: b.dataset.save, vues: chiffre(v), portee: chiffre(r) }) });
       if (!rep.ok) throw 0;
       location.reload();
-    } catch { b.disabled = false; b.textContent = 'Réessayer'; }
+    } catch { b.disabled = false; b.textContent = 'Try again'; }
     return;
   }
   if (b.dataset.o) { onglet = b.dataset.o; filtre = null; }

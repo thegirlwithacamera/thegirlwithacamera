@@ -118,9 +118,9 @@ function table(title, rows) {
             `<td>${r.d1}</td><td>${r.d7}</td><td>${r.d30}</td><td>${r.total}</td></tr>`,
         )
         .join("")
-    : `<tr><td colspan="5" class="empty">Aucun clic pour l'instant.</td></tr>`;
+    : `<tr><td colspan="5" class="empty">No clicks yet.</td></tr>`;
   return (
-    `<h2>${esc(title)}</h2><div class="bloc"><table><thead><tr><th></th><th>Aujourd'hui</th><th>7 jours</th><th>30 jours</th><th>Total</th></tr></thead>` +
+    `<h2>${esc(title)}</h2><div class="bloc"><table><thead><tr><th></th><th>Today</th><th>7 days</th><th>30 days</th><th>Total</th></tr></thead>` +
     `<tbody>${body}</tbody></table></div>`
   );
 }
@@ -144,16 +144,16 @@ export function pageClics(rows, cle, ou) {
   const bySource = sum(
     rows,
     (r) => r.source,
-    (k) => (k === "direct" ? "Lien en bio (direct)" : k === "dm" ? "Bouton du DM" : k),
+    (k) => (k === "direct" ? "Link in bio (direct)" : k === "dm" ? "DM button" : k),
   );
   const dm = sum(rows.filter((r) => r.source === "dm"), (r) => r.link, (k) => LABELS[k] || k);
-  return `<!doctype html><html lang="fr"><head><meta charset="utf-8">
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<title>Clics de la page lien en bio</title>
+<title>Links · The Girl with a Camera Studio</title>
 ${POLICES}
 <style>
 ${BASE}
-p.sub{color:var(--muted);margin:-14px 0 8px;font-size:13.5px;max-width:52ch}
+p.sub{color:var(--muted);margin:-10px 0 8px;font-size:13.5px;max-width:52ch}
 .bloc{background:var(--matcha-soft);border-radius:20px;padding:8px 18px 10px}
 table{width:100%;border-collapse:collapse}
 th{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;text-align:right;padding:10px 0 8px 10px}
@@ -164,11 +164,11 @@ td.empty{text-align:left;color:var(--muted);font-style:italic;padding-left:0}
 .bar{position:absolute;left:0;bottom:5px;height:3px;border-radius:3px;background:var(--fraise)}
 @media(max-width:520px){th,td{padding-left:6px;font-size:13px}}
 </style></head><body><main>
-${entete("Clics du <em>lien en bio</em>", "clics", cle, ou)}
-<p class="sub">Mis à jour à chaque ouverture de cette page. Aucune donnée sur les visiteurs, seulement le nombre de clics par lien.</p>
-${table("Par lien", byLink)}
-${table("D'où viennent les clics", bySource)}
-${table("Clics venus du bouton du DM", dm)}
+${entete("clics", cle, ou)}
+<p class="sub">Clicks on your link in bio page. Updated every time you open this page. No data on visitors, only the number of clicks per link.</p>
+${table("By link", byLink)}
+${table("Where clicks come from", bySource)}
+${table("Clicks from the DM button", dm)}
 </main></body></html>`;
 }
 
