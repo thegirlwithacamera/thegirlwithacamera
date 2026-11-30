@@ -4,6 +4,7 @@ import { PageHead } from "../components/editorial";
 import { pageMeta } from "@/lib/seo";
 import ProductBox from "./ProductBox";
 import s from "./store.module.css";
+import { CAT_COLOR, GUIDES } from "./guides";
 
 // Boutique : chaque produit s'affiche par son packshot, le detail (sliders,
 // achat) vit sur sa propre page. Concue pour accueillir les prochains
@@ -26,7 +27,19 @@ const PRODUCTS = [
     alt: "Shy With A Camera, the street photography guide for shy people",
     box: { front: "/store/shy-box-front.jpg", spine: "/store/shy-box-spine.jpg", color: "#1c3a2c", edge: "#efe7d8", depth: 0.07, delay: -3.5 },
   },
-] as const;
+];
+
+const ALL = [
+  ...PRODUCTS,
+  ...GUIDES.map((g, i) => ({
+    slug: g.slug,
+    image: `/store/${g.slug}.jpg`,
+    name: g.name,
+    meta: { fr: `${g.fr.tagline} · ${g.price}`, en: `${g.en.tagline} · ${g.price}` },
+    alt: g.name,
+    box: { front: `/store/${g.slug}-box-front.jpg`, spine: `/store/${g.slug}-box-spine.jpg`, color: CAT_COLOR[g.cat], edge: "#efe7d8", depth: g.depth, delay: -(i % 4) * 1.75 },
+  })),
+];
 
 interface Props {
   params: Promise<{ lang: "fr" | "en" }>;
@@ -49,8 +62,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: "Store",
     description:
       lang === "fr"
-        ? "La boutique de Sandrine Ceuppens : presets Lightroom et objets à venir."
-        : "Sandrine Ceuppens' store: Lightroom presets and more to come.",
+        ? "La boutique de Sandrine Ceuppens : presets Lightroom, guides et guides Claude pour créateurs."
+        : "Sandrine Ceuppens' store: Lightroom presets, guides and Claude guides for creators.",
     image: "/store/street.jpg",
   });
 }
@@ -72,7 +85,7 @@ export default async function StorePage({ params }: Props) {
       <div className={s.container}>
         <PageHead title={t.title} />
         <div className={s.grid}>
-          {PRODUCTS.map((p) => (
+          {ALL.map((p) => (
             <Link key={p.slug} href={`/${lang}/store/${p.slug}`} className={s.card}>
               <ProductBox
                 front={p.box.front}
