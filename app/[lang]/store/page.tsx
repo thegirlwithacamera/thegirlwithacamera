@@ -17,7 +17,7 @@ const PRODUCTS = [
     name: "Street",
     meta: { fr: "Le preset signature · 9 €", en: "The signature preset · 9 €" },
     alt: "Street, the signature Lightroom preset",
-    box: { front: "/store/street-box-front.jpg", spine: "/store/street-box-spine.jpg", color: "#b02c1e", edge: "#b02c1e", depth: 0.15, delay: 0 },
+    box: { front: "/store/street-box-front.jpg", spine: "/store/street-box-spine.jpg", color: "#7a1f2b", edge: "#7a1f2b", depth: 0.18, delay: 0 },
   },
   {
     slug: "shy",
@@ -25,7 +25,7 @@ const PRODUCTS = [
     name: "Shy With A Camera",
     meta: { fr: "Le guide street pour les timides · 12 €", en: "The shy street guide · 12 €" },
     alt: "Shy With A Camera, the street photography guide for shy people",
-    box: { front: "/store/shy-box-front.jpg", spine: "/store/shy-box-spine.jpg", color: "#b02c1e", edge: "#efe7d8", depth: 0.07, delay: -3.5 },
+    box: { front: "/store/shy-box-front.jpg", spine: "/store/shy-box-spine.jpg", color: "#7a1f2b", edge: "#efe7d8", depth: 0.13, delay: -3.5 },
   },
 ];
 
