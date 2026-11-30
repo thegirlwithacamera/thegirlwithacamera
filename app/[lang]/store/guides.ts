@@ -11,7 +11,7 @@ export interface Guide {
   en: { tagline: string; lede: string; inside: string[]; files?: string };
 }
 
-export const CAT_COLOR = { start: "#e8a8b6", business: "#9ecbe8", build: "#7f9a4c" } as const;
+export const CAT_COLOR = { start: "#1f2f4d", business: "#9ecbe8", build: "#7f9a4c" } as const;
 
 export const GUIDES: Guide[] = [
   {
