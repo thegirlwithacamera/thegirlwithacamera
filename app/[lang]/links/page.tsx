@@ -38,7 +38,7 @@ const PRODUCTS = [
     cta: "Get the guide",
     href: "/en/store/shy",
     alt: "Shy With A Camera, the street photography guide for shy people",
-    box: { front: "/store/shy-box-front.jpg", spine: "/store/shy-box-spine.jpg", color: "#1c3a2c", edge: "#efe7d8", depth: 0.07, delay: -3.5 },
+    box: { front: "/store/shy-box-front.jpg", spine: "/store/shy-box-spine.jpg", color: "#b02c1e", edge: "#efe7d8", depth: 0.07, delay: -3.5 },
   },
 ] as const;
 

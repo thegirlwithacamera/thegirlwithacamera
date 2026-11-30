@@ -39,15 +39,15 @@
 }
 
 .container {
-  max-width: 880px;
+  max-width: 1080px;
   margin: 0 auto;
   padding: 0 40px;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 420px));
-  gap: 48px;
+  grid-template-columns: repeat(3, minmax(0, 320px));
+  gap: 48px 40px;
   margin-top: 56px;
   justify-content: center;
 }
@@ -83,6 +83,12 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--stone);
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 340px));
+  }
 }
 
 @media (max-width: 767px) {

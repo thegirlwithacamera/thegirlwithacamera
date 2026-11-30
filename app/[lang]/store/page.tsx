@@ -25,7 +25,7 @@ const PRODUCTS = [
     name: "Shy With A Camera",
     meta: { fr: "Le guide street pour les timides · 12 €", en: "The shy street guide · 12 €" },
     alt: "Shy With A Camera, the street photography guide for shy people",
-    box: { front: "/store/shy-box-front.jpg", spine: "/store/shy-box-spine.jpg", color: "#1c3a2c", edge: "#efe7d8", depth: 0.07, delay: -3.5 },
+    box: { front: "/store/shy-box-front.jpg", spine: "/store/shy-box-spine.jpg", color: "#b02c1e", edge: "#efe7d8", depth: 0.07, delay: -3.5 },
   },
 ];
 
