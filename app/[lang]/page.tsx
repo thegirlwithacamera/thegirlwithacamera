@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { NAV_MORE } from "./components/nav";
 import { pageMeta } from "@/lib/seo";
 import Cover from "./components/Cover";
 
@@ -42,6 +43,17 @@ export default async function HomePage({ params }: Props) {
       label="Aerial view of a village above a waterfall, Lake Como, filmed by Sandrine Ceuppens"
       tl={<p>Brussels<br />Belgium</p>}
       tr={<Link href="/en/about">The Girl With A Camera</Link>}
+      br={
+        <>
+          {NAV_MORE.map((l) => (
+            <Link key={l.href + l.label} href={l.href}>{l.label}</Link>
+          ))}
+          {/* Liens legaux discrets, demandes pour l'audit de l'API YouTube (02/12). */}
+          <span style={{ fontSize: "0.62em", opacity: 0.75, marginTop: "0.6em" }}>
+            <Link href="/en/privacy-policy">Privacy</Link> · <Link href="/en/terms">Terms</Link>
+          </span>
+        </>
+      }
       center={
         <>
           <h1>Sandrine Ceuppens</h1>
