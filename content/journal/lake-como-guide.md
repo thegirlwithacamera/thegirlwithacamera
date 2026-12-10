@@ -67,7 +67,7 @@ We visited **Villa Cipressi** and its terraced gardens, and the gates that open 
 - **The Passeggiata degli Innamorati,** four hundred metres of walkway between the ferry dock and the villas. Walk it before the first boats, and again at sunset when the mountains on the western shore catch the last light.
 - **The church of San Giorgio,** on the main square, and the small beach below the village if the weather is with you.
 
-[Book a 90 minute boat tour from Varenna](https://www.getyourguide.com/varenna-l106152/excursion-touristique-en-bateau-de-90-minutes-a-partir-de-varenna-t641294/?partner_id=SFWXKHX&utm_medium=online_publisher&cmp=lake-como-guide)
+[Book a shared sunset boat tour from Varenna, with a prosecco aperitif](https://www.getyourguide.com/varenna-l106152/varenna-shared-sunset-boat-tour-with-a-prosecco-aperitif-t537648/?partner_id=SFWXKHX&utm_medium=online_publisher&cmp=lake-como-guide)
 
 ### Breakfast at Bar il Molo
 

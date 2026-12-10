@@ -19,7 +19,7 @@ Mine is the Diary Edition, and it lives up to its name: it is my own way of jour
 
 ## Good to know: the GR III is no longer produced
 
-Ricoh ended production of the GR III in 2025, because of difficulties sourcing parts, and replaced it with the GR IV. You can still find the GR III second hand, but if you want a new camera today, [the Ricoh GR IV](https://www.amazon.com.be/dp/B0G881XZDK?tag=sandrinecppns-21) is its successor. On Amazon Belgium, it is sold in the GR IV HDF version, with a built-in diffusion filter.
+Ricoh ended production of the GR III in 2025, because of difficulties sourcing parts, and replaced it with the GR IV. You can still find the GR III second hand, but if you want a new camera today, [the Ricoh GR IV](https://www.amazon.com.be/dp/B0FN6C85CJ?tag=sandrinecppns-21) is its successor. On Amazon Belgium, it is sold in the GR IV HDF version, with a built-in diffusion filter.
 
 Be careful with batteries: the GR IV does not use the same one. It takes [the Ricoh DB-120 battery](https://www.amazon.com.be/dp/B0FNS3TRRC?tag=sandrinecppns-21), not the DB-110 of the GR III.
 
@@ -104,7 +104,7 @@ A few of my photographs taken with it, in Tokyo, Paris and Prague.
 
 Small, fast, and with its recipes, the GR III Diary Edition lives up to its name: it is my diary.
 
-[Shop the Ricoh GR IV, the successor of the GR III](https://www.amazon.com.be/dp/B0G881XZDK?tag=sandrinecppns-21)
+[Shop the Ricoh GR IV, the successor of the GR III](https://www.amazon.com.be/dp/B0FN6C85CJ?tag=sandrinecppns-21)
 
 
 ## Shot on the GR III
