@@ -54,7 +54,7 @@ Even the most expensive shops here are cheaper than buying the same piece at hom
 
 - **Vintage Qoo**, Shinsaibashi-suji 1-1-16, 11:30am to 8pm. Over 3,000 pieces from the 1960s to the 2010s, on two floors.
 - **Brand Gallery**, Higashi-Shinsaibashi 1-17-27, closed on Wednesdays.
-- **Amico Vintage**, Okuno Building, second floor, Higashi-Shinsaibashi.
+- **Amico Vintage**, Higashi-Shinsaibashi 1-16-15, Okuno Building, second floor, 1pm to 9pm every day. Archive clothes too (Comme des Garçons, Yohji Yamamoto, Issey Miyake), every piece checked by authenticators before it goes on sale.
 
 **The bargains.** Busier, less polished shops. This is where the old Epi Vuittons are.
 
