@@ -116,4 +116,6 @@ Most of the street photographs in these guides were taken with it:
 - [Osaka travel guide](/en/journal/osaka-guide)
 - [Kyoto travel guide](/en/journal/kyoto-guide)
 
+My Lightroom preset, [Street](/en/store/street), is built on my in-camera Ricoh recipe.
+
 Affiliate disclosure: some links in this article are affiliate links. If you buy or book through them, I earn a small commission at no extra cost to you. [More](/en/affiliate-disclosure)

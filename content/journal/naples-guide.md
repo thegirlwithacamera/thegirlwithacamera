@@ -107,4 +107,6 @@ More from Italy:
 - [Florence travel guide: sunrise over the city, the Boboli Gardens and vintage shopping](/en/journal/florence-guide)
 - [Lake Como travel guide: Varenna, Bellagio and Menaggio](/en/journal/lake-como-guide)
 
+Too shy to photograph strangers? So am I. I wrote [Shy With A Camera](/en/store/shy), my street photography guide for shy people.
+
 Affiliate disclosure: some links in this article are affiliate links. If you buy or book through them, I earn a small commission at no extra cost to you. [More](/en/affiliate-disclosure)

@@ -167,4 +167,6 @@ More from Slovenia:
 
 - [Lake Bled travel guide: walk the loop, swim for free, climb Mala Osojnica](/en/journal/lake-bled-guide)
 
+Too shy to photograph strangers? So am I. I wrote [Shy With A Camera](/en/store/shy), my street photography guide for shy people.
+
 Affiliate disclosure: some links in this article are affiliate links. If you buy or book through them, I earn a small commission at no extra cost to you. [More](/en/affiliate-disclosure)
