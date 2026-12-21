@@ -43,7 +43,7 @@ const nextConfig: NextConfig = {
       // 17/09 : les six premiers articles sont repassés en brouillon, décision
       // de Sandrine, pour les refaire en vrais guides. Leurs adresses renvoient
       // vers le journal en attendant (redirection temporaire).
-      { source: "/en/journal/:slug(interrail-twelve-stops|interrail-how-i-used-the-pass|interrail-what-i-packed|whats-in-my-camera-bag|my-first-drone)", destination: "/en/journal", permanent: false },
+      { source: "/en/journal/:slug(interrail-twelve-stops|interrail-how-i-used-the-pass|interrail-what-i-packed|whats-in-my-camera-bag)", destination: "/en/journal", permanent: false },
       { source: "/en/journal/category/:key(interrail)", destination: "/en/journal", permanent: false },
       { source: "/en/journal/destination/:key", destination: "/en/journal/category/:key", permanent: true },
       { source: "/en/diary/:slug", destination: "/en/journal", permanent: true },
