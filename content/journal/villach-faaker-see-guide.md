@@ -1,5 +1,6 @@
 ---
 title: Villach and Lake Faak travel guide: a charming town and a turquoise lake to disconnect
+seoTitle: "Villach and Lake Faak travel guide: three nights"
 tile: Villach & Lake Faak
 date: 2026-09-12
 section: travel

@@ -1,5 +1,7 @@
 ---
 title: "Tokyo center: Akihabara, Jimbocho, Ochanomizu, Tokyo Station, Otemachi and Kagurazaka"
+seoTitle: "Tokyo center guide: Akihabara, Jimbocho and Kagurazaka"
+description: "The center of Tokyo on foot: film cameras in Akihabara, the bookshops of Jimbocho, the guitar street of Ochanomizu, and the alleys of Kagurazaka."
 tile: Tokyo center
 date: 2026-09-20
 section: travel

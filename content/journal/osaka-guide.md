@@ -1,5 +1,6 @@
 ---
 title: "Osaka travel guide: go beyond Dotonbori"
+description: "Three days in Osaka in November: the castle, Dotonbori and the quiet streets, a tiny yakitori counter, and the best vintage shopping in Japan."
 tile: Osaka
 date: 2026-09-19
 section: travel

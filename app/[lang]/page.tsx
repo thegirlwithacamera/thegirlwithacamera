@@ -16,9 +16,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMeta({
     lang: "en",
     path: "",
-    title: "The Girl With A Camera · Sandrine Ceuppens, travel photographer, filmmaker & content creator",
+    title: "The Girl With A Camera · Hotel and travel photographer",
     description:
-      "Sandrine Ceuppens, travel photographer and content creator based in Brussels. Hotels and destinations, photographed and filmed the way they feel. Travelling worldwide.",
+      "Sandrine Ceuppens, travel photographer and content creator based in Brussels. Hotels and destinations, photographed and filmed the way they feel.",
   });
 }
 

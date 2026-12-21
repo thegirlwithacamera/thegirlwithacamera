@@ -1,5 +1,7 @@
 ---
 title: Graz travel guide: a peaceful city, red rooftops and the Schlossberg
+seoTitle: "Graz travel guide: Schlossberg, rooftops, where to eat"
+description: "One night in Graz between Ljubljana and Vienna: the Schlossberg at sunset, the Kunsthaus, dinner at Der Steirer, and why you should stay longer."
 tile: Graz
 date: 2026-09-06
 section: travel

@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMeta({
     lang,
     path: "/creator",
-    title: "Brands",
+    title: lang === "fr" ? "Marques · Films et UGC" : "Brands · Brand films and UGC",
     description:
       lang === "fr"
         ? "Films de marque cinématiques et vidéo verticale pour les réseaux, en influence ou en UGC. Collaborations avec Ricoh, Pentax, Insta360 et Godox."

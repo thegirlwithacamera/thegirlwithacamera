@@ -1,5 +1,7 @@
 ---
 title: "Tokyo east: Minowa, Iriya, Minami-Senju, Nippori, Asakusa and Ueno"
+seoTitle: "Tokyo east guide: Asakusa, Ueno, Minowa and Nippori"
+description: "The east of Tokyo, where I stayed in June 2026: dawn walks in Minowa and Minami-Senju, two izakaya in Asakusa, a lucky cat shrine, and Ueno at night."
 tile: Tokyo east
 date: 2026-09-20
 section: travel

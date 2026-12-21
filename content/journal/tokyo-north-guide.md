@@ -1,5 +1,6 @@
 ---
 title: "Tokyo north: Ikebukuro, Otsuka, Sugamo and the hydrangeas of Asukayama"
+seoTitle: "Tokyo north guide: Ikebukuro, Otsuka and Sugamo"
 tile: Tokyo north
 date: 2026-09-20
 section: travel

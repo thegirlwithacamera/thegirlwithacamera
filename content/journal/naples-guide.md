@@ -1,5 +1,6 @@
 ---
 title: Naples travel guide: dirty, intimidating, and very good for street photography
+seoTitle: "Naples travel guide: two days of street photography"
 tile: Naples
 date: 2026-09-08
 section: travel

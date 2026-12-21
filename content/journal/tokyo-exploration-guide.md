@@ -1,5 +1,7 @@
 ---
 title: "Tokyo exploration: twelve days alone, one direction a day"
+seoTitle: "Tokyo alone: twelve days, one direction a day"
+description: "Twelve days alone in Tokyo in June 2026: one direction a day, then on foot. Where I stayed, where I got my films developed, and the five zones I walked."
 tile: Tokyo
 date: 2026-09-20
 section: travel

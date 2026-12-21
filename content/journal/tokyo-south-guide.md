@@ -1,5 +1,7 @@
 ---
 title: "Tokyo south: Tsukiji, Shiba, Musashi-Koyama, Nakameguro and Ebisu"
+seoTitle: "Tokyo south guide: Tsukiji, Nakameguro and Ebisu"
+description: "The south of Tokyo on foot: Tsukiji market, lunch in Shinbashi, Tokyo Tower from a distance, a long covered shopping street, and quiet Nakameguro."
 tile: Tokyo south
 date: 2026-09-20
 section: travel

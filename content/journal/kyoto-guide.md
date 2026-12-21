@@ -1,5 +1,7 @@
 ---
 title: "Kyoto travel guide: sunrise at Fushimi Inari, and a bathhouse for lunch"
+seoTitle: "Kyoto travel guide: Fushimi Inari at sunrise and more"
+description: "Four days in Kyoto in November: the empty torii at sunrise, Ninenzaka before the crowds, a café in an old bathhouse and a tattoo friendly onsen."
 tile: Kyoto
 date: 2026-09-20
 section: travel

@@ -1,5 +1,7 @@
 ---
 title: Barcelona travel guide: get off the beaten path, the second time is better
+seoTitle: "Barcelona travel guide: get off the beaten path"
+description: "A week in Barcelona for my second visit: the swing at Mirador d'Horta, Montjuïc, pinchos on Carrer de Blai, and why the city finally opened up."
 tile: Barcelona
 date: 2026-09-10
 section: travel

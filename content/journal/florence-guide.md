@@ -1,5 +1,6 @@
 ---
 title: Florence travel guide: sunrise over the city, the Boboli Gardens and vintage shopping
+seoTitle: "Florence travel guide: sunrise, Boboli and vintage"
 tile: Florence
 date: 2026-09-08
 section: travel

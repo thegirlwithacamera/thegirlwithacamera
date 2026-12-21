@@ -23,11 +23,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { series } = await params;
   const conf = JOURNAL_SERIES[series];
   if (!conf) return {};
+  // Titre et description pour Google (21/12) : les lieux ou appareils de la
+  // catégorie, lus dans les articles, donc à jour à chaque publication.
+  const posts = postsInSeries(series);
+  const travel = posts.every((p) => p.section === "travel");
+  const intro = travel ? `${conf.label} travel guides by photographer Sandrine Ceuppens` : `${conf.label}: articles by photographer Sandrine Ceuppens`;
+  let description = `${intro}: ${posts[0]?.tile ?? conf.label}`;
+  for (const p of posts.slice(1)) {
+    if (`${description}, ${p.tile}.`.length > 155) break;
+    description += `, ${p.tile}`;
+  }
   return pageMeta({
     lang: "en",
     path: `/journal/category/${series}`,
-    title: `${conf.label} · Journal`,
-    description: `Every ${conf.label} story from the journal of Sandrine Ceuppens.`,
+    title: travel ? `${conf.label} travel guides` : `${conf.label} · Journal`,
+    description: `${description}.`,
     image: conf.cover,
   });
 }

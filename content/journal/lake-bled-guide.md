@@ -1,5 +1,6 @@
 ---
 title: Lake Bled travel guide: walk the loop, swim for free, climb Mala Osojnica
+seoTitle: "Lake Bled travel guide: the loop, free swimming, viewpoint"
 tile: Lake Bled
 date: 2026-09-04
 section: travel

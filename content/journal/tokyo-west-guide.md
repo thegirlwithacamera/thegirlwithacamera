@@ -1,5 +1,7 @@
 ---
 title: "Tokyo west: Harajuku, Shibuya, Shinjuku, Shimokitazawa and Koenji"
+seoTitle: "Tokyo west guide: Shibuya, Shinjuku and Shimokitazawa"
+description: "The west of Tokyo on foot: Omotesando at 7am, film shopping in Shibuya, curry in a Kabukicho basement, and vintage in Shimokitazawa and Koenji."
 tile: Tokyo west
 date: 2026-09-20
 section: travel

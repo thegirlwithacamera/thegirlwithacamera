@@ -50,8 +50,12 @@ export function pageMeta({
   const isDefault = !image;
   const imageUrl = `${site.url}${image ?? "/og-image.jpg"}`;
 
+  // Google coupe un titre vers 60 signes et affiche déjà le nom du site à
+  // côté (21/12). Quand le suffixe du gabarit ferait déborder, on l'enlève.
+  const fits = `${title} · ${site.tagline}`.length <= 60;
+
   return {
-    title,
+    title: fits ? title : { absolute: title },
     description,
     alternates: {
       canonical: `/${lang}${path}`,

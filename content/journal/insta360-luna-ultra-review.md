@@ -1,5 +1,6 @@
 ---
 title: Insta360 Luna Ultra review: the vlogging camera I use for cinematic travel and hotel videos
+seoTitle: "Insta360 Luna Ultra review for travel and hotel videos"
 tile: Luna Ultra
 date: 2026-09-05
 section: creator

@@ -1,5 +1,7 @@
 ---
 title: "Tokyo for first timers: the big sights, and where I felt at home"
+seoTitle: "Tokyo for first timers: the big sights and my tips"
+description: "My first time in Tokyo, at both ends of a first trip to Japan: the big sights, the Pokémon stores, a curry counter, Halloween, and a tattoo."
 tile: Tokyo, first time
 date: 2026-09-20
 section: travel

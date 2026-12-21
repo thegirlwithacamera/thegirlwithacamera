@@ -1,5 +1,6 @@
 ---
 title: "Lake Como travel guide: Varenna, Bellagio and Menaggio"
+description: "Two days on Lake Como: the coloured houses of Varenna, Bellagio, Menaggio, the ferries, where we ate in each village, and why to get up early."
 tile: Lake Como
 date: 2026-09-26
 section: travel

@@ -1,5 +1,7 @@
 ---
 title: Prague travel guide: the castle district at dawn, two good addresses and the traps to avoid
+seoTitle: "Prague travel guide: the castle at dawn, traps to avoid"
+description: "Three nights in Prague: dawn walks in the castle district, an almond café, fried cheese with locals, and an honest word about tips and ride apps."
 tile: Prague
 date: 2026-09-10
 section: travel

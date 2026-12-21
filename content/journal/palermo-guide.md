@@ -1,5 +1,6 @@
 ---
 title: Palermo travel guide: markets, street food and a wine bar worth the trip
+seoTitle: "Palermo travel guide: markets, street food and wine"
 tile: Palermo
 date: 2026-09-14
 section: travel
