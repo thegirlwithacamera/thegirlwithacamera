@@ -13,7 +13,7 @@ import type { Category, Clip, Mode } from "./constants";
 type Lang = "fr" | "en";
 type Meta = { brand?: string; project?: { fr: string; en: string } | string; mode?: Mode | null; cat?: Category; lead?: boolean };
 
-const BRANDS = ["Insta360", "Ricoh", "Pentax", "Kodak", "Nishika", "Telesin", "Godox", "Tokyo", "Antidote", "Candido", "Tilta", "Camera Affair", "Bronkey", "Amazing Asia"];
+const BRANDS = ["Insta360", "Ricoh", "Pentax", "Kodak", "Nishika", "Telesin", "Godox", "Tokyo", "Antidote", "Candido", "Tilta", "Camera Affair", "Bronkey", "Amazing Asia", "Sandqvist"];
 
 // Métier par marque, d'après Sandrine (30/10). Une marque absente d'ici
 // n'apparaît pas sur Brands : Kodak n'est pas un client, Nishika n'avait que
@@ -35,6 +35,9 @@ const MODE_BY_BRAND: Record<string, Mode> = {
   // Amazing Asia (10/11) : festival, quatre vidéos UGC (Eat, Feel, Play,
   // Shop). Catégorie Événements par le dossier EVENTS.
   "Amazing Asia": "ugc",
+  // Sandqvist (21/12) : deux sacs, tournés pour la marque. Catégorie Mode par
+  // le dossier FASHION.
+  Sandqvist: "ugc",
 };
 
 // Catégorie par marque (09/11). Gear : tout le matériel, appareils photo,

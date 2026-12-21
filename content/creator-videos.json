@@ -5,6 +5,7 @@
       "CINEMATIC",
       "EVENTS",
       "EXPERIENCES",
+      "FASHION",
       "GEAR",
       "TALK",
       "UNBOXING"
@@ -165,6 +166,15 @@
     ],
     "dirs": []
   },
+  "FASHION": {
+    "files": [
+      "Sandqvist Grid Crossbody.jpg",
+      "Sandqvist Grid Crossbody.mp4",
+      "Sandqvist Leather Tote Backpack.jpg",
+      "Sandqvist Leather Tote Backpack.mp4"
+    ],
+    "dirs": []
+  },
   "GEAR": {
     "files": [
       "Bronkey Strap.jpg",
@@ -179,6 +189,8 @@
       "Candido 400.mp4",
       "Candido 800.jpg",
       "Candido 800.mp4",
+      "Godox A2.jpg",
+      "Godox A2.mp4",
       "Godox C100.jpg",
       "Godox C100.mp4",
       "Godox IM30 Pro.jpg",
