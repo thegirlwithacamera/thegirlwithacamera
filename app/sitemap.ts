@@ -4,6 +4,8 @@ import path from "path";
 import { site } from "@/lib/site";
 import { PHOTO_CATEGORIES } from "@/app/[lang]/photographer/constants";
 import { countCasePhotos, readCaseChapters } from "@/lib/portfolio";
+import { allPosts, JOURNAL_SERIES, postsInSeries } from "@/lib/journal";
+import { GUIDES } from "@/app/[lang]/store/guides";
 
 // Date de dernière modification d'un cas : celle de son dossier d'images.
 // Une date honnête vaut mieux qu'un "aujourd'hui" sur toutes les pages, que
@@ -60,6 +62,29 @@ function buildPaths(): Entry[] {
 
   for (const s of ["films", "social"]) {
     out.push({ path: `/creator/${s}`, priority: 0.6, changeFrequency: "monthly", lastModified: now });
+  }
+
+  // Guides vendus : une page par entrée de guides.ts.
+  for (const g of GUIDES) {
+    out.push({ path: `/store/${g.slug}`, priority: 0.8, changeFrequency: "monthly", lastModified: now });
+  }
+
+  // Journal (21/12) : chaque article publié et chaque catégorie qui en
+  // contient. allPosts() écarte déjà les brouillons, donc un article entre
+  // dans le plan du site le jour où il sort, sans rien faire. La date est
+  // celle de l'article : sur Vercel, celle du fichier est la date du build.
+  for (const key of Object.keys(JOURNAL_SERIES)) {
+    const dates = postsInSeries(key).map((p) => p.date).sort();
+    if (dates.length === 0) continue;
+    out.push({
+      path: `/journal/category/${key}`,
+      priority: 0.5,
+      changeFrequency: "monthly",
+      lastModified: new Date(dates[dates.length - 1]),
+    });
+  }
+  for (const p of allPosts()) {
+    out.push({ path: `/journal/${p.slug}`, priority: 0.7, changeFrequency: "monthly", lastModified: new Date(p.date) });
   }
 
   return out;
