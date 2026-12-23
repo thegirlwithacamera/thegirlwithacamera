@@ -97,7 +97,7 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: 40px 18px;
   margin-top: 8px;
 }
 
@@ -127,8 +127,19 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--stone);
+  margin: 0 0 4px;
+}
+
+.productPrice {
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  color: var(--ink);
   margin: 0 0 14px;
 }
+
+/* Le pack, troisieme produit : au centre sous les deux autres. */
+.product:nth-child(3) { grid-column: 1 / -1; }
+.product:nth-child(3) .productVisual { width: calc(50% - 9px); }
 
 .button {
   display: inline-flex;

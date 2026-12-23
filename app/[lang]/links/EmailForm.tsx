@@ -53,7 +53,7 @@ export default function EmailForm({ lang }: { lang: 'fr' | 'en' }) {
       </form>
       {status === 'error' && <p className={s.emailError}>Something went wrong. Try again.</p>}
       <p className={s.consent}>
-        By subscribing, you agree to receive an email when I release something new in the shop. Your address is only
+        By subscribing, you agree to receive an email when I release something new in the store. Your address is only
         used for that and is never shared. You can <Link href="/en/unsubscribe">unsubscribe</Link> at any time. <Link href="/en/privacy-policy">Privacy policy</Link>.
       </p>
     </>

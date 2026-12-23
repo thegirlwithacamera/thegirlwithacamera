@@ -17,7 +17,7 @@ interface Props {
 
 const LINKS = [
   { id: "collabs", label: "Work with me", note: "Brands, hotels, destinations", href: "/en/about#contact" },
-  { id: "shop", label: "Store", note: "Presets and guides", href: "/en/store" },
+  { id: "shop", label: "Store", note: "Presets, guides and packs", href: "/en/store" },
   { id: "journal", label: "Blog", note: "Stories from the road", href: "/en/journal" },
 ] as const;
 
@@ -25,7 +25,8 @@ const PRODUCTS = [
   {
     id: "product-street",
     name: "Street",
-    meta: "The signature preset · 9 €",
+    meta: "The signature preset",
+    price: "9 €",
     cta: "Get Street",
     href: "/en/store/street",
     alt: "Street, the signature Lightroom preset",
@@ -34,11 +35,22 @@ const PRODUCTS = [
   {
     id: "product-shy",
     name: "Shy With A Camera",
-    meta: "The shy street guide · 12 €",
+    meta: "The shy street guide",
+    price: "12 €",
     cta: "Get the guide",
     href: "/en/store/shy",
     alt: "Shy With A Camera, the street photography guide for shy people",
     box: { front: "/store/shy-box-front.jpg", spine: "/store/shy-box-spine.jpg", color: "#7a1f2b", edge: "#efe7d8", depth: 0.13, delay: -3.5 },
+  },
+  {
+    id: "product-street-shy",
+    name: "Street + Shy",
+    meta: "The preset and the guide",
+    price: "17 € instead of 21 €",
+    cta: "Get both",
+    href: "/en/store/street#pack",
+    alt: "The Street + Shy pack, the preset and the guide together",
+    box: { front: "/store/street-shy-pack-box-front.jpg", spine: "/store/street-shy-pack-box-spine.jpg", color: "#7a1f2b", edge: "#efe7d8", depth: 0.18, delay: -1.75 },
   },
 ] as const;
 
@@ -98,8 +110,8 @@ export default async function LinksPage({ params }: Props) {
         ))}
       </nav>
 
-      <section className={s.products} aria-label="Shop">
-        <p className={s.sectionTitle}>From the shop</p>
+      <section className={s.products} aria-label="Store">
+        <p className={s.sectionTitle}>From the store</p>
         <div className={s.grid}>
           {PRODUCTS.map((p) => (
             <article key={p.id} className={s.product}>
@@ -116,6 +128,7 @@ export default async function LinksPage({ params }: Props) {
               </TrackedLink>
               <h2 className={s.productName}>{p.name}</h2>
               <p className={s.productMeta}>{p.meta}</p>
+              <p className={s.productPrice}>{p.price}</p>
               <TrackedLink id={p.id} href={p.href} className={s.button}>
                 {p.cta}
               </TrackedLink>
@@ -124,7 +137,7 @@ export default async function LinksPage({ params }: Props) {
         </div>
       </section>
 
-      <section className={s.email} aria-label="Shop news by email">
+      <section className={s.email} aria-label="Store news by email">
         <p className={s.sectionTitle}>Be the first to know</p>
         <p className={s.emailSub}>One email when a new preset or guide comes out. Nothing else.</p>
         <EmailForm lang={lang} />
