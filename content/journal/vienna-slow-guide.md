@@ -53,6 +53,8 @@ Lange Gasse 13, in Josefstadt. A hotel dedicated to Austrian wine, with a list o
 
 ![Croissants for breakfast in Vienna](/images/journal/vienna/rathaus-breakfast-croissants.jpg)
 
+[Read my full review of Hotel Rathaus Wein & Design](/en/journal/stay-hotel-rathaus-vienna)
+
 [Check prices and availability at Hotel Rathaus Wein & Design](https://www.kqzyfj.com/click-101884973-15734897?url=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fat%2Frathaus-wein.html)
 
 ## Getting around Vienna

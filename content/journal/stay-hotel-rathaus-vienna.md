@@ -2,19 +2,24 @@
 title: "Where to stay in Vienna: Hotel Rathaus Wein & Design"
 tile: Rathaus Wein & Design
 kind: stay
-date: 2026-09-19
+date: 2026-12-23
 section: travel
 series: austria
 place: Vienna, Austria
-excerpt: > À COMPLÉTER
-draft: true
+cover: /images/portfolio/hospitality/hotel-rathaus-wien/1.jpg
+seoTitle: "Hotel Rathaus Wein & Design review: a wine hotel in Vienna"
+description: "My stay at Hotel Rathaus Wein & Design in Vienna: a bright, quiet room, an excellent breakfast with regional cheeses, the wine concept, and who it is for."
+excerpt: Two nights at Hotel Rathaus Wein & Design, the quiet hotel in Josefstadt where every room is dedicated to an Austrian winemaker.
+draft: false
 ---
 
 *I worked with Hotel Rathaus Wein & Design during this stay. The opinions and the photographs are my own.*
 
 We stayed two nights at Hotel Rathaus Wein & Design, in September 2026.
 
-> À COMPLÉTER : en une ou deux phrases, ce que tu as ressenti en arrivant.
+Calm. You forget that you are in the centre of Vienna. The hotel is elegant, and simple at the same time.
+
+![At the window of my room, in a bathrobe](/images/portfolio/hospitality/hotel-rathaus-wien/1.jpg)
 
 ## The hotel
 
@@ -30,27 +35,45 @@ Lange Gasse 13, in Josefstadt, the 8th district, a few minutes from the Rathaus 
 
 ## The room
 
-> À COMPLÉTER : ta chambre, ce qu'elle avait de particulier, la vue, le lit, la salle de bain.
+Big and bright, with a beautiful bathroom.
+
+![The room, with its bed and tall windows](/images/portfolio/hospitality/hotel-rathaus-wien/2.jpg)
+
+![The bed and its checked headboard](/images/portfolio/hospitality/hotel-rathaus-wien/3.jpg)
+
+![The green bathroom](/images/portfolio/hospitality/hotel-rathaus-wien/7.jpg)
+
+![The soaps, with their wine jokes](/images/portfolio/hospitality/hotel-rathaus-wien/10.jpg)
 
 ## Breakfast
 
-> À COMPLÉTER : servi où, jusqu'à quelle heure, ce qu'il y avait, ton avis.
+Excellent, above all the cheeses and the regional produce.
+
+![Cheese at the breakfast buffet](/images/journal/vienna/rathaus-breakfast-cheese.jpg)
+
+## The wine
+
+I tasted it, and it is the real plus of this hotel.
+
+![The desk, with a bottle and glasses](/images/portfolio/hospitality/hotel-rathaus-wien/4.jpg)
 
 ## What I loved
 
-> À COMPLÉTER : trois choses maximum.
+- **The service.**
+- **The wine concept.**
+- **The breakfast.**
 
 ## The downside
 
-> À COMPLÉTER : un vrai défaut, même petit.
+None, honestly. I did not find a real flaw.
 
 ## Who is it for?
 
-> À COMPLÉTER : pour qui, et pour qui non.
+Wine lovers, and couples.
 
 ## Practical
 
-**Price:** > À COMPLÉTER (fourchette par nuit)
+**Price:** I did not note what the room cost. Hotel comparison sites showed rooms from about 110 euros a night when I checked in December 2026, and it changes a lot with the dates.
 
 [Check prices and availability at Hotel Rathaus Wein & Design](https://www.kqzyfj.com/click-101884973-15734897?url=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fat%2Frathaus-wein.html)
 
@@ -60,6 +83,6 @@ Lange Gasse 13, in Josefstadt, the 8th district, a few minutes from the Rathaus 
 Lange Gasse 13, in Josefstadt, the 8th district, a few minutes from the Rathaus and the Ring.
 
 **Is Hotel Rathaus Wein & Design worth it?**
-> À COMPLÉTER
+For me, yes: the service, the wine and the breakfast, in a quiet street close to the centre.
 
 Affiliate disclosure: some links in this article are affiliate links. If you book through them, I earn a small commission at no extra cost to you. [More](/en/affiliate-disclosure)
