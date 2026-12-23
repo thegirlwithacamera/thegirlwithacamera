@@ -1,5 +1,6 @@
 // Visuels du pack Street + Shy, sur le modele du Beginner pack :
 //   public/store/street-shy-pack-box-front.jpg (900x1273), -box-spine.jpg (110x1273)
+//   la couverture Gumroad public/store/street-shy.jpg (1280x720)
 //   et le packshot public/store/street-shy-pack.jpg (1200x1500), pose sur
 //   l'ombre du packshot beginner-pack.jpg.
 // Lancer depuis la racine du site : node tools/pack_street_shy.cjs (playwright requis).
@@ -59,5 +60,8 @@ function matrix(w, h, q) {
   await shot(`${base}<body style="background:url(${jpg("beginner-pack")}) 0 0/1200px 1500px">
 ${face("street-shy-pack-box-spine", 110, [[197, 138], [253, 76], [253, 1424], [197, 1362]], "linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,.18))")}
 ${face("street-shy-pack-box-front", 900, [[253, 75], [921.5, 261.5], [921.5, 1239], [253, 1424]], "linear-gradient(105deg,transparent 40%,rgba(255,255,255,.12) 52%,transparent 64%)")}`, 1200, 1500, "street-shy-pack.jpg");
+  // Couverture Gumroad, comme celle du Beginner pack : les deux couvertures a plat.
+  const flat = (img, x) => `<img class="a" src="${jpg(img)}" style="left:${x}px;top:80px;width:396px;box-shadow:0 10px 34px rgba(0,0,0,.45)">`;
+  await shot(`${base}<body style="background:#e6e4df">${flat("street-box-front", 215)}${flat("shy-box-front", 669)}`, 1280, 720, "street-shy.jpg");
   await browser.close();
 })();
