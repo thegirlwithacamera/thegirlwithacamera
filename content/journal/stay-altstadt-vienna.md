@@ -6,6 +6,8 @@ date: 2026-09-19
 section: travel
 series: austria
 place: Vienna, Austria
+cover: /images/portfolio/hospitality/altstadt-vienna/02-red-salon/2.jpg
+seoTitle: "Altstadt Vienna review: an art hotel in Spittelberg"
 excerpt: Two nights at Altstadt Vienna, the boutique hotel in Spittelberg where every room is different and the owner's art hangs on the walls.
 draft: true
 ---
@@ -32,13 +34,27 @@ Kirchengasse 41, in Spittelberg, in the 7th district, a five minute walk from th
 
 **Good to know:** free bikes for guests, a rooftop terrace, pets under five kilos welcome for a fee, and it was the first hotel in Vienna to get the Austrian eco label.
 
+![The staircase of Altstadt Vienna](/images/portfolio/hospitality/altstadt-vienna/01-la-maison/1.jpg)
+
+![A corridor of the hotel, with its red carpet](/images/portfolio/hospitality/altstadt-vienna/01-la-maison/2.jpg)
+
+![The Red Salon](/images/portfolio/hospitality/altstadt-vienna/02-red-salon/12.jpg)
+
 ## The room
 
 > À COMPLÉTER : ta chambre (nom ou numéro si tu l'as), ce qu'elle avait de particulier, la vue, le lit, la salle de bain.
 
+![Sari's Home](/images/portfolio/hospitality/altstadt-vienna/03-saris-home/4.jpg)
+
+![The Felix Suite](/images/portfolio/hospitality/altstadt-vienna/04-felix-suite/7.jpg)
+
+![The Freud Suite](/images/portfolio/hospitality/altstadt-vienna/06-freud-suite/8.jpg)
+
 ## Breakfast
 
 > À COMPLÉTER : servi où, jusqu'à quelle heure, ce qu'il y avait, ce que tu en as pensé.
+
+![Breakfast cakes at Altstadt Vienna](/images/journal/vienna/altstadt-breakfast.jpg)
 
 ## The afternoon tea
 

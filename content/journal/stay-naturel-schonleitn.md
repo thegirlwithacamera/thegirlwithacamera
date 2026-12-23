@@ -54,7 +54,7 @@ Everything: the breakfast and its good products, the staff, the chalet.
 
 **Price:** > À COMPLÉTER (fourchette par nuit)
 
-> À COMPLÉTER : je n'ai pas trouvé la page Booking de cet hôtel, envoie-moi le lien si tu veux un lien affilié ici.
+[Check prices and availability at Naturel Hoteldorf Schönleitn](https://www.kqzyfj.com/click-101884973-15734897?url=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fat%2Fnaturel-hoteldorf-schonleitn.html)
 
 ## Naturel Hoteldorf Schönleitn FAQ
 
@@ -66,3 +66,5 @@ Yes, guests can use the private beach of the sister village, Naturel Hoteldorf S
 
 **Is Naturel Hoteldorf Schönleitn worth it?**
 > À COMPLÉTER
+
+Affiliate disclosure: some links in this article are affiliate links. If you book through them, I earn a small commission at no extra cost to you. [More](/en/affiliate-disclosure)

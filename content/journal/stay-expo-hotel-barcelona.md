@@ -56,7 +56,7 @@ This is why we booked it.
 
 **Location:** Sants is a working neighbourhood rather than a tourist one, with the main station, the metro and the airport bus at the door.
 
-> À COMPLÉTER : je n'ai pas trouvé la page Booking de cet hôtel, envoie-moi le lien si tu veux un lien affilié ici.
+> À VÉRIFIER : depuis, l'hôtel est devenu le Moxy Barcelona sur Booking (vu le 23/12/2026). Article à abandonner ou à réécrire.
 
 ## Expo Hotel Barcelona FAQ
 

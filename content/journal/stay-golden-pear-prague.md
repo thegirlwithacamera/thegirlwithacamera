@@ -58,7 +58,7 @@ Nový Svět, in Hradčany, a five minute walk from Prague Castle, the Loreto and
 
 **The neighbourhood:** Nový Svět is the quietest corner of the castle district, and the walk down into the old town takes about twenty minutes.
 
-> À COMPLÉTER : je n'ai pas trouvé la page Booking de cet hôtel, envoie-moi le lien si tu veux un lien affilié ici.
+[Check prices and availability at At the Golden Pear](https://www.kqzyfj.com/click-101884973-15734897?url=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fcz%2Fspa-beerland-chateaux-u-zlate-hrusky-at-golden-pear.html)
 
 ## At the Golden Pear FAQ
 
@@ -70,3 +70,5 @@ Yes, tank beer from the fountain is included for the whole stay.
 
 **Is At the Golden Pear worth it?**
 > À COMPLÉTER
+
+Affiliate disclosure: some links in this article are affiliate links. If you book through them, I earn a small commission at no extra cost to you. [More](/en/affiliate-disclosure)
