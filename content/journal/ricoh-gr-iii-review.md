@@ -132,7 +132,7 @@ If you find a GR III in good condition at a price you like, it is still the came
 - **[The Ricoh tele conversion lens](https://amzn.to/4gYXW9f).**
 - **[The Ricoh adapter ring](https://amzn.to/4h6aoTu),** which I use for everything: the conversion lenses, and filters.
 - **[A JJC ND filter](https://amzn.to/4y1xO3u),** mounted with the adapter ring.
-- **The Ricoh GF-2 flash.**
+- **[The Ricoh GF-2 flash](https://www.amazon.com.be/s?tag=sandrinecppns-21&k=Ricoh+GF-2+flash).**
 - **Five [Ricoh DB-110 batteries](https://amzn.to/4cSCJvb),** the battery of the GR III, with [a JJC charger](https://amzn.to/4yH6QOA). Useful if you buy a GR III second hand. If you buy the GR IV, you need [the DB-120 battery](https://www.amazon.com.be/dp/B0FNS3TRRC?tag=sandrinecppns-21) instead.
 
 ## Final thoughts
