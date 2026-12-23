@@ -34,7 +34,6 @@ const FAQ = [
   ["Do I need a Ricoh?", "No. Street is built on my Ricoh recipe, but it is a Lightroom preset: you can apply it to any photo you open in Lightroom."],
   ["Will it look exactly like your photos?", "It gives you the same starting point. The light in your photo changes the result, so adjust the exposure and the white balance to taste."],
   ["How do I get it?", "Right after you pay, as a download and by email. Payment and delivery go through Gumroad."],
-  ["What if it is not for me?", "Write to me within 7 days and I refund you."],
 ];
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -68,7 +67,7 @@ export default function StreetPage() {
         >
           <div>
             <Buy url={GUMROAD_URL} label={`Buy Street · ${PRICE}`} />
-            <p className={p.buyNote}>Instant download · PDF guide · 7 day refund</p>
+            <p className={p.buyNote}>Instant download · PDF guide · personal use</p>
           </div>
         </PageHead>
 

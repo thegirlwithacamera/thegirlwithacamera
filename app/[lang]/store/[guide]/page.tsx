@@ -33,7 +33,7 @@ export default async function GuidePage({ params }: Props) {
   const fr = lang === "fr";
   const buy = fr ? `Acheter · ${g.price}` : `Buy · ${g.price}`;
   const format = t.files ?? (fr ? `Guide PDF · ${g.pages} pages` : `PDF guide · ${g.pages} pages`);
-  const note = fr ? "Téléchargement immédiat · en anglais · remboursement sous 7 jours" : "Instant download · in English · 7 day refund";
+  const note = fr ? "Téléchargement immédiat · en anglais" : "Instant download · in English";
   const Buy = () => (
     <a className={`gumroad-button ${s.buy}`} href={url} data-gumroad-overlay-checkout="true">{buy}</a>
   );

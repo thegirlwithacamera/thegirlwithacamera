@@ -48,11 +48,10 @@ interface Props {
 const content = {
   fr: {
     title: "Mes presets et la suite. *Faits avec le même soin que mes photos.*",
-    trust: ["Téléchargement immédiat", "Remboursement sous 7 jours", "Guides en anglais"],
+    trust: ["Téléchargement immédiat", "Guides en anglais"],
     faqTitle: "Avant d'acheter",
     faq: [
       ["Comment je reçois mon achat ?", "Tout de suite après le paiement, par téléchargement et par e-mail. Le paiement et la livraison passent par Gumroad."],
-      ["Et si ça ne me convient pas ?", "Écris-moi dans les 7 jours et je te rembourse."],
       ["Street marche avec quoi ?", "Avec Lightroom Classic et avec Lightroom sur téléphone. Le guide PDF livré avec explique l'installation pas à pas."],
       ["Je dois savoir coder pour les guides Claude ?", "Non. Claude écrit le code. Les guides te donnent les demandes exactes à lui faire, étape par étape."],
       ["Quelle différence entre un pack et les guides à l'unité ?", "Un pack contient les mêmes guides, moins cher. La page de chaque pack indique ce qu'il contient et le prix des guides à l'unité."],
@@ -60,11 +59,10 @@ const content = {
   },
   en: {
     title: "My presets and whatever comes next. *Made with the same care as my photos.*",
-    trust: ["Instant download", "7 day refund", "Guides in English"],
+    trust: ["Instant download", "Guides in English"],
     faqTitle: "Before you buy",
     faq: [
       ["How do I get my purchase?", "Right after you pay, as a download and by email. Payment and delivery go through Gumroad."],
-      ["What if it is not for me?", "Write to me within 7 days and I refund you."],
       ["What does Street work with?", "Lightroom Classic and Lightroom on your phone. The PDF guide that comes with it explains the install step by step."],
       ["Do I need to code for the Claude guides?", "No. Claude writes the code. The guides give you the exact requests to make, step by step."],
       ["What is the difference between a pack and the single guides?", "A pack holds the same guides for less. Each pack page lists what is inside and what the guides cost one by one."],
