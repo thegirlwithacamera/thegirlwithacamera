@@ -4,7 +4,7 @@ import Script from "next/script";
 import { Display, PageHead } from "../../components/editorial";
 import { productJsonLd } from "@/lib/product-jsonld";
 import { pageMeta } from "@/lib/seo";
-import { SHY } from "../photo-products";
+import { SHY, STREET_SHY as PACK } from "../photo-products";
 import ProductBox from "../ProductBox";
 import p from "../pack-101/presets.module.css";
 import s from "../street/street.module.css";
@@ -15,7 +15,6 @@ import s from "../street/street.module.css";
 // seulement (middleware.ts renvoie /fr vers /en).
 const GUMROAD_URL = "https://shop.thegirlwithacamera.com/l/shy";
 const PRICE = SHY.price;
-const PACK = { url: "https://shop.thegirlwithacamera.com/l/street-shy", price: "17 €", separate: "21 €" };
 
 const INSIDE = [
   ["The mindset", "Why nobody is actually looking at you, and a two-minute test to prove it."],
@@ -115,7 +114,7 @@ export default function ShyPage() {
           <div>
             <Display size="m" as="h2">Shy With A Camera + *Street*</Display>
             <p className={s.text}>
-              The guide to take the photos, and <Link href="/en/store/street">the preset</Link> I edit mine with. {PACK.price} together instead of {PACK.separate}.
+              The guide to take the photos, and <Link href="/en/store/street">the preset</Link> I edit mine with. {PACK.price} together instead of {PACK.separate}. <Link href={`/en${PACK.path}`}>See the pack</Link>
             </p>
             <Buy url={PACK.url} label={`Buy both · ${PACK.price}`} />
           </div>

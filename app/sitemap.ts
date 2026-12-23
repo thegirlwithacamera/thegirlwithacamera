@@ -32,6 +32,7 @@ function buildPaths(): Entry[] {
     { path: "/store", priority: 0.9, changeFrequency: "weekly", lastModified: now },
     { path: "/store/street", priority: 0.9, changeFrequency: "weekly", lastModified: now },
     { path: "/store/shy", priority: 0.9, changeFrequency: "weekly", lastModified: now },
+    { path: "/store/street-shy", priority: 0.8, changeFrequency: "weekly", lastModified: now },
     { path: "/journal", priority: 0.7, changeFrequency: "weekly", lastModified: now },
     { path: "/creator", priority: 0.8, changeFrequency: "monthly", lastModified: now },
     { path: "/about", priority: 0.6, changeFrequency: "yearly", lastModified: now },

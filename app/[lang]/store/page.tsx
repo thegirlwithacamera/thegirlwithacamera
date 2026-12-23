@@ -18,8 +18,7 @@ const PACK_BOX = { front: "/store/street-shy-pack-box-front.jpg", spine: "/store
 const ITEMS: StoreItem[] = [
   { key: "street", href: "/en/store/street", name: "Street", meta: "The signature preset", price: "9 €", type: "preset", box: STREET_BOX },
   { key: "shy", href: "/en/store/shy", name: "Shy With A Camera", meta: "The shy street guide", price: "12 €", type: "photo", box: SHY_BOX },
-  // Vendu depuis la page Street, le pack n'a pas de page a lui.
-  { key: "street-shy", href: "/en/store/street#pack", name: "Street + Shy", meta: "The preset and the guide", price: "17 €", type: "pack", box: PACK_BOX },
+  { key: "street-shy", href: "/en/store/street-shy", name: "Street + Shy", meta: "The preset and the guide", price: "17 €", type: "pack", box: PACK_BOX },
   ...GUIDES.map((g, i): StoreItem => ({
     key: g.slug,
     href: `/en/store/${g.slug}`,

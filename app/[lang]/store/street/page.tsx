@@ -5,7 +5,7 @@ import { Display, PageHead } from "../../components/editorial";
 import { productJsonLd } from "@/lib/product-jsonld";
 import { pageMeta } from "@/lib/seo";
 import BeforeAfter from "../pack-101/BeforeAfter";
-import { STREET } from "../photo-products";
+import { STREET, STREET_SHY as PACK } from "../photo-products";
 import ProductBox from "../ProductBox";
 import p from "../pack-101/presets.module.css";
 import s from "./street.module.css";
@@ -16,7 +16,6 @@ import s from "./street.module.css";
 // seulement (middleware.ts renvoie /fr vers /en).
 const GUMROAD_URL = "https://shop.thegirlwithacamera.com/l/street";
 const PRICE = STREET.price;
-const PACK = { url: "https://shop.thegirlwithacamera.com/l/street-shy", price: "17 €", separate: "21 €" };
 
 // Avant / apres : trois photos Ricoh (jour, nuit, crepuscule), RAW neutre puis Street.
 const SLIDERS = ["", "-2", "-3"] as const;
@@ -121,7 +120,7 @@ export default function StreetPage() {
           </div>
           <div>
             <Display size="m" as="h2">Street + *Shy With A Camera*</Display>
-            <p className={s.text}>The preset, and the guide to take the photos when you are shy. {PACK.price} together instead of {PACK.separate}.</p>
+            <p className={s.text}>The preset, and the guide to take the photos when you are shy. {PACK.price} together instead of {PACK.separate}. <Link href={`/en${PACK.path}`}>See the pack</Link></p>
             <Buy url={PACK.url} label={`Buy both · ${PACK.price}`} />
           </div>
         </section>

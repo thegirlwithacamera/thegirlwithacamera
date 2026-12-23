@@ -48,7 +48,7 @@ const PRODUCTS = [
     meta: "The preset and the guide",
     price: "17 € instead of 21 €",
     cta: "Get both",
-    href: "/en/store/street#pack",
+    href: "/en/store/street-shy",
     alt: "The Street + Shy pack, the preset and the guide together",
     box: { front: "/store/street-shy-pack-box-front.jpg", spine: "/store/street-shy-pack-box-spine.jpg", color: "#7a1f2b", edge: "#efe7d8", depth: 0.18, delay: -1.75 },
   },

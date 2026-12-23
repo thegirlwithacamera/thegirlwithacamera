@@ -1,6 +1,8 @@
 .section { margin-top: clamp(56px, 8vw, 96px); }
 .text { margin: 16px 0 0; max-width: 640px; font-family: var(--font-serif); font-size: var(--text-body); line-height: 1.55; }
 
+.text a, .list a { color: var(--brick); }
+
 .inside { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 48px; align-items: center; }
 
 .list { margin: 20px 0 0; }

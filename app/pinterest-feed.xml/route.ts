@@ -1,12 +1,12 @@
 import { GUIDES } from "../[lang]/store/guides";
-import { SHY, STREET } from "../[lang]/store/photo-products";
+import { SHY, STREET, STREET_SHY } from "../[lang]/store/photo-products";
 import { priceAmount } from "@/lib/product-jsonld";
 import { site } from "@/lib/site";
 
 // Flux du catalogue Pinterest (RSS 2.0, espace de noms g:). Pinterest le relit
 // chaque jour : un produit ou un prix changé dans la boutique suit tout seul.
-// Le pack Street + Shy n'y est pas : il se vend depuis la page Street, et
-// Pinterest refuse un prix différent de celui de la page.
+// Pinterest refuse un prix différent de celui de la page : un produit n'entre
+// ici que s'il a sa propre page.
 
 export const dynamic = "force-static";
 
@@ -17,6 +17,7 @@ export function GET() {
   const products = [
     { ...STREET, id: "street", type: "Lightroom presets" },
     { ...SHY, id: "shy", type: "Photography guides" },
+    { ...STREET_SHY, id: "street-shy", type: "Photography packs" },
     ...GUIDES.map((g) => ({
       id: g.slug,
       type: "Claude guides for creators",
