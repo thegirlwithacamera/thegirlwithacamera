@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Script from "next/script";
 import { Display, PageHead } from "../../components/editorial";
+import { productJsonLd } from "@/lib/product-jsonld";
 import { pageMeta } from "@/lib/seo";
 import BeforeAfter from "../pack-101/BeforeAfter";
+import { STREET } from "../photo-products";
 import ProductBox from "../ProductBox";
 import p from "../pack-101/presets.module.css";
 import s from "./street.module.css";
@@ -13,7 +15,7 @@ import s from "./street.module.css";
 // quelles photos, le pack avec Shy et les questions. Le site est en anglais
 // seulement (middleware.ts renvoie /fr vers /en).
 const GUMROAD_URL = "https://shop.thegirlwithacamera.com/l/street";
-const PRICE = "9 €";
+const PRICE = STREET.price;
 const PACK = { url: "https://shop.thegirlwithacamera.com/l/street-shy", price: "17 €", separate: "21 €" };
 
 // Avant / apres : trois photos Ricoh (jour, nuit, crepuscule), RAW neutre puis Street.
@@ -41,7 +43,7 @@ export async function generateMetadata(): Promise<Metadata> {
     lang: "en",
     path: "/store/street",
     title: "Street, a Lightroom preset for street photos",
-    description: "Street, my signature Lightroom preset, built on my in-camera Ricoh recipe. Desktop and free mobile app, with a PDF guide. See the before and after.",
+    description: STREET.description,
     image: "/presets101/street-after.jpg",
   });
 }
@@ -58,6 +60,7 @@ export default function StreetPage() {
   return (
     <main>
       <Script src="https://gumroad.com/js/gumroad.js" strategy="afterInteractive" />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: productJsonLd(STREET) }} />
       <div className={p.container}>
         <PageHead
           eyebrow="The Girl With A Camera"

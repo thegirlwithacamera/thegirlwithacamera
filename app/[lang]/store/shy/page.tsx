@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Script from "next/script";
 import { Display, PageHead } from "../../components/editorial";
+import { productJsonLd } from "@/lib/product-jsonld";
 import { pageMeta } from "@/lib/seo";
+import { SHY } from "../photo-products";
 import ProductBox from "../ProductBox";
 import p from "../pack-101/presets.module.css";
 import s from "../street/street.module.css";
@@ -12,7 +14,7 @@ import s from "../street/street.module.css";
 // pages du guide, pour qui, le pack et les questions. Le site est en anglais
 // seulement (middleware.ts renvoie /fr vers /en).
 const GUMROAD_URL = "https://shop.thegirlwithacamera.com/l/shy";
-const PRICE = "12 €";
+const PRICE = SHY.price;
 const PACK = { url: "https://shop.thegirlwithacamera.com/l/street-shy", price: "17 €", separate: "21 €" };
 
 const INSIDE = [
@@ -42,7 +44,7 @@ export async function generateMetadata(): Promise<Metadata> {
     lang: "en",
     path: "/store/shy",
     title: "Street photography for shy people, the guide",
-    description: "Shy With A Camera: how I photograph strangers without talking to anyone. Settings, techniques, a script if someone notices, and a 30-day plan. PDF guide.",
+    description: SHY.description,
     image: "/store/shy.jpg",
   });
 }
@@ -59,6 +61,7 @@ export default function ShyPage() {
   return (
     <main>
       <Script src="https://gumroad.com/js/gumroad.js" strategy="afterInteractive" />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: productJsonLd(SHY) }} />
       <div className={p.container}>
         <PageHead
           eyebrow="The Girl With A Camera"

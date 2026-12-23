@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { notFound } from "next/navigation";
 import { Display, PageHead } from "../../components/editorial";
+import { productJsonLd } from "@/lib/product-jsonld";
 import { pageMeta } from "@/lib/seo";
 import s from "../pack-101/presets.module.css";
 import st from "../street/street.module.css";
@@ -59,6 +60,7 @@ export default async function GuidePage({ params }: Props) {
   return (
     <main>
       <Script src="https://gumroad.com/js/gumroad.js" strategy="afterInteractive" />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: productJsonLd({ path: `/store/${g.slug}`, name: g.name, description: g.en.lede, price: g.price, images: [`/store/${g.slug}.jpg`] }) }} />
       <div className={s.container}>
         <PageHead eyebrow={t.tagline} title={g.name} meta={[format, fr ? "En anglais" : "In English", g.price]} lede={t.lede}>
           <div>
