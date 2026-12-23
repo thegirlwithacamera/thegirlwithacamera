@@ -79,9 +79,9 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "build-pack", name: "Build pack", price: "99 €", pages: "71", depth: 0.2, cat: "build",
-    en: { tagline: "The five build guides, with their files", lede: "Everything I built with Claude to run my creator business.", files: "5 PDF guides + files · 137 € one by one",
+    en: { tagline: "The five build guides, with their files", lede: "Everything I built with Claude to run my creator business.", files: "5 PDF guides + files · 150 € one by one",
       inside: ["Content Studio", "Replace ManyChat, with the files", "The Claude Studio, with the eight agents", "Replace Postiz", "The Live Media Kit"] },
-    fr: { tagline: "Les cinq guides de construction, avec leurs fichiers", lede: "Tout ce que j'ai construit avec Claude pour faire tourner mon activité de créatrice.", files: "5 guides PDF + fichiers · 137 € à l'unité",
+    fr: { tagline: "Les cinq guides de construction, avec leurs fichiers", lede: "Tout ce que j'ai construit avec Claude pour faire tourner mon activité de créatrice.", files: "5 guides PDF + fichiers · 150 € à l'unité",
       inside: ["Content Studio", "Replace ManyChat, avec les fichiers", "The Claude Studio, avec les huit agents", "Replace Postiz", "The Live Media Kit"] },
   },
 ];
