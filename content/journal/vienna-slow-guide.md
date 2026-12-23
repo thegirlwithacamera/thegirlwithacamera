@@ -168,6 +168,13 @@ I had mine at Café Mozart, opposite the State Opera.
 **Where to eat schnitzel in Vienna?**
 Beisl in der Sigmundsgasse, Amerlingbeisl and Zu den 3 Hacken.
 
+## The photographs
+
+The full series from my portfolio:
+
+- [Altstadt Vienna](/en/photographer/hospitality/altstadt-vienna)
+- [Hotel Rathaus Wein & Design](/en/photographer/hospitality/hotel-rathaus-wien)
+
 ## Read next
 
 More from Austria:

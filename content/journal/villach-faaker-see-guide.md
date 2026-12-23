@@ -115,6 +115,13 @@ Because of the limestone of the Karawanks, the mountains on the far side of the 
 **How many days at Lake Faak?**
 As many as you can. You could easily spend one or two weeks there.
 
+## The photographs
+
+The full series from my portfolio:
+
+- [Region Villach](/en/photographer/travel/villach)
+- [Naturel Hoteldorf Schönleitn](/en/photographer/hospitality/naturel-dorf-schonleitn)
+
 ## Read next
 
 More from Austria:

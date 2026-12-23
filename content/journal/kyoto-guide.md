@@ -191,6 +191,15 @@ Yes, in the Takashimaya T8 building near Kawaramachi, with Kyoto exclusive desig
 **Is photography allowed in Gion?**
 Not in the private alleys, where it is banned and fined. The main streets are fine.
 
+## The photographs
+
+The full series from my portfolio:
+
+- [Kyoto](/en/photographer/travel/kyoto)
+- [Lake Biwa, in Otsu](/en/photographer/travel/otsu)
+- [Mizuya, in Miyazu](/en/photographer/hospitality/mizuya)
+- [Nishimuraya](/en/photographer/hospitality/nishimuraya)
+
 ## Read next
 
 More from Japan:

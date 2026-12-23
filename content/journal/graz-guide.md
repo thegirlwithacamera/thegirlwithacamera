@@ -108,6 +108,12 @@ At Café Restaurant Demiri, on Lendplatz.
 **Where to stay in Graz?**
 We stayed in an apartment in Lend, a pleasant neighbourhood close to the Kunsthaus.
 
+## The photographs
+
+The full series from my portfolio:
+
+- [Graz](/en/photographer/travel/graz)
+
 ## Read next
 
 More from Austria:

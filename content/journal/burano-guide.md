@@ -98,6 +98,12 @@ Handmade lace has small irregularities and a price to match. Perfectly regular a
 **Is Burano worth it?**
 Yes. With the alleys of Venice, it is what I photographed the most on this trip.
 
+## The photographs
+
+The full series from my portfolio:
+
+- [Burano](/en/photographer/travel/burano)
+
 ## Read next
 
 More from Italy:

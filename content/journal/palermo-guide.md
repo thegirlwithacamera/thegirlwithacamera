@@ -148,6 +148,12 @@ Five days with a day trip, or better, ten days for the whole island by car.
 **Where to drink wine in Palermo?**
 Dal Barone, in the Kalsa, for natural Sicilian wine and a board of cheese and cured meats.
 
+## The photographs
+
+The full series from my portfolio:
+
+- [Palermo](/en/photographer/travel/palermo)
+
 ## Read next
 
 More from Italy:

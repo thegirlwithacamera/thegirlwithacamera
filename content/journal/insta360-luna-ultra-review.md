@@ -1,8 +1,10 @@
 ---
 title: Insta360 Luna Ultra review: the vlogging camera I use for cinematic travel and hotel videos
 seoTitle: "Insta360 Luna Ultra review for travel and hotel videos"
+description: "My Insta360 Luna Ultra review after five months: the detachable screen, the 12x zoom, Leica Vivid, what other reviews criticise, and the price in Europe."
 tile: Luna Ultra
 date: 2026-09-05
+updated: 2026-12-23
 section: creator
 series: my-cameras
 cover: /images/journal/gear/luna-ultra-cover.jpg
@@ -13,6 +15,15 @@ draft: false
 *Insta360 gifted me the Luna Ultra in July 2026. The opinions are my own.*
 
 I have been filming with the Insta360 Luna Ultra since July 2026. It is now the camera I reach for when I vlog my travels in a cinematic way, and when I film hotels.
+
+**The short version**
+
+- **Buy it if** you vlog your travels or film hotels, and you have the budget for a vlogging camera.
+- **What changed how I film:** the detachable screen on a tripod, so I can start a shot from inside the frame.
+- **My setting:** Leica Vivid.
+- **Downsides:** none in my use. I film short takes, in daylight.
+- **Price:** [the Luna Ultra](https://www.insta360.com/sal/luna-series?utm_source=AffiliateCenter&utm_medium=copylink&utm_term=sandrinecppns) starts at €729 in Europe for the Standard Bundle.
+- **On a smaller budget:** read my [Ace Pro 2 review](/en/journal/insta360-ace-pro-2-review).
 
 ## What I used before
 

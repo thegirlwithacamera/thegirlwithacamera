@@ -99,6 +99,12 @@ The Alibus shuttle to the central station, for about €5.
 **How do you get up to the top of Naples?**
 By funicular from the centre, included in the normal transport ticket, to the Vomero hill and Castel Sant'Elmo.
 
+## The photographs
+
+The full series from my portfolio:
+
+- [Naples](/en/photographer/travel/napoli)
+
 ## Read next
 
 More from Italy:

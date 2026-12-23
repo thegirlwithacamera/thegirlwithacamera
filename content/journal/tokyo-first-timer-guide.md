@@ -157,6 +157,12 @@ By metro, and on foot.
 For me, Harajuku, Ueno, Asakusa and Jimbocho, more than Shibuya and Shinjuku.
 
 
+## The photographs
+
+The full series from my portfolio:
+
+- [Tokyo](/en/photographer/travel/tokyo)
+
 ## Read next
 
 More from Japan:

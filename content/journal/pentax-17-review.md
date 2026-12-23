@@ -1,7 +1,10 @@
 ---
 title: Pentax 17 review: the half-frame camera I travel with
+seoTitle: "Pentax 17 review: the half-frame camera I travel with"
+description: "My Pentax 17 review after ten months: 72 photos per roll, diptychs, zone focus, my film, the one downside (the mode dial) and who it is for."
 tile: Pentax 17
 date: 2026-09-18
+updated: 2026-12-23
 section: creator
 series: my-cameras
 cover: /images/journal/gear/pentax/camera.jpg
@@ -12,6 +15,14 @@ draft: false
 *Pentax gave me this camera. The opinions and the photographs are my own.*
 
 I have been shooting with the Pentax 17 since February 2026, when Pentax gave me one.
+
+**The short version**
+
+- **Buy it if** you are starting film and want a camera you can travel with. It is very intuitive.
+- **What you get:** 72 vertical pictures from a 36-exposure roll, which pair into diptychs.
+- **How I shoot it:** manual mode, I set the focus zone myself.
+- **The one downside:** the mode dial moves too easily. Check it before every shot.
+- **Where to buy:** [the Pentax 17 on Amazon](https://amzn.to/3ViWF4n).
 
 ## What I used before
 

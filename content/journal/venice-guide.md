@@ -141,6 +141,12 @@ Yes, it has been ticketed and pre-booked since 2025.
 **Where to stay in Venice?**
 We stayed at the Residenza San Maurizio, in San Marco.
 
+## The photographs
+
+The full series from my portfolio:
+
+- [Venice](/en/photographer/travel/venezia)
+
 ## Read next
 
 More from Italy:

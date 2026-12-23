@@ -15,6 +15,14 @@ draft: false
 
 Until this summer, I had never flown a drone. I wanted aerial shots for my travel films, with as few permit constraints as possible.
 
+**The short version**
+
+- **What I bought:** the DJI Lito 1, under 250 grams, a C0 class drone.
+- **Why:** I wanted aerial shots with as few constraints as possible, and it is really beginner friendly.
+- **What reassured me:** the automatic takeoff and landing.
+- **Before you fly:** do the registration before the trip, not at the airport.
+- **Price:** €339 on its own, €479 for the Fly More Combo on the DJI Store in Belgium (seen on 11 December 2026).
+
 ## Choosing
 
 I hesitated for a while. In August I found two deals in Belgian shops: a DJI Mini 3 Fly More Combo with the DJI RC remote, and a DJI Lito 1 Fly More Combo.
