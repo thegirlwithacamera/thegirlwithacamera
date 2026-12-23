@@ -51,7 +51,18 @@ async function copyToResend(email: string, lang: string): Promise<boolean> {
 
     if (audienceId) {
       try {
-        await resend.contacts.create({ email, unsubscribed: false, audienceId });
+        const created = await resend.contacts.create({ email, unsubscribed: false, audienceId });
+        // Mail de bienvenue (23/12) : l'automatisation "Welcome email" de
+        // Resend part sur l'evenement newsletter.subscribed. On ne l'envoie
+        // que pour une vraie nouvelle inscription, jamais pour un contact
+        // deja present. Le SDK 6.10 n'a pas encore cet appel, d'ou le fetch.
+        if (created?.data?.id && !created.error) {
+          await fetch("https://api.resend.com/events/send", {
+            method: "POST",
+            headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+            body: JSON.stringify({ event: "newsletter.subscribed", contact_id: created.data.id }),
+          }).catch(() => undefined);
+        }
       } catch {
         // Contact may already exist : ignore and treat as success.
       }
