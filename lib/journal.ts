@@ -115,6 +115,8 @@ export type JournalPost = {
   kind?: "stay";
   title: string;
   date: string; // AAAA-MM-JJ
+  // Date de la dernière vraie mise à jour (23/12), pour Google seulement.
+  updated?: string;
   place?: string;
   cover?: string;
   excerpt?: string;
@@ -147,6 +149,7 @@ function parse(file: string): JournalPost | null {
     kind: meta.kind === "stay" ? ("stay" as const) : undefined,
     title: meta.title,
     date: meta.date,
+    updated: meta.updated || undefined,
     place: meta.place || undefined,
     cover: meta.cover || undefined,
     excerpt: meta.excerpt || undefined,

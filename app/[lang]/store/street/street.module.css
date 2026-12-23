@@ -13,6 +13,10 @@
 .install ol { margin: 0; padding-left: 1.2em; list-style: decimal; font-family: var(--font-serif); font-size: var(--text-body); line-height: 1.5; }
 .install li { padding: 4px 0; }
 
+/* Page Shy : deux pages du guide, entieres. */
+.pages { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 860px; margin-top: 24px; }
+.pages img { display: block; width: 100%; height: auto; }
+
 .pack {
   margin-top: clamp(56px, 8vw, 96px);
   padding: 40px 0;

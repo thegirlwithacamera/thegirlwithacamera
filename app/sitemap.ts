@@ -84,7 +84,7 @@ function buildPaths(): Entry[] {
     });
   }
   for (const p of allPosts()) {
-    out.push({ path: `/journal/${p.slug}`, priority: 0.7, changeFrequency: "monthly", lastModified: new Date(p.date) });
+    out.push({ path: `/journal/${p.slug}`, priority: 0.7, changeFrequency: "monthly", lastModified: new Date(p.updated ?? p.date) });
   }
 
   return out;

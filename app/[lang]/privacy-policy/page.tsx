@@ -34,7 +34,7 @@ export default async function PrivacyPolicyPage({ params }: Props) {
       <article className={s.body}>
         <section className="section">
           <div className="text">
-            <p>Last updated: 28 November 2026.</p>
+            <p>Last updated: 23 December 2026.</p>
             <p>
               This site is run by Sandrine Ceuppens, a photographer and filmmaker based in Brussels,
               Belgium, working as The Girl With A Camera. I am responsible for the personal data
@@ -50,10 +50,10 @@ export default async function PrivacyPolicyPage({ params }: Props) {
               I use them only to answer you and, if we work together, to prepare and run the
               project. The form is sent by email through Resend, an email delivery service.
             </p>
-            <h3>Shop news by email</h3>
+            <h3>News by email</h3>
             <p>
               If you leave your email address, I keep it in a mailing list hosted by Resend, to write
-              to you when I release something new in the shop, and for nothing else. You can{" "}
+              to you when there is a new story on the blog or something new in the store, and for nothing else. You can{" "}
               <a href="/en/unsubscribe">unsubscribe</a> at any time, and you can also ask me to remove you.
             </p>
             <h3>Visit statistics</h3>

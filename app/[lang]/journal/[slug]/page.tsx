@@ -6,6 +6,7 @@ import { allPosts, findPost, formatDate, renderMarkdown, extractFaq } from "@/li
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { PageHead } from "../../components/editorial";
+import EmailForm from "../../links/EmailForm";
 import ShopCard from "../ShopCard";
 import s from "../journal.module.css";
 
@@ -55,13 +56,18 @@ export default async function PostPage({ params }: Props) {
       )}
       <article className={s.body} dangerouslySetInnerHTML={{ __html: renderMarkdown(post.body) }} />
       {post.shop && <ShopCard product={post.shop} />}
+      <section className={s.news} aria-label="News by email">
+        <h2 className={s.newsTitle}>New stories, by email</h2>
+        <p className={s.newsText}>I write when there is a new story, or a new guide in the store. Nothing else.</p>
+        <EmailForm lang="en" source="journal" />
+      </section>
       <p className={s.back}><Link href="/en/journal">← All stories</Link></p>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org",
         "@type": "BlogPosting",
         headline: post.title,
         datePublished: post.date,
-        dateModified: post.date,
+        dateModified: post.updated ?? post.date,
         description: post.excerpt,
         image: post.cover ? `${site.url}${post.cover}` : undefined,
         author: { "@type": "Person", name: site.name, url: site.url },

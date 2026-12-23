@@ -139,7 +139,7 @@ export default async function LinksPage({ params }: Props) {
 
       <section className={s.email} aria-label="Store news by email">
         <p className={s.sectionTitle}>Be the first to know</p>
-        <p className={s.emailSub}>One email when a new preset or guide comes out. Nothing else.</p>
+        <p className={s.emailSub}>I write when there is a new story, or a new guide in the store. Nothing else.</p>
         <EmailForm lang={lang} />
       </section>
 

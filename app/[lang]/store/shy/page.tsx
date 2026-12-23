@@ -1,128 +1,135 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Script from "next/script";
 import { Display, PageHead } from "../../components/editorial";
 import { pageMeta } from "@/lib/seo";
-import s from "../pack-101/presets.module.css";
+import ProductBox from "../ProductBox";
+import p from "../pack-101/presets.module.css";
+import s from "../street/street.module.css";
 
-// Shy With A Camera : le guide street photo pour les timides. Premier
-// produit non-preset de la boutique, cross-sell naturel du preset Street.
+// Shy With A Camera : le guide street photo pour les timides. Page refaite le
+// 23/12 sur le modele de celle de Street : ce qu'il y a dedans, deux vraies
+// pages du guide, pour qui, le pack et les questions. Le site est en anglais
+// seulement (middleware.ts renvoie /fr vers /en).
 const GUMROAD_URL = "https://shop.thegirlwithacamera.com/l/shy";
 const PRICE = "12 €";
+const PACK = { url: "https://shop.thegirlwithacamera.com/l/street-shy", price: "17 €", separate: "21 €" };
 
-interface Props {
-  params: Promise<{ lang: "fr" | "en" }>;
-}
+const INSIDE = [
+  ["The mindset", "Why nobody is actually looking at you, and a two-minute test to prove it."],
+  ["The camera and the settings", "What makes you invisible, and six settings to set once at home and then forget."],
+  ["The techniques", "Photograph the scene instead of the face, let the photo come to you, and start in the places where cameras are expected."],
+  ["The script", "What to do and what to say if someone notices you, step by step."],
+  ["My ethical lines", "What I do not photograph, and the question I ask before I post a face."],
+  ["The 30-day plan", "Fifteen minutes a day. The first week has no people in it at all."],
+];
 
-const content = {
-  fr: {
-    eyebrow: "The Girl With A Camera",
-    title: "Shy With *A Camera*",
-    lede:
-      "Le guide de street photo pour les timides. Comment je photographie des inconnus sans parler à personne, et comment toi aussi.",
-    meta: ["Guide PDF · 12 pages", "EN + essentiel FR", PRICE],
-    buy: `Acheter le guide · ${PRICE}`,
-    buyNote: "Téléchargement immédiat · PDF 12 pages · usage personnel",
-    insideTitle: "Dedans",
-    inside: [
-      "Le mental d'abord : pourquoi personne ne te regarde (vraiment).",
-      "Le matériel qui te rend invisible, et les réglages zéro hésitation.",
-      "Les techniques pour timides : photographier la scène, laisser la photo venir, les lieux où un appareil est attendu.",
-      "Le script exact si quelqu'un te remarque, à répéter une fois chez toi.",
-      "Mes limites éthiques, pour une pratique dont tu es fière.",
-      "Le plan 30 jours qui commence ridiculement facile, exprès.",
-    ],
-    outro: "Une question avant d'acheter ?",
-    outroCta: "Écris-moi",
-  },
-  en: {
-    eyebrow: "The Girl With A Camera",
-    title: "Shy With *A Camera*",
-    lede:
-      "The street photography guide for shy people. How I photograph strangers without talking to anyone, and how you can too.",
-    meta: ["PDF guide · 12 pages", "EN + FR recap", PRICE],
-    buy: `Buy the guide · ${PRICE}`,
-    buyNote: "Instant download · 12-page PDF · personal use",
-    insideTitle: "Inside",
-    inside: [
-      "Mindset first: why nobody is actually looking at you.",
-      "The gear that makes you invisible, and the zero-hesitation settings.",
-      "Shy-friendly techniques: shoot the scene, let the photo come to you, the places where cameras are expected.",
-      "The exact script for when someone notices, to rehearse once at home.",
-      "My ethical lines, for a practice you can be proud of.",
-      "The 30-day plan that starts embarrassingly easy, on purpose.",
-    ],
-    outro: "A question before buying?",
-    outroCta: "Write me",
-  },
-} as const;
+// Deux pages du guide, entieres et lisibles.
+const PAGES = [
+  { src: "/store/shy-page-mindset.jpg", alt: "A page of the guide: Nobody is looking at you" },
+  { src: "/store/shy-page-scene.jpg", alt: "A page of the guide: Shoot the scene, not the face" },
+];
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { lang } = await params;
+const FAQ = [
+  ["Do I need a Ricoh?", "No. I shoot with a Ricoh GR III, but the guide explains what to look for in any camera, and your phone counts."],
+  ["Do I have to talk to people?", "No. Nothing in the guide asks you to talk to anyone. There is one sentence to learn, in case someone notices you."],
+  ["Which language is it in?", "English, with a recap page in French."],
+  ["How do I get it?", "Right after you pay, as a PDF to download and by email. Payment and delivery go through Gumroad."],
+];
+
+export async function generateMetadata(): Promise<Metadata> {
   return pageMeta({
-    lang,
+    lang: "en",
     path: "/store/shy",
-    title: "Shy With A Camera",
-    description:
-      lang === "fr"
-        ? "Shy With A Camera : le guide de street photo pour les timides, par Sandrine Ceuppens. Techniques, réglages, script et plan 30 jours."
-        : "Shy With A Camera: the street photography guide for shy people, by Sandrine Ceuppens. Techniques, settings, scripts and a 30-day plan.",
+    title: "Street photography for shy people, the guide",
+    description: "Shy With A Camera: how I photograph strangers without talking to anyone. Settings, techniques, a script if someone notices, and a 30-day plan. PDF guide.",
     image: "/store/shy.jpg",
   });
 }
 
-function BuyButton({ label }: { label: string }) {
+function Buy({ url, label }: { url: string; label: string }) {
   return (
-    <a
-      className={`gumroad-button ${s.buy}`}
-      href={GUMROAD_URL}
-      data-gumroad-overlay-checkout="true"
-    >
+    <a className={`gumroad-button ${p.buy}`} href={url} data-gumroad-overlay-checkout="true">
       {label}
     </a>
   );
 }
 
-export default async function ShyPage({ params }: Props) {
-  const { lang } = await params;
-  const t = content[lang];
-
+export default function ShyPage() {
   return (
     <main>
       <Script src="https://gumroad.com/js/gumroad.js" strategy="afterInteractive" />
-      <div className={s.container}>
-        <PageHead eyebrow={t.eyebrow} title={t.title} meta={[...t.meta]} lede={t.lede}>
+      <div className={p.container}>
+        <PageHead
+          eyebrow="The Girl With A Camera"
+          title="Shy With *A Camera*"
+          meta={["PDF guide", "12 pages", PRICE]}
+          lede="The street photography guide for shy people. How I photograph strangers without talking to anyone, and how you can too."
+        >
           <div>
-            <BuyButton label={t.buy} />
-            <p className={s.buyNote}>{t.buyNote}</p>
+            <Buy url={GUMROAD_URL} label={`Buy the guide · ${PRICE}`} />
+            <p className={p.buyNote}>Instant download · in English, with a recap in French · personal use</p>
           </div>
         </PageHead>
 
-        <div className={s.singleSlider}>
-          <img
-            src="/store/shy.jpg"
-            alt="Shy With A Camera, the printed-zine style PDF guide"
-            loading="lazy"
-            style={{ width: "100%", display: "block" }}
-          />
-        </div>
-
-        <section style={{ marginTop: "56px" }}>
-          <Display size="m" as="h2">{t.insideTitle}</Display>
-          <ul className={s.insideList}>
-            {t.inside.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
+        <section className={`${s.section} ${s.inside}`}>
+          <div className={s.box}>
+            <ProductBox front="/store/shy-box-front.jpg" spine="/store/shy-box-spine.jpg" alt="Shy With A Camera, the street photography guide" color="#7a1f2b" edge="#efe7d8" depth={0.13} />
+          </div>
+          <div>
+            <Display size="m" as="h2">What is inside</Display>
+            <dl className={s.list}>
+              {INSIDE.map(([name, text]) => (
+                <div key={name}><dt>{name}</dt><dd>{text}</dd></div>
+              ))}
+            </dl>
+          </div>
         </section>
 
-        <div className={s.outro}>
-          <BuyButton label={t.buy} />
-          <Display size="m" as="p" italic>
-            {t.outro}
-          </Display>
-          <p className={s.buyNote}>
-            <a href={`/${lang}/about#contact`} style={{ color: "inherit" }}>{t.outroCta}</a>
+        <section className={s.section}>
+          <Display size="m" as="h2">Two pages from the guide</Display>
+          <div className={s.pages}>
+            {PAGES.map((x) => (
+              <a key={x.src} href={x.src} target="_blank" rel="noopener" aria-label={`${x.alt} (opens larger)`}>
+                <img src={x.src} alt={x.alt} width={910} height={1287} loading="lazy" />
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <section className={s.section}>
+          <Display size="m" as="h2">Who it is for</Display>
+          <p className={s.text}>
+            You want to photograph people in the street, and you put the camera back in your bag as soon as someone looks up.
+            I am shy too. This is not a guide to become louder: it is how I work around it.
           </p>
+        </section>
+
+        <section id="pack" className={s.pack}>
+          <div className={s.packBox}>
+            <ProductBox front="/store/street-shy-pack-box-front.jpg" spine="/store/street-shy-pack-box-spine.jpg" alt="The Street + Shy pack" color="#7a1f2b" edge="#efe7d8" depth={0.18} />
+          </div>
+          <div>
+            <Display size="m" as="h2">Shy With A Camera + *Street*</Display>
+            <p className={s.text}>
+              The guide to take the photos, and <Link href="/en/store/street">the preset</Link> I edit mine with. {PACK.price} together instead of {PACK.separate}.
+            </p>
+            <Buy url={PACK.url} label={`Buy both · ${PACK.price}`} />
+          </div>
+        </section>
+
+        <section className={s.section}>
+          <Display size="m" as="h2">Before you buy</Display>
+          <dl className={s.list}>
+            {FAQ.map(([q, a]) => (
+              <div key={q}><dt>{q}</dt><dd>{a}</dd></div>
+            ))}
+          </dl>
+        </section>
+
+        <div className={p.outro}>
+          <Buy url={GUMROAD_URL} label={`Buy the guide · ${PRICE}`} />
+          <p className={p.buyNote}>A question? <Link href="/en/about#contact" style={{ color: "inherit" }}>Write me</Link></p>
         </div>
       </div>
     </main>
