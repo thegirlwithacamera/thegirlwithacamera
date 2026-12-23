@@ -36,6 +36,7 @@
   font-size: clamp(2.5rem, 8vw, 7rem);
   line-height: 1;
   color: #fff;
+  font-weight: 400;
 }
 
 .container {
@@ -44,31 +45,47 @@
   padding: 0 40px;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 320px));
-  gap: 48px 40px;
-  margin-top: 56px;
-  justify-content: center;
+/* Filtre : les memes pastilles que les sections du blog. */
+.filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 32px; }
+.filter {
+  padding: 9px 20px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
 }
+.filter:hover, .filter[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+/* Rangees centrees, meme avec un seul produit filtre. */
+.grid {
+  --cols: 3;
+  --gap: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 48px var(--gap);
+  margin-top: 48px;
+}
+.single, .pair { width: 100%; }
+/* Un pack sans boite a lui : ses deux boites, qui se chevauchent un peu. */
+.pair { aspect-ratio: 4 / 5; display: flex; align-items: center; justify-content: center; }
+.pair > * { flex: 0 0 68%; }
+.pair > * + * { margin-left: -27%; }
 
 .card {
   text-decoration: none;
   color: inherit;
-  display: grid;
+  width: min(320px, calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   gap: 14px;
-  justify-items: center;
-}
-
-.card > img {
-  width: 100%;
-  display: block;
-  background: var(--line);
-  transition: transform 0.35s ease;
-}
-
-.card:hover > img {
-  transform: scale(1.015);
+  text-align: center;
 }
 
 .cardName {
@@ -85,10 +102,10 @@
   color: var(--stone);
 }
 
+.cardPrice { margin-top: -6px; font-family: var(--font-serif); font-size: var(--text-body); color: var(--ink); }
+
 @media (min-width: 768px) and (max-width: 1023px) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 340px));
-  }
+  .grid { --cols: 2; }
 }
 
 @media (max-width: 767px) {
@@ -101,59 +118,28 @@
     padding: 0 20px;
   }
 
-  .grid {
-    grid-template-columns: 1fr;
-    gap: 36px;
-    margin-top: 40px;
-  }
+  .grid { --cols: 2; --gap: 16px; row-gap: 36px; margin-top: 32px; }
+  .cardMeta { letter-spacing: 0.1em; }
+  .filter { padding: 9px 15px; }
 }
 
-.trust {
+/* Questions : une colonne centree, repliee, au lieu d'un long bloc a gauche. */
+.faq { max-width: 640px; margin: 88px auto 0; }
+.faqTitle { margin: 0 0 20px; text-align: center; font-size: var(--text-m); font-style: italic; }
+.faqItem { border-top: 1px solid var(--line); }
+.faqItem:last-child { border-bottom: 1px solid var(--line); }
+.faqItem summary {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 28px;
-  margin: 28px 0 0;
-  padding: 0;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 0;
   list-style: none;
-  font-family: var(--font-inter, Inter), system-ui, sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--stone);
+  cursor: pointer;
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  line-height: 1.35;
 }
-
-.faq {
-  margin: 96px 0 80px;
-  border-top: 1px solid var(--line);
-}
-
-.faqItem {
-  padding: 22px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.faqItem h3 {
-  font-family: var(--font-serif, Georgia), serif;
-  font-size: 22px;
-  font-weight: 400;
-  color: var(--ink);
-  margin: 0 0 8px;
-}
-
-.faqItem p {
-  font-family: var(--font-serif, Georgia), serif;
-  font-size: 18px;
-  line-height: 1.5;
-  color: var(--ink);
-  margin: 0;
-  max-width: 640px;
-}
-
-.faqTitle {
-  font-family: var(--font-serif, Georgia), serif;
-  font-size: 32px;
-  font-weight: 400;
-  font-style: italic;
-  color: var(--ink);
-  margin: 40px 0 16px;
-}
+.faqItem summary::-webkit-details-marker { display: none; }
+.faqItem summary::after { content: "+"; color: var(--brick); }
+.faqItem[open] summary::after { content: "−"; }
+.faqItem p { margin: 0; padding: 0 32px 18px 0; font-family: var(--font-serif); font-size: 1.0625rem; line-height: 1.5; color: var(--stone); }

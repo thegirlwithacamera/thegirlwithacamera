@@ -112,7 +112,7 @@ export default function StreetPage() {
           </div>
         </section>
 
-        <section className={s.pack}>
+        <section id="pack" className={s.pack}>
           <div className={s.packBoxes}>
             <ProductBox front="/store/street-box-front.jpg" spine="/store/street-box-spine.jpg" alt="Street" color="#7a1f2b" depth={0.18} />
             <ProductBox front="/store/shy-box-front.jpg" spine="/store/shy-box-spine.jpg" alt="Shy With A Camera" color="#7a1f2b" edge="#efe7d8" depth={0.13} delay={-3.5} />

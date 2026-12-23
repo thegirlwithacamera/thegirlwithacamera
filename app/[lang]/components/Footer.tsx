@@ -18,7 +18,10 @@ export default function Footer() {
   // Les pages de cas portent déjà leur appel entre précédent et suivant :
   // deux "Travaillons ensemble" à dix centimètres d'écart, ça fait deux.
   const onCase = /^\/(fr|en)\/photographer\/[^/]+\/[^/]+/.test(pathname);
-  const hideCta = onAbout || onHome || onCase;
+  // Dans la boutique (23/12), ni appel aux marques ni rubriques répétées :
+  // elles sont déjà sur la ligne du haut.
+  const onStore = pathname.startsWith(`/${currentLang}/store`);
+  const hideCta = onAbout || onHome || onCase || onStore;
   const cta =
     currentLang === "fr"
       ? { eyebrow: "Un projet en tête ?", label: "Travaillons ensemble" }
@@ -40,11 +43,11 @@ export default function Footer() {
       )}
       {/* Sans menu en haut de page (28/10), le pied reprend les rubriques de
           la couverture pour qui est descendu jusqu'ici. */}
-      <nav className={s.nav} aria-label="Footer">
+      {!onStore && <nav className={s.nav} aria-label="Footer">
         {[...NAV, ...NAV_MORE].map((l) => (
           <Link key={l.href + l.label} href={l.href}>{l.label}</Link>
         ))}
-      </nav>
+      </nav>}
       <div className={s.bottom}>
         <p className={s.copy}>© {new Date().getFullYear()} Sandrine Ceuppens · Brussels · <Link href="/en/privacy-policy">Privacy</Link> · <Link href="/en/terms">Terms</Link></p>
         <a href="mailto:hello@thegirlwithacamera.com" className={s.mail}>hello@thegirlwithacamera.com</a>
