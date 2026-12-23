@@ -79,6 +79,8 @@ For people who want to treat themselves. Even if you do not have a huge budget, 
 
 ## Practical
 
+**Price:** I did not note what the suite cost. Hotel comparison sites showed rooms from about 230 euros a night when I checked in December 2026, and it changes a lot with the dates.
+
 **Neighbourhood:** Spittelberg, a quiet grid of Biedermeier houses with small restaurants, five minutes from the museums.
 
 [Check prices and availability at Altstadt Vienna](https://www.kqzyfj.com/click-101884973-15734897?url=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fat%2Faltstadt-vienna.html)
