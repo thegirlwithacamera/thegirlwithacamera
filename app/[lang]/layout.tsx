@@ -96,17 +96,32 @@ export async function generateMetadata({ params }: Pick<Props, "params">): Promi
 export default async function RootLayout({ children, params }: Props) {
   const { lang } = await params;
 
+  // Tous ses profils (23/12) : c'est ce qui aide Google a relier le nom
+  // "The Girl With A Camera" a ce site plutot qu'a un homonyme.
+  const SAME_AS = [site.social.instagram, site.social.threads, site.social.tiktok, site.social.youtube, site.social.pinterest, site.social.linkedin];
+  // Nom du site pour Google (23/12) : sans ce bloc, Google devine le nom.
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${site.url}/#website`,
+    name: site.tagline,
+    alternateName: ["TGWAC", "thegirlwithacamera.com", `${site.tagline} by ${site.name}`],
+    url: `${site.url}/`,
+    inLanguage: "en",
+    publisher: { "@id": `${site.url}/#business` },
+  };
   const personJsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: site.tagline,
-    alternateName: site.name,
+    "@id": `${site.url}/#sandrine`,
+    name: site.name,
+    alternateName: site.tagline,
     url: site.url,
     email: `mailto:${site.email}`,
     jobTitle: lang === "fr" ? "Photographe, vidéaste et créatrice de contenu" : "Travel photographer & content creator",
     address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: site.country },
     image: `${site.url}/og-image.jpg`,
-    sameAs: [site.social.instagram, site.social.threads, site.social.tiktok],
+    sameAs: SAME_AS,
     // Recentré le 08/09 : la liste disait encore rue, mode et séances photo.
     knowsAbout: [
       "Hotel photography",
@@ -156,8 +171,8 @@ export default async function RootLayout({ children, params }: Props) {
     url: site.url,
     email: `mailto:${site.email}`,
     address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: site.country },
-    founder: { "@type": "Person", name: site.name },
-    sameAs: [site.social.instagram, site.social.threads, site.social.tiktok],
+    founder: { "@id": `${site.url}/#sandrine` },
+    sameAs: SAME_AS,
     areaServed: { "@type": "Place", name: "Worldwide" },
     knowsLanguage: ["fr", "en", "nl"],
     knowsAbout: [
@@ -234,6 +249,7 @@ export default async function RootLayout({ children, params }: Props) {
         <Header />
         <main id="main" className="flex-1">{children}</main>
         <Footer />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
         <SpeedInsights />
