@@ -17,7 +17,7 @@ This article is the overview. Each part has its own guide in [my Store](/en/stor
 
 ## What I built with Claude
 
-**A social media planner.** It posts for me, even when my computer is off. This is the one that replaced the paid tool I used before.
+**A social media planner.** It posts for me, even when my computer is off.
 
 **A content studio.** Claude prepares my reels, carousels, stories, TikToks, Shorts, Threads posts and pins. It learns from what works. I stay the one who decides.
 
@@ -33,7 +33,7 @@ This article is the overview. Each part has its own guide in [my Store](/en/stor
 
 ## What I still do myself
 
-I shoot, I edit, and I decide. Claude prepares, I review. Every tool above has a review step, and nothing leaves without me.
+I shoot, I edit, and I decide. Claude prepares, I review. My content goes through a review page before it is posted.
 
 > A COMPLETER (Sandrine) : un exemple d'erreur devenue une règle.
 
@@ -53,5 +53,5 @@ No. The guides give the exact prompts, step by step, and Claude does the buildin
 **Which guide should I start with?**
 Claude 101 if you have never used Claude. My Claude Ecosystem if you want to see a full system first.
 
-**Does it post without you checking?**
-No. I review everything before it goes out.
+**Does Claude decide what gets posted?**
+No. Claude prepares, and I review my content before it goes out.
