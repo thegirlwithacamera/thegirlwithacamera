@@ -54,11 +54,12 @@ export default async function AboutPage({ params }: Props) {
       <Cover
         images={[PORTRAIT, "/images/about/hero.jpg"]}
         label="Sandrine Ceuppens"
-        title="Sandrine Ceuppens"
-        tr={<p>Photographer &amp; filmmaker</p>}
+        title="About"
+        tr={<p>Sandrine Ceuppens<br />Photographer &amp; filmmaker</p>}
         br={
           <>
-            <Link href="/en/journal">Journal</Link>
+            <Link href="/en/store">Store</Link>
+            <Link href="/en/journal">Blog</Link>
             <a href="#contact">Contact</a>
           </>
         }

@@ -17,8 +17,8 @@ interface Props {
 
 const LINKS = [
   { id: "collabs", label: "Work with me", note: "Brands, hotels, destinations", href: "/en/about#contact" },
-  { id: "shop", label: "Shop", note: "Presets and guides", href: "/en/store" },
-  { id: "journal", label: "Journal", note: "Stories from the road", href: "/en/journal" },
+  { id: "shop", label: "Store", note: "Presets and guides", href: "/en/store" },
+  { id: "journal", label: "Blog", note: "Stories from the road", href: "/en/journal" },
 ] as const;
 
 const PRODUCTS = [
@@ -63,7 +63,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     lang,
     path: "/links",
     title: "Links",
-    description: "Sandrine Ceuppens, The Girl With A Camera: shop, presets, journal and contact for collaborations.",
+    description: "Sandrine Ceuppens, The Girl With A Camera: store, presets, blog and contact for collaborations.",
     image: "/store/street.jpg",
   });
 }

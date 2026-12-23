@@ -28,7 +28,7 @@ export default async function AffiliateDisclosurePage({ params }: Props) {
   await params;
   return (
     <main className={s.main}>
-      <PageHead back={{ href: "/en/journal", label: "Journal" }} title="Affiliate disclosure" />
+      <PageHead back={{ href: "/en/journal", label: "Blog" }} title="Affiliate disclosure" />
       <article className={s.body}>
         <section className="section">
           <div className="text">
@@ -50,7 +50,7 @@ export default async function AffiliateDisclosurePage({ params }: Props) {
         </section>
       </article>
       <p className={s.back}>
-        <Link href="/en/journal">← Back to the journal</Link>
+        <Link href="/en/journal">← Back to the blog</Link>
       </p>
     </main>
   );

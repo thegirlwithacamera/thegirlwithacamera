@@ -55,7 +55,7 @@ Two weeks later I was on my Interrail journey, and the drone came with me. I bro
 
 At Lake Bled, I flew over the lake after checking the drone map. I did not see any signs. Read the [Lake Bled guide](/en/journal/lake-bled-guide) for the rest of that day.
 
-My aerial shot of Lake Como now opens the home page of this site, and you can see the other shots moving at the top of my [Destinations](/en/destinations) and Journal pages.
+My aerial shot of Lake Como now opens the home page of this site, and you can see the other shots moving at the top of my [Destinations](/en/destinations) and [Blog](/en/journal) pages.
 
 ## What I love about the Lito 1
 

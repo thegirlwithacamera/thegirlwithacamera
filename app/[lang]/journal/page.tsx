@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMeta({
     lang: "en",
     path: "/journal",
-    title: "Journal",
+    title: "Blog",
     description: "Travel guides, and notes on the cameras and edits I use, by Sandrine Ceuppens, travel photographer and content creator.",
   });
 }
@@ -57,7 +57,7 @@ export default async function JournalPage({ params }: Props) {
       <Cover
         film={{ src: "/videos/banners/journal-drone-vivid.mp4", poster: "/videos/banners/journal-drone-vivid.jpg" }}
         label="Aerial view of a castle above a lake"
-        title="Journal"
+        title="Blog"
       />
       <PageHead
         title="Travel, cameras and workflow. *How I started a new life at 30*."
@@ -75,7 +75,7 @@ export default async function JournalPage({ params }: Props) {
           {/* Trois sections (16/09) : Travel, Creator, Photographer. Une
               section sans article n'apparaît pas. Dans une section, les séries
               (Interrail) passent d'abord, puis les articles seuls. */}
-          <nav className={s.tabs} aria-label="Journal sections">
+          <nav className={s.tabs} aria-label="Blog sections">
             {sections.map((sec) => (
               <a key={sec.key} href={`#${sec.key}`} className={s.tab}>{sec.label}</a>
             ))}

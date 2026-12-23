@@ -96,7 +96,7 @@ export default async function StorePage({ params }: Props) {
           alt="A street photo edited with Street, the signature preset"
         />
         <span className={s.bannerVeil} aria-hidden="true" />
-        <p className={s.bannerWord}>The Store</p>
+        <p className={s.bannerWord}>Store</p>
       </section>
       <div className={s.container}>
         <PageHead title={t.title} />

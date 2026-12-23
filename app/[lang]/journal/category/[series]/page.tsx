@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMeta({
     lang: "en",
     path: `/journal/category/${series}`,
-    title: travel ? `${conf.label} travel guides` : `${conf.label} · Journal`,
+    title: travel ? `${conf.label} travel guides` : `${conf.label} · Blog`,
     description: `${description}.`,
     image: conf.cover,
   });
@@ -52,7 +52,7 @@ export default async function SeriesPage({ params }: Props) {
 
   return (
     <main className={s.main}>
-      <PageHead back={{ href: "/en/journal", label: "Journal" }} title={conf.label} />
+      <PageHead back={{ href: "/en/journal", label: "Blog" }} title={conf.label} />
       <div className={s.tiles}>
         {posts.map((p) => (
           <Tile key={p.slug} href={`/en/journal/${p.slug}`} cover={p.cover} label={p.tile} caption={tileCaption(p)} />

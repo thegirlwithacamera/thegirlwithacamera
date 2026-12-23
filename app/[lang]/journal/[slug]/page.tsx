@@ -43,7 +43,7 @@ export default async function PostPage({ params }: Props) {
   return (
     <main className={s.main}>
       <PageHead
-        back={{ href: "/en/journal", label: "Journal" }}
+        back={{ href: "/en/journal", label: "Blog" }}
         title={post.title}
         meta={[post.place, formatDate(post.date)]}
         lede={post.excerpt}
