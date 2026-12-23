@@ -52,7 +52,7 @@ export default function Cover({
   center?: ReactNode;
   // Couverture moins haute, pour les pages pratiques (Contact, Store...).
   short?: boolean;
-  // La photo (3:2) entière, sans recadrage, quelle que soit la fenêtre.
+  // La photo (3:2) entière, sans dépasser la hauteur de l'écran.
   whole?: boolean;
 }) {
   const links = (items: { href: string; label: string }[]) =>
