@@ -33,6 +33,8 @@ In twelve days, I really took the time to discover the many sides of Tokyo. No l
 
 **Where I stayed:** Juyoh Hotel, Kiyokawa 2-15-3, Taito, about ten minutes on foot from Minowa station, on the Hibiya line. Futons, shared bathrooms.
 
+[Check prices and availability at Juyoh Hotel](https://www.kqzyfj.com/click-101884973-15734897?url=https%3A%2F%2Fwww.booking.com%2Fsearchresults.html%3Fss%3DJuyoh%2BHotel%2BTokyo)
+
 **How I explored:** one direction a day, by metro or train, then on foot.
 
 ## Getting film developed in Tokyo
