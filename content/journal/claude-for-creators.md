@@ -8,7 +8,7 @@ section: creator
 series: workflow
 cover: /store/claude-ecosystem.jpg
 excerpt: The tools I built with Claude to run my work as a photographer and filmmaker, how they fit together, and where to start.
-draft: true
+draft: false
 ---
 
 I am a photographer and filmmaker, not a developer. I use Claude every day to run the business side of my work, and I built my own tools with it.
@@ -29,13 +29,13 @@ This article is the overview. Each part has its own guide in [my Store](/en/stor
 
 **The business files.** A tracker for every place I pitch, with statuses and follow ups, and a quote and invoice where production, usage rights and exclusivity are priced separately.
 
-> A COMPLETER (Sandrine) : une phrase sur ce que ça a changé pour toi au quotidien, et une capture de ton planner ou du studio.
+What it changed for me: the admin no longer eats the days I should spend shooting and editing. The posts are prepared, the follow ups are tracked, and I open one page to review instead of ten apps.
 
 ## What I still do myself
 
 I shoot, I edit, and I decide. Claude prepares, I review. My content goes through a review page before it is posted.
 
-> A COMPLETER (Sandrine) : un exemple d'erreur devenue une règle.
+My rules come from things that went wrong. One example: my photographs are never cropped to fit a layout. A photo is shown whole, or not at all. Claude keeps these rules in its memory, so I only have to say them once.
 
 ## Where to start
 
