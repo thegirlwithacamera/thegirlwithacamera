@@ -9,5 +9,5 @@ export const NAV = [
 export const NAV_MORE = [
   { href: "/en/journal", label: "Journal" },
   { href: "/en/about#contact", label: "Contact" },
-  { href: "/en/about", label: "Sandrine Ceuppens" },
+  { href: "/en/about", label: "About" },
 ];

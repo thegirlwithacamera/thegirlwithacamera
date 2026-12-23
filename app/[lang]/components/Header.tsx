@@ -24,7 +24,7 @@ export default function Header() {
     <header className={s.header}>
       <Link href="/en" className={s.name}>The Girl With A Camera</Link>
       <nav className={s.nav} aria-label="Main">
-        {[...NAV, ...NAV_MORE.filter((l) => l.label !== "Sandrine Ceuppens"), { href: "/en/about", label: "About" }].map((l) => (
+        {[...NAV, ...NAV_MORE].map((l) => (
           <Link key={l.href + l.label} href={l.href} className={pathname.startsWith(l.href) ? s.on : undefined}>
             {l.label}
           </Link>
