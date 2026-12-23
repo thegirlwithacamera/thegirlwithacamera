@@ -15,8 +15,7 @@ export interface StoreItem {
   meta: string;
   price: string;
   type: ProductType;
-  // Une boîte, ou deux côte à côte pour un pack sans boîte à lui.
-  boxes: { front: string; spine: string; color: string; edge: string; depth: number; delay: number }[];
+  box: { front: string; spine: string; color: string; edge: string; depth: number; delay: number };
 }
 
 const TYPES: { key: ProductType; label: string }[] = [
@@ -43,9 +42,7 @@ export default function StoreGrid({ items }: { items: StoreItem[] }) {
       <div className={s.grid}>
         {shown.map((p) => (
           <Link key={p.key} href={p.href} className={s.card}>
-            <div className={p.boxes.length > 1 ? s.pair : s.single}>
-              {p.boxes.map((b) => <ProductBox key={b.front} {...b} alt="" />)}
-            </div>
+            <div className={s.single}><ProductBox {...p.box} alt="" /></div>
             <span className={s.cardName}>{p.name}</span>
             <span className={s.cardMeta}>{p.meta}</span>
             <span className={s.cardPrice}>{p.price}</span>

@@ -1,43 +1,4 @@
-/* Boutique : banniere d'ouverture puis grille de produits, cartes sobres. */
-
-/* Meme traitement que la banniere du Journal. */
-.banner {
-  position: relative;
-  height: clamp(320px, 52vh, 560px);
-  overflow: hidden;
-  background: var(--ink);
-  margin-bottom: clamp(24px, 3vw, 40px);
-  display: grid;
-  place-items: center;
-}
-
-.banner img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.bannerVeil {
-  position: absolute;
-  inset: 0;
-  background: rgba(12, 12, 12, 0.25);
-}
-
-.bannerWord {
-  position: relative;
-  margin: 0;
-  padding: 0 var(--pad);
-  text-align: center;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: clamp(2.5rem, 8vw, 7rem);
-  line-height: 1;
-  color: #fff;
-  font-weight: 400;
-}
+/* Boutique : couverture (Cover) puis grille de produits, cartes sobres. */
 
 .container {
   max-width: 1080px;
@@ -71,11 +32,7 @@
   gap: 48px var(--gap);
   margin-top: 48px;
 }
-.single, .pair { width: 100%; }
-/* Un pack sans boite a lui : ses deux boites, qui se chevauchent un peu. */
-.pair { aspect-ratio: 4 / 5; display: flex; align-items: center; justify-content: center; }
-.pair > * { flex: 0 0 68%; }
-.pair > * + * { margin-left: -27%; }
+.single { width: 100%; }
 
 .card {
   text-decoration: none;
@@ -109,11 +66,6 @@
 }
 
 @media (max-width: 767px) {
-  .banner {
-    height: auto;
-    aspect-ratio: 16 / 9;
-  }
-
   .container {
     padding: 0 20px;
   }

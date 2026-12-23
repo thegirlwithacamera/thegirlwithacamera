@@ -24,7 +24,7 @@
   border-bottom: 1px solid var(--line);
 }
 .pack .text { margin-bottom: 24px; }
-.packBoxes { display: grid; grid-template-columns: 1fr 1fr; }
+.packBox { width: 100%; max-width: 340px; margin: 0 auto; }
 
 @media (max-width: 760px) {
   .inside, .install, .pack { grid-template-columns: minmax(0, 1fr); gap: 28px; }

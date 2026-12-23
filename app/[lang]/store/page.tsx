@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Cover from "../components/Cover";
 import { PageHead } from "../components/editorial";
 import { pageMeta } from "@/lib/seo";
 import StoreGrid, { type StoreItem } from "./StoreGrid";
@@ -12,12 +13,13 @@ import { CAT_COLOR, GUIDES } from "./guides";
 
 const STREET_BOX = { front: "/store/street-box-front.jpg", spine: "/store/street-box-spine.jpg", color: "#7a1f2b", edge: "#7a1f2b", depth: 0.18, delay: 0 };
 const SHY_BOX = { front: "/store/shy-box-front.jpg", spine: "/store/shy-box-spine.jpg", color: "#7a1f2b", edge: "#efe7d8", depth: 0.13, delay: -3.5 };
+const PACK_BOX = { front: "/store/street-shy-pack-box-front.jpg", spine: "/store/street-shy-pack-box-spine.jpg", color: "#7a1f2b", edge: "#efe7d8", depth: 0.18, delay: -1.75 };
 
 const ITEMS: StoreItem[] = [
-  { key: "street", href: "/en/store/street", name: "Street", meta: "The signature preset", price: "9 €", type: "preset", boxes: [STREET_BOX] },
-  { key: "shy", href: "/en/store/shy", name: "Shy With A Camera", meta: "The shy street guide", price: "12 €", type: "photo", boxes: [SHY_BOX] },
+  { key: "street", href: "/en/store/street", name: "Street", meta: "The signature preset", price: "9 €", type: "preset", box: STREET_BOX },
+  { key: "shy", href: "/en/store/shy", name: "Shy With A Camera", meta: "The shy street guide", price: "12 €", type: "photo", box: SHY_BOX },
   // Vendu depuis la page Street, le pack n'a pas de page a lui.
-  { key: "street-shy", href: "/en/store/street#pack", name: "Street + Shy", meta: "The preset and the guide", price: "17 €", type: "pack", boxes: [STREET_BOX, SHY_BOX] },
+  { key: "street-shy", href: "/en/store/street#pack", name: "Street + Shy", meta: "The preset and the guide", price: "17 €", type: "pack", box: PACK_BOX },
   ...GUIDES.map((g, i): StoreItem => ({
     key: g.slug,
     href: `/en/store/${g.slug}`,
@@ -25,7 +27,7 @@ const ITEMS: StoreItem[] = [
     meta: g.en.tagline,
     price: g.price,
     type: g.slug.endsWith("-pack") ? "pack" : "claude",
-    boxes: [{ front: `/store/${g.slug}-box-front.jpg`, spine: `/store/${g.slug}-box-spine.jpg`, color: CAT_COLOR[g.cat], edge: "#efe7d8", depth: g.depth, delay: -(i % 4) * 1.75 }],
+    box: { front: `/store/${g.slug}-box-front.jpg`, spine: `/store/${g.slug}-box-spine.jpg`, color: CAT_COLOR[g.cat], edge: "#efe7d8", depth: g.depth, delay: -(i % 4) * 1.75 },
   })),
 ];
 
@@ -50,11 +52,9 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function StorePage() {
   return (
     <main>
-      <section className={s.banner}>
-        <img src="/presets101/street-after.jpg" alt="A street photo edited with Street, the signature preset" />
-        <span className={s.bannerVeil} aria-hidden="true" />
-        <h1 className={s.bannerWord}>Store</h1>
-      </section>
+      {/* Couverture comme About et Blog, avec une vitrine de Vienne en
+          entier (demande de Sandrine, 23/12 : elle n'aimait pas l'ancienne). */}
+      <Cover images={["/images/journal/vienna/shop-window.jpg"]} label="A man looking at books outside a shop in Vienna" title="Store" whole />
       <div className={s.container}>
         <PageHead as="h2" title="Presets and guides. *Made with the same care as my photos.*" />
         <StoreGrid items={ITEMS} />

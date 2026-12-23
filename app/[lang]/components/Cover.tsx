@@ -33,6 +33,7 @@ export default function Cover({
   br,
   center,
   short = false,
+  whole = false,
 }: {
   film?: Film;
   // Version verticale du film, jouée sur téléphone à la place de l'autre.
@@ -51,12 +52,14 @@ export default function Cover({
   center?: ReactNode;
   // Couverture moins haute, pour les pages pratiques (Contact, Store...).
   short?: boolean;
+  // La photo (3:2) entière, sans recadrage, quelle que soit la fenêtre.
+  whole?: boolean;
 }) {
   const links = (items: { href: string; label: string }[]) =>
     items.map((l) => <Link key={l.href + l.label} href={l.href}>{l.label}</Link>);
 
   return (
-    <section className={`${s.cover} ${short ? s.short : ""}`} aria-label={label}>
+    <section className={`${s.cover} ${short ? s.short : ""} ${whole ? s.whole : ""}`} aria-label={label}>
       {film && (
         <div className={`${s.media} ${filmVertical ? s.wide : ""}`}>
           <LazyFilm src={film.src} poster={film.poster} label={label} sound={false} />

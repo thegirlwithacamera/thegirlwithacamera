@@ -9,6 +9,7 @@
   background: var(--well);
 }
 .short { height: min(62svh, 620px); min-height: 380px; }
+.whole { height: auto; min-height: 0; aspect-ratio: 3 / 2; }
 
 .media, .media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .tall { display: none; }
