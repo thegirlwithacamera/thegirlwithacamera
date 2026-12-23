@@ -1,7 +1,7 @@
 ---
 title: "Why I stopped paying for ManyChat, and built my own comment to DM machine"
 seoTitle: "ManyChat alternative: my own comment to DM tool with Claude"
-description: "I built my own Instagram comment to DM machine with Claude in about an hour, on Meta's official API, for nothing a month. What it does, what you need, Meta's rules."
+description: "I built my own Instagram comment to DM machine with Claude in about an hour, on Meta's official API, for nothing a month. What it does and what you need."
 tile: Comment to DM
 date: 2027-01-01
 section: creator
@@ -47,20 +47,6 @@ It watches all my posts, old ones included, but only answers comments written af
 
 You do not need to know how to code. You need to click through Meta's settings once, and to answer Claude's questions.
 
-## Meta's rules, so there are no surprises
-
-- **7 days.** Meta refuses a private reply to a comment older than 7 days.
-- **One DM per comment.** You cannot send a second message after the first, so put everything in one.
-- **640 characters** for a DM with a button, and 20 for the button title.
-- **The person writes first.** You can only DM someone who commented. The machine cannot message strangers, and that is a good thing.
-
-## What works
-
-- **One keyword per product.** People remember one word.
-- **Say the word on screen and in the caption.** If people have to guess it, they do not comment.
-- **Send people to the product page,** not to your shop. One tap less.
-- **Add the same word in the other languages** your audience uses.
-
 ## Where it runs
 
 I started on my Mac, then moved it online. Today I would go online directly, and keep the computer version only to test.
@@ -69,7 +55,7 @@ The same small free server now also runs my planner and receives the finished re
 
 ## The guide
 
-The full method is in [Replace ManyChat](/en/store/replace-manychat): creating the Meta app and the key, the message to give Claude, how to write your keywords, how to test, how to put it online, and what to do when something goes wrong. It comes with the folder you give to Claude, so it installs the machine with you.
+How to build it is in [Replace ManyChat](/en/store/replace-manychat), step by step: the Meta app and the keys, the keywords, testing, keeping it running day and night, Meta's rules, and what to do when something goes wrong. It comes with the folder you give to Claude, so it installs the machine with you.
 
 It is also part of the [Build pack](/en/store/build-pack), with my four other build guides.
 
