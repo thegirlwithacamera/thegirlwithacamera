@@ -87,6 +87,16 @@ I bought my rolls at Palette Plaza Asakusa, and had them developed at two other 
 
 ![Stone stairs through the hydrangeas](/images/journal/tokyo-north/hydrangea-stairs.jpg)
 
+## If you want to book something in Tokyo
+
+I walked without a list on this trip. If you would rather have one or two things booked, these are the ones I link in my zone guides:
+
+[Book a guided food walk at Tsukiji](https://www.getyourguide.com/tokyo-l193/tokyo-tsukiji-fish-market-food-and-walking-tour-t695948/?partner_id=SFWXKHX&utm_medium=online_publisher&cmp=tokyo-exploration-guide)
+
+[Book an Asakusa walking tour with Sensoji](https://www.getyourguide.com/tokyo-l193/asakusa-sensoji-temple-walking-tour-tokyo-t586567/?partner_id=SFWXKHX&utm_medium=online_publisher&cmp=tokyo-exploration-guide)
+
+[Book a local bar and izakaya crawl in Shinjuku](https://www.getyourguide.com/tokyo-l193/shinjuku-local-bar-izakaya-crawl-t535299/?partner_id=SFWXKHX&utm_medium=online_publisher&cmp=tokyo-exploration-guide)
+
 ## Tokyo FAQ
 
 **How do you explore Tokyo without a plan?**
@@ -106,3 +116,5 @@ More from Japan:
 - [Kawaguchiko travel guide: up at 4:30am to see Mount Fuji](/en/journal/kawaguchiko-guide)
 - [Kyoto travel guide: sunrise at Fushimi Inari, and a bathhouse for lunch](/en/journal/kyoto-guide)
 - [Nara travel guide: a day trip from Osaka, with the deer](/en/journal/nara-guide)
+
+Affiliate disclosure: some links in this article are affiliate links. If you buy or book through them, I earn a small commission at no extra cost to you. [More](/en/affiliate-disclosure)

@@ -64,7 +64,7 @@ Go early, and dig. It is clearly worth it.
 
 ## Practical information
 
-**When:** most weekends, from 9am to 2:30pm, but many sellers start packing up around noon. The market can be cancelled in case of rain, and dates can change: check the official Instagram, @tokyocity_fleamarket, before you go.
+**When:** most weekends, from 9am to 2:30pm, but many sellers start packing up around noon. The market can be cancelled in case of rain, and dates can change: check the market's official Instagram account before you go.
 
 **Entry:** free.
 
@@ -78,10 +78,18 @@ Go early, and dig. It is clearly worth it.
 
 ![Bicycles parked at the exit](/images/journal/oi-flea-market/bikes.jpg)
 
+## If you want to book something in Tokyo
+
+The market is free and needs no booking. It is on the Tokyo Monorail, in the south of the city, so it pairs well with these two from my [Tokyo south guide](/en/journal/tokyo-south-guide):
+
+[Book a guided food walk at Tsukiji](https://www.getyourguide.com/tokyo-l193/tokyo-tsukiji-fish-market-food-and-walking-tour-t695948/?partner_id=SFWXKHX&utm_medium=online_publisher&cmp=oi-flea-market-guide)
+
+[Book a Tokyo Tower ticket](https://www.getyourguide.com/tokyo-l193/tokyo-tower-admission-ticket-t290925/?partner_id=SFWXKHX&utm_medium=online_publisher&cmp=oi-flea-market-guide)
+
 ## Oi flea market FAQ
 
 **When is the Oi Racecourse flea market?**
-On most weekends, from 9am to 2:30pm. Check @tokyocity_fleamarket before you go, as it can be cancelled in the rain.
+On most weekends, from 9am to 2:30pm. Check the market's official Instagram account before you go, as it can be cancelled in the rain.
 
 **How do you get to the Oi Racecourse flea market?**
 By the Tokyo Monorail, to Oi Keibajo-mae station.
@@ -97,3 +105,5 @@ More from Japan:
 - [Kawaguchiko travel guide: up at 4:30am to see Mount Fuji](/en/journal/kawaguchiko-guide)
 - [Kyoto travel guide: sunrise at Fushimi Inari, and a bathhouse for lunch](/en/journal/kyoto-guide)
 - [Nara travel guide: a day trip from Osaka, with the deer](/en/journal/nara-guide)
+
+Affiliate disclosure: some links in this article are affiliate links. If you buy or book through them, I earn a small commission at no extra cost to you. [More](/en/affiliate-disclosure)

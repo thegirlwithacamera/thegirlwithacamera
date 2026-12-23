@@ -76,6 +76,8 @@ Three more that save me time:
 
 I edit on a MacBook Air, bought in March 2026. Against all odds, it runs Premiere Pro very well.
 
+[See the MacBook Air on Amazon](https://www.amazon.com.be/s?tag=sandrinecppns-21&k=Apple+MacBook+Air)
+
 ## Premiere Pro price
 
 As a single app, Premiere costs US$22.99 a month in the United States, on an annual plan billed monthly. It includes Premiere on desktop and iPhone, plus the Adobe Express Premium plan. Prices vary by country, so check Adobe's site for yours. There is a 7-day free trial, and Premiere is also included in the Creative Cloud Pro plan, with more than 20 Adobe apps.
@@ -113,3 +115,5 @@ Sort by project, select, tell the story, then music, colour, and subtitles. Prem
 
 - [Insta360 Luna Ultra review](/en/journal/insta360-luna-ultra-review), the camera I film with
 - [Insta360 Ace Pro 2 review](/en/journal/insta360-ace-pro-2-review)
+
+Affiliate disclosure: some links in this article are affiliate links. If you buy or book through them, I earn a small commission at no extra cost to you. [More](/en/affiliate-disclosure)

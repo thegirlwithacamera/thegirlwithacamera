@@ -1,9 +1,10 @@
 ---
 title: Insta360 Ace Pro 2 review: the waterproof action camera I shoot like a compact camera
-seoTitle: "Insta360 Ace Pro 2 review: used like a compact camera"
-description: "My Insta360 Ace Pro 2 review: waterproof, versatile, great for still frames, and a compact camera with the Xplorer grip. Specs, downsides, price, settings."
+seoTitle: "Insta360 Ace Pro 2 review: 6 months as my compact camera"
+description: "Six months with the Insta360 Ace Pro 2: waterproof, good for photos, a real compact with the Xplorer grip. Specs, the one downside, price, vs Luna Ultra."
 tile: Ace Pro 2
 date: 2026-09-05
+updated: 2026-12-23
 section: creator
 series: my-cameras
 cover: /images/journal/gear/ace-pro-2-cover.jpg
@@ -14,6 +15,14 @@ draft: false
 *Insta360 gifted me the Ace Pro 2 in June 2026. The opinions are my own.*
 
 I have been using the Insta360 Ace Pro 2 since June 2026. Mine is the Arctic White Limited Edition, and it is the camera I take for the all-terrain side of my shoots.
+
+**The short version**
+
+- **Buy it if** you want one small waterproof camera for video and photos, on a smaller budget than the Luna Ultra.
+- **Skip it if** vlogging is your main use and your budget is higher: read my [Luna Ultra review](/en/journal/insta360-luna-ultra-review) instead.
+- **My setting:** the Leica filter.
+- **The accessory that changes it:** [the Xplorer grip](https://www.insta360.com/sal/ace-pro-2-xplorer-series?utm_source=AffiliateCenter&utm_medium=copylink&utm_term=sandrinecppns), which gives it the shape of a compact camera.
+- **The one downside I found:** the grip battery.
 
 ## What I used before
 

@@ -1,18 +1,27 @@
 ---
 title: "Vintage shopping in Osaka: where to buy second hand luxury"
 seoTitle: "Vintage shopping in Osaka: best shops and real prices"
-description: "Where to buy second hand luxury in Osaka: the best vintage shops, real prices (a Louis Vuitton for 220 euros) and the tax free change of November 2026."
+description: "Where to buy second hand luxury in Osaka: 12 vintage shops by budget, real price tags (a Louis Vuitton for 220 euros) and the new tax free rule."
 tile: Vintage shopping
 date: 2026-09-20
+updated: 2026-12-23
 section: travel
 series: japan
 place: Osaka, Japan
 cover: /images/journal/osaka-vintage/colour-row.jpg
-excerpt: The crossing where every second shop sells second hand designer bags, a Louis Vuitton Memphis for 220 euros, and the tax free rule that changes in November 2026.
+excerpt: The crossing where every second shop sells second hand designer bags, a Louis Vuitton Memphis for 220 euros, and the tax free rule that changed in November 2026.
 draft: false
 ---
 
 If you love vintage, save your budget for Osaka. This is the article I promised in the [Osaka travel guide](/en/journal/osaka-guide).
+
+**The short version**
+
+- **Where:** around the crossing of Shinsaibashi-suji and Nagahori-dori, dozens of shops within a few hundred metres.
+- **What I paid:** 220 euros for a Louis Vuitton Memphis in Epi leather, at Brand Jungle.
+- **What to expect:** Epi Vuittons between 290 and 440 euros, a Fendi around 500.
+- **Before you buy:** check the letter grade on the tag, and compare three shops.
+- **Tax free:** since 1 November 2026, you pay the full price in store and get the 10 percent back after customs.
 
 ## Why Osaka
 
@@ -105,11 +114,11 @@ Tags I photographed in November 2025, so you know what to expect. Prices are wha
 
 **The grading:** Japanese resellers use letters. S is unused, A is excellent, B shows light wear, C is visibly worn. The letter matters more than the photos, and it is why the same bag can be half the price two doors down.
 
-## Tax free: the rule changes on 1 November 2026
+## Tax free: the rule changed on 1 November 2026
 
-Until then, you show your passport at the till and pay the tax free price on the spot.
+Before that date, you showed your passport at the till and paid the tax free price on the spot.
 
-From 1 November 2026, the instant exemption ends: you pay the full price including tax in store, customs confirms the export at a kiosk when you fly out, and the shop refunds the 10 percent. Keep your receipts, keep the purchases together, and allow extra time at the airport.
+Since 1 November 2026, the instant exemption has ended: you pay the full price including tax in store, customs confirms the export at a kiosk when you fly out, and the shop refunds the 10 percent. Keep your receipts, keep the purchases together, and allow extra time at the airport.
 
 **Practical:** consolidate your purchases in one shop rather than splitting them, since the minimum spend still applies per store.
 
@@ -120,6 +129,14 @@ From 1 November 2026, the instant exemption ends: you pay the full price includi
 - **Check the letter grade,** and ask to see the corners and the strap, which is where these bags age.
 - **Look for the pieces you cannot find at home.** Colours and models that never reached Europe, or that left it decades ago, are the real reason to buy here rather than online.
 
+## While you are in Osaka
+
+The vintage streets are a few minutes on foot from Dotonbori. Two things from my [Osaka travel guide](/en/journal/osaka-guide) that you can book ahead:
+
+[Book a Dotonbori street food tour](https://www.getyourguide.com/osaka-l1204/osaka-2-hour-local-street-food-tour-dotonbori-namba-t731319/?partner_id=SFWXKHX&utm_medium=online_publisher&cmp=osaka-vintage-guide)
+
+[Book a castle tower ticket with a guided walk](https://www.getyourguide.com/osaka-l1204/osaka-castle-history-walking-tour-castle-tower-admission-t1038691/?partner_id=SFWXKHX&utm_medium=online_publisher&cmp=osaka-vintage-guide)
+
 ## Osaka vintage FAQ
 
 **Is second hand luxury cheaper in Osaka than in Tokyo?**
@@ -129,7 +146,7 @@ Yes, for the same bag and the same grade. I paid 220 euros for a Louis Vuitton M
 It is the condition grade, from S for unused down to C for visibly worn.
 
 **Can you get tax free on second hand luxury in Japan?**
-Yes, but from 1 November 2026 the refund happens after customs confirms the export, not at the till.
+Yes, but since 1 November 2026 the refund happens after customs confirms the export, not at the till.
 
 ## Read next
 
@@ -139,3 +156,5 @@ More from Japan:
 - [Kawaguchiko travel guide: up at 4:30am to see Mount Fuji](/en/journal/kawaguchiko-guide)
 - [Kyoto travel guide: sunrise at Fushimi Inari, and a bathhouse for lunch](/en/journal/kyoto-guide)
 - [Nara travel guide: a day trip from Osaka, with the deer](/en/journal/nara-guide)
+
+Affiliate disclosure: some links in this article are affiliate links. If you buy or book through them, I earn a small commission at no extra cost to you. [More](/en/affiliate-disclosure)

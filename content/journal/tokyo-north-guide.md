@@ -96,6 +96,14 @@ On 26 June, I was here before seven. **Asuka no Komichi** is a small path at the
 
 ![Me among the hydrangeas](/images/journal/tokyo-north/hydrangea-me.jpg)
 
+## If you want to book something in Tokyo
+
+Nothing in this article needs a ticket. For the rest of the city, these are two things I link in my other Tokyo guides:
+
+[Book a teamLab Planets ticket](https://www.getyourguide.com/tokyo-l193/tokyo-teamlab-planets-tokyo-digital-art-museum-entry-ticket-t260407/?partner_id=SFWXKHX&utm_medium=online_publisher&cmp=tokyo-north-guide)
+
+[Book Shibuya Sky at night with a crossing tour](https://www.getyourguide.com/tokyo-l193/tokyo-shibuya-sky-night-view-neon-3d-photo-tour-t1208208/?partner_id=SFWXKHX&utm_medium=online_publisher&cmp=tokyo-north-guide)
+
 ## Tokyo north FAQ
 
 **Where to see hydrangeas in Tokyo in June?**
@@ -115,3 +123,5 @@ More from Japan:
 - [Kawaguchiko travel guide: up at 4:30am to see Mount Fuji](/en/journal/kawaguchiko-guide)
 - [Kyoto travel guide: sunrise at Fushimi Inari, and a bathhouse for lunch](/en/journal/kyoto-guide)
 - [Nara travel guide: a day trip from Osaka, with the deer](/en/journal/nara-guide)
+
+Affiliate disclosure: some links in this article are affiliate links. If you buy or book through them, I earn a small commission at no extra cost to you. [More](/en/affiliate-disclosure)
