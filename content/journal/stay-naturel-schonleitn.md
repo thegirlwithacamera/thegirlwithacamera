@@ -2,10 +2,13 @@
 title: "Where to stay in Villach: Naturel Hoteldorf Schönleitn"
 tile: Naturel Schönleitn
 kind: stay
-date: 2026-09-19
+date: 2027-01-01
 section: travel
 series: austria
 place: Villach, Austria
+cover: /images/portfolio/hospitality/naturel-dorf-schonleitn/2.jpg
+seoTitle: "Naturel Hoteldorf Schönleitn review: chalets above Lake Faak"
+description: "My stay at Naturel Hoteldorf Schönleitn, near Villach: a wooden chalet with a terrace and a view, the pool, an excellent breakfast, and who it is for."
 excerpt: Three nights in a village of chalets above Lake Faak, with a private beach on turquoise water.
 draft: true
 ---
@@ -14,7 +17,11 @@ draft: true
 
 We stayed three nights at Naturel Hoteldorf Schönleitn, above Lake Faak, in September 2026.
 
-> À COMPLÉTER : en une ou deux phrases, ce que tu as ressenti en arrivant.
+A complete change of scenery: the mountain is right there. And it is warm, like a village.
+
+![The terrace above Lake Faak](/images/portfolio/hospitality/naturel-dorf-schonleitn/2.jpg)
+
+![One of the houses, with its flowered balcony](/images/portfolio/hospitality/naturel-dorf-schonleitn/3.jpg)
 
 ## The hotel
 
@@ -28,31 +35,43 @@ Latschach, at the foot of the Mittagskogel, above Lake Faak, about 15 minutes fr
 
 ## The chalet
 
-> À COMPLÉTER : ton chalet, la pièce de vie, la terrasse, la vue, le lit.
+Big and bright, all in wood and very cosy, with a terrace and a view.
+
+![The bedroom of the chalet](/images/portfolio/hospitality/naturel-dorf-schonleitn/4.jpg)
+
+![The bed under the roof window](/images/portfolio/hospitality/naturel-dorf-schonleitn/6.jpg)
 
 ## Breakfast
 
-You told me the breakfast was one of the things you loved, with good products.
+Excellent, with good products.
 
-> À COMPLÉTER : servi où, jusqu'à quelle heure, ce qu'il y avait exactement.
+![Eggs and bacon on the terrace](/images/portfolio/hospitality/naturel-dorf-schonleitn/11.jpg)
 
 ## What I loved
 
-Everything: the breakfast and its good products, the staff, the chalet.
+- **The nature all around.**
+- **The pool and the sauna.**
+- **The food.**
 
-> À COMPLÉTER : un détail de plus sur le personnel, si tu en as un.
+The staff are friendly and discreet.
+
+![The pool](/images/portfolio/hospitality/naturel-dorf-schonleitn/7.jpg)
+
+![The sauna](/images/portfolio/hospitality/naturel-dorf-schonleitn/8.jpg)
+
+![The mountains, from the sauna area](/images/portfolio/hospitality/naturel-dorf-schonleitn/1.jpg)
 
 ## The downside
 
-> À COMPLÉTER : un vrai défaut, même petit.
+None. I did not find a real flaw.
 
 ## Who is it for?
 
-> À COMPLÉTER : pour qui, et pour qui non.
+Families, and couples.
 
 ## Practical
 
-**Price:** > À COMPLÉTER (fourchette par nuit)
+**Price:** I did not note what the chalet cost. Booking sites showed prices from about 100 euros a night when I checked in December 2026, and it changes a lot with the season.
 
 [Check prices and availability at Naturel Hoteldorf Schönleitn](https://www.kqzyfj.com/click-101884973-15734897?url=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fat%2Fnaturel-hoteldorf-schonleitn.html)
 
@@ -65,6 +84,6 @@ Latschach, at the foot of the Mittagskogel, above Lake Faak, about 15 minutes fr
 Yes, guests can use the private beach of the sister village, Naturel Hoteldorf Seeleitn, in Egg am Faaker See, about 2 km away.
 
 **Is Naturel Hoteldorf Schönleitn worth it?**
-> À COMPLÉTER
+For me, yes: the nature all around, the pool and the sauna, and the food.
 
 Affiliate disclosure: some links in this article are affiliate links. If you book through them, I earn a small commission at no extra cost to you. [More](/en/affiliate-disclosure)
