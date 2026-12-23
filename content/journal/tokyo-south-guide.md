@@ -5,6 +5,7 @@ description: "The south of Tokyo on foot: Tsukiji market, lunch in Shinbashi, To
 tile: Tokyo south
 date: 2026-09-20
 section: travel
+shop: shy
 series: japan
 place: Tokyo, Japan
 cover: /images/journal/tokyo-south/tsukiji-smile.jpg
@@ -177,7 +178,5 @@ More from Japan:
 - [Kawaguchiko travel guide: up at 4:30am to see Mount Fuji](/en/journal/kawaguchiko-guide)
 - [Kyoto travel guide: sunrise at Fushimi Inari, and a bathhouse for lunch](/en/journal/kyoto-guide)
 - [Nara travel guide: a day trip from Osaka, with the deer](/en/journal/nara-guide)
-
-Too shy to photograph strangers? So am I. I wrote [Shy With A Camera](/en/store/shy), my street photography guide for shy people.
 
 Affiliate disclosure: some links in this article are affiliate links. If you buy or book through them, I earn a small commission at no extra cost to you. [More](/en/affiliate-disclosure)

@@ -3,6 +3,7 @@ title: Vienna travel guide: a city of grandeur, best seen on foot
 tile: Vienna
 date: 2026-09-02
 section: travel
+shop: shy
 series: austria
 place: Vienna, Austria
 cover: /images/journal/covers/austria-belvedere.jpg
@@ -167,14 +168,11 @@ I had mine at Café Mozart, opposite the State Opera.
 **Where to eat schnitzel in Vienna?**
 Beisl in der Sigmundsgasse, Amerlingbeisl and Zu den 3 Hacken.
 
-
 ## Read next
 
 More from Austria:
 
 - [Graz travel guide: a peaceful city, red rooftops and the Schlossberg](/en/journal/graz-guide)
 - [Villach and Lake Faak travel guide: a charming town and a turquoise lake to disconnect](/en/journal/villach-faaker-see-guide)
-
-Too shy to photograph strangers? So am I. I wrote [Shy With A Camera](/en/store/shy), my street photography guide for shy people.
 
 Affiliate disclosure: some links in this article are affiliate links. If you buy or book through them, I earn a small commission at no extra cost to you. [More](/en/affiliate-disclosure)

@@ -41,6 +41,9 @@ yarn-error.log*
 
 # Heavy original assets kept locally only (compressed versions live alongside)
 public/images/_originals/
+
+# Versions légères des photos du journal, créées au build (scripts/journal-variants.mjs)
+public/images/_web/
 public/videos/_originals/
 
 # Large video files (use external hosting or CDN)

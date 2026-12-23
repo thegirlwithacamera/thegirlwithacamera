@@ -5,6 +5,7 @@ description: "Twelve days alone in Tokyo in June 2026: one direction a day, then
 tile: Tokyo
 date: 2026-09-20
 section: travel
+shop: shy
 series: japan
 place: Tokyo, Japan
 cover: /images/journal/tokyo-june/man-dog.jpg
@@ -105,5 +106,3 @@ More from Japan:
 - [Kawaguchiko travel guide: up at 4:30am to see Mount Fuji](/en/journal/kawaguchiko-guide)
 - [Kyoto travel guide: sunrise at Fushimi Inari, and a bathhouse for lunch](/en/journal/kyoto-guide)
 - [Nara travel guide: a day trip from Osaka, with the deer](/en/journal/nara-guide)
-
-Too shy to photograph strangers? So am I. I wrote [Shy With A Camera](/en/store/shy), my street photography guide for shy people.

@@ -123,6 +123,8 @@ export type JournalPost = {
   // dépassait 60 signes. Sans eux, on retombe sur title et excerpt.
   seoTitle?: string;
   description?: string;
+  // Produit montré dans l'encadré de fin d'article (23/12).
+  shop?: "street" | "shy";
   body: string;
 };
 
@@ -150,6 +152,7 @@ function parse(file: string): JournalPost | null {
     excerpt: meta.excerpt || undefined,
     seoTitle: meta.seoTitle || undefined,
     description: meta.description || undefined,
+    shop: meta.shop === "street" || meta.shop === "shy" ? meta.shop : undefined,
     body: m[2].trim(),
   };
 }
@@ -235,6 +238,26 @@ function imageRatio(src: string): number {
   return 1;
 }
 
+// Versions légères d'une photo (23/12), créées au build par
+// scripts/journal-variants.mjs. Sans elles, l'original est servi.
+const WEB_WIDTHS = [480, 800, 1200];
+function webSrcset(src: string): string {
+  const base = src.replace(/^\/images\//, "/images/_web/").replace(/\.jpe?g$/i, "");
+  if (base === src) return "";
+  return WEB_WIDTHS.map((w) => [`${base}-${w}.webp`, w] as const)
+    .filter(([p]) => fs.existsSync(path.join(process.cwd(), "public", p)))
+    .map(([p, w]) => `${p} ${w}w`)
+    .join(", ");
+}
+
+// La place que prend une photo dans sa rangée, pour que le navigateur
+// choisisse la bonne taille. Les colonnes font 1080 px au plus, 560 px pour
+// une photo seule.
+function rowSizes(ratio: number, rowRatio: number, single: boolean): string {
+  const share = ratio / rowRatio;
+  return `(min-width: 1080px) ${Math.ceil((single ? 560 : 1080) * share)}px, ${Math.ceil(100 * share)}vw`;
+}
+
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -274,7 +297,12 @@ export function renderMarkdown(md: string): string {
         const src = /^(https?:\/\/|\/)/.test(img[2]) ? img[2] : "";
         if (!src) return null;
         const cap = img[1] ? `<figcaption>${esc(img[1])}</figcaption>` : "";
-        return { kind: "img", ratio: imageRatio(src), html: `<figure><img src="${esc(src)}" alt="${esc(img[1])}" loading="lazy" />${cap}</figure>` };
+        const ratio = imageRatio(src);
+        const set = webSrcset(src);
+        // La place de la photo est réservée avant qu'elle arrive : la page ne
+        // saute plus pendant la lecture. __SIZES__ est rempli par rangée.
+        const attrs = `${set ? ` srcset="${esc(set)}" sizes="__SIZES__"` : ""} style="aspect-ratio:${ratio.toFixed(4)}"`;
+        return { kind: "img", ratio, html: `<figure><img${attrs} src="${esc(src)}" alt="${esc(img[1])}" loading="lazy" decoding="async" />${cap}</figure>` };
       }
       // Vidéo du site (20/09) : une ligne seule avec le chemin du fichier,
       // par exemple /videos/journal/kyoto-fushimi.mp4, éventuellement suivie
@@ -345,8 +373,13 @@ export function renderMarkdown(md: string): string {
       const media = rows
         .map((row) => {
           const single = row.length === 1;
+          const rowRatio = row.reduce((sum, f) => sum + (f.ratio ?? 1), 0);
           return `<div class="row${single ? " single" : ""}">${row
-            .map((f) => f.html.replace("<figure", `<figure style="flex:${(f.ratio ?? 1).toFixed(4)} 1 0"`))
+            .map((f) =>
+              f.html
+                .replace("<figure", `<figure style="flex:${(f.ratio ?? 1).toFixed(4)} 1 0"`)
+                .replace("__SIZES__", rowSizes(f.ratio ?? 1, rowRatio, single)),
+            )
             .join("")}</div>`;
         })
         .join("");

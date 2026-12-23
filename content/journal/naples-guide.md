@@ -4,6 +4,7 @@ seoTitle: "Naples travel guide: two days of street photography"
 tile: Naples
 date: 2026-09-08
 section: travel
+shop: shy
 series: italy
 place: Naples, Italy
 cover: /images/journal/naples/basket-shop.jpg
@@ -106,7 +107,5 @@ More from Italy:
 - [Cefalù travel guide: a day trip from Palermo](/en/journal/cefalu-guide)
 - [Florence travel guide: sunrise over the city, the Boboli Gardens and vintage shopping](/en/journal/florence-guide)
 - [Lake Como travel guide: Varenna, Bellagio and Menaggio](/en/journal/lake-como-guide)
-
-Too shy to photograph strangers? So am I. I wrote [Shy With A Camera](/en/store/shy), my street photography guide for shy people.
 
 Affiliate disclosure: some links in this article are affiliate links. If you buy or book through them, I earn a small commission at no extra cost to you. [More](/en/affiliate-disclosure)

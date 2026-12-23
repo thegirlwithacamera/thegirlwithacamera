@@ -5,6 +5,7 @@ description: "My Ricoh GR III Diary Edition review after two years: size, speed,
 tile: Ricoh GR III
 date: 2026-09-06
 section: creator
+shop: street
 series: my-cameras
 cover: /images/journal/gear/ricoh-gr-iii-cover.jpg
 excerpt: My honest review of the Ricoh GR III Diary Edition, the pocket camera I have used since August 2024.
@@ -106,7 +107,6 @@ Small, fast, and with its recipes, the GR III Diary Edition lives up to its name
 
 [Shop the Ricoh GR IV, the successor of the GR III](https://www.amazon.com.be/dp/B0FN6C85CJ?tag=sandrinecppns-21)
 
-
 ## Shot on the GR III
 
 Most of the street photographs in these guides were taken with it:
@@ -115,7 +115,5 @@ Most of the street photographs in these guides were taken with it:
 - [Palermo travel guide](/en/journal/palermo-guide)
 - [Osaka travel guide](/en/journal/osaka-guide)
 - [Kyoto travel guide](/en/journal/kyoto-guide)
-
-My Lightroom preset, [Street](/en/store/street), is built on my in-camera Ricoh recipe.
 
 Affiliate disclosure: some links in this article are affiliate links. If you buy or book through them, I earn a small commission at no extra cost to you. [More](/en/affiliate-disclosure)

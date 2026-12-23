@@ -5,6 +5,7 @@ description: "Four days in Kyoto in November: the empty torii at sunrise, Ninenz
 tile: Kyoto
 date: 2026-09-20
 section: travel
+shop: street
 series: japan
 place: Kyoto, Japan
 cover: /images/journal/kyoto/pagoda-sunset.jpg
@@ -190,7 +191,6 @@ Yes, in the Takashimaya T8 building near Kawaramachi, with Kyoto exclusive desig
 **Is photography allowed in Gion?**
 Not in the private alleys, where it is banned and fined. The main streets are fine.
 
-
 ## Read next
 
 More from Japan:
@@ -199,7 +199,5 @@ More from Japan:
 - [Kawaguchiko travel guide: up at 4:30am to see Mount Fuji](/en/journal/kawaguchiko-guide)
 - [Nara travel guide: a day trip from Osaka, with the deer](/en/journal/nara-guide)
 - [Oi Racecourse flea market: one of Tokyo's biggest flea markets](/en/journal/oi-flea-market-guide)
-
-My signature edit is [Street](/en/store/street), my Lightroom preset for desktop and mobile.
 
 Affiliate disclosure: some links in this article are affiliate links. If you book through them, I earn a small commission at no extra cost to you. [More](/en/affiliate-disclosure)

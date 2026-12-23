@@ -6,6 +6,7 @@ import { allPosts, findPost, formatDate, renderMarkdown, extractFaq } from "@/li
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { PageHead } from "../../components/editorial";
+import ShopCard from "../ShopCard";
 import s from "../journal.module.css";
 
 interface Props {
@@ -53,6 +54,7 @@ export default async function PostPage({ params }: Props) {
         </div>
       )}
       <article className={s.body} dangerouslySetInnerHTML={{ __html: renderMarkdown(post.body) }} />
+      {post.shop && <ShopCard product={post.shop} />}
       <p className={s.back}><Link href="/en/journal">← All stories</Link></p>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org",

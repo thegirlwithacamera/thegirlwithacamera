@@ -16,7 +16,8 @@ excerpt: One sentence that makes people want to read.
 ```
 
 `title` et `date` sont obligatoires. Ajoute `draft: true` pour préparer un
-article sans le publier. Un fichier qui commence par `_` n'est jamais publié.
+article sans le publier. `shop: street` ou `shop: shy` ajoute l'encadré du
+produit à la fin de l'article. Un fichier qui commence par `_` n'est jamais publié.
 
 Ensuite, le texte :
 

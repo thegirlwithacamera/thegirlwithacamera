@@ -4,6 +4,7 @@ description: "Three days in Osaka in November: the castle, Dotonbori and the qui
 tile: Osaka
 date: 2026-09-19
 section: travel
+shop: street
 series: japan
 place: Osaka, Japan
 cover: /images/journal/osaka/red-lanterns.jpg
@@ -168,7 +169,5 @@ More from Japan:
 - [Kawaguchiko travel guide: up at 4:30am to see Mount Fuji](/en/journal/kawaguchiko-guide)
 - [Kyoto travel guide: sunrise at Fushimi Inari, and a bathhouse for lunch](/en/journal/kyoto-guide)
 - [Nara travel guide: a day trip from Osaka, with the deer](/en/journal/nara-guide)
-
-My signature edit is [Street](/en/store/street), my Lightroom preset for desktop and mobile.
 
 Affiliate disclosure: some links in this article are affiliate links. If you buy or book through them, I earn a small commission at no extra cost to you. [More](/en/affiliate-disclosure)
