@@ -3,13 +3,12 @@
 //
 // Mise en place le 20/09 : la bande montrait cinq photos du site avec des
 // liens de posts collés à la main. Elle montre maintenant les cinq derniers
-// posts du compte, lus par l'API officielle (Instagram API with Instagram
-// Login, compte Creator ou Business).
+// posts du compte.
 //
-// Le jeton vit dans la variable d'environnement INSTAGRAM_TOKEN sur Vercel.
-// Il dure 60 jours et se renouvelle tout seul (.github/workflows/
-// instagram-token.yml, une fois par semaine). Si le jeton manque, a expire
-// ou si Meta repond mal, on retombe sur INSTAGRAM_FALLBACK : la bande garde
+// Depuis le 23/12, le site n'a plus de jeton Instagram à lui : il lit une
+// adresse publique, en lecture seule, qui donne les derniers posts déjà
+// visibles sur le profil (image, lien, légende). Si elle ne répond pas ou si
+// une image est périmée, on retombe sur INSTAGRAM_FALLBACK : la bande garde
 // l'allure qu'elle a toujours eue, l'accueil ne casse jamais.
 // ─────────────────────────────────────────────────────────────
 
@@ -29,16 +28,16 @@ export const INSTAGRAM_FALLBACK: InstaTile[] = [
   { src: "/images/home/instagram/vending-machine-story.jpg", href: "https://www.instagram.com/p/DRaAAitjNuO/", alt: "A Vending Machine Story, by The Girl With A Camera" },
 ];
 
-type Media = {
-  id: string;
-  media_type: "IMAGE" | "VIDEO" | "CAROUSEL_ALBUM";
-  media_url?: string;
-  thumbnail_url?: string;
-  permalink: string;
-  caption?: string;
-};
+type Post = { image: string; lien: string; legende?: string };
 
-const FIELDS = "id,media_type,media_url,thumbnail_url,permalink,caption";
+const SOURCE = "https://tgwac-insta.thegirlwithacamera.workers.dev/derniers";
+
+// Les adresses d'images d'Instagram periment (parametre oe, en hexadecimal).
+// La page est gardee une heure : on demande une marge de six heures.
+function encoreValable(src: string): boolean {
+  const fin = parseInt(new URL(src).searchParams.get("oe") ?? "", 16) * 1000;
+  return !(fin < Date.now() + 6 * 3600 * 1000);
+}
 
 // La legende sert de texte alternatif. On prend la premiere ligne, sans les
 // hashtags, coupee court : c'est ce qu'un lecteur d'ecran doit entendre.
@@ -54,29 +53,22 @@ function altFromCaption(caption?: string): string {
 }
 
 export async function latestInstagramTiles(limit = 5): Promise<InstaTile[]> {
-  const token = process.env.INSTAGRAM_TOKEN;
-  if (!token) return INSTAGRAM_FALLBACK;
-
   try {
-    const url = `https://graph.instagram.com/me/media?fields=${FIELDS}&limit=${limit * 3}&access_token=${token}`;
-    const res = await fetch(url, { next: { revalidate: 3600 } });
+    const res = await fetch(SOURCE, {
+      next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(8000),
+    });
     if (!res.ok) return INSTAGRAM_FALLBACK;
 
-    const json: { data?: Media[] } = await res.json();
-    const tiles = (json.data ?? [])
-      .map((m): InstaTile | null => {
-        // Une video n'a pas de media_url affichable en vignette, on prend sa
-        // miniature. Un carrousel renvoie la premiere image.
-        const src = m.media_type === "VIDEO" ? m.thumbnail_url : m.media_url;
-        if (!src || !m.permalink) return null;
-        return {
-          src,
-          href: m.permalink,
-          alt: altFromCaption(m.caption),
-          reel: m.media_type === "VIDEO",
-        };
-      })
-      .filter((t): t is InstaTile => t !== null)
+    const json: { posts?: Post[] } = await res.json();
+    const tiles = (json.posts ?? [])
+      .filter((p) => p.image && p.lien && encoreValable(p.image))
+      .map((p): InstaTile => ({
+        src: p.image,
+        href: p.lien,
+        alt: altFromCaption(p.legende),
+        reel: p.lien.includes("/reel/"),
+      }))
       .slice(0, limit);
 
     // La bande est dessinee pour cinq vignettes exactement (la cinquieme est

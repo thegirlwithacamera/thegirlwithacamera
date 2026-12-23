@@ -5,7 +5,7 @@ import { latestInstagramTiles } from "@/lib/instagram";
 // L'accueil est une page statique (elle lit public/images avec fs au build),
 // donc elle ne peut pas aller chercher le flux elle-meme sans devenir une
 // page a la demande, ou public/ n'existe pas. Le flux passe donc par cette
-// route, generee au build et rafraichie toutes les heures. Un appel Meta par
+// route, generee au build et rafraichie toutes les heures. Un appel par
 // heure au maximum, quel que soit le trafic.
 export const dynamic = "force-static";
 export const revalidate = 3600;
