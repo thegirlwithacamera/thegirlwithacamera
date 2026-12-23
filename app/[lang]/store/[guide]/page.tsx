@@ -7,8 +7,8 @@ import s from "../pack-101/presets.module.css";
 import st from "../street/street.module.css";
 import { GUIDES } from "../guides";
 
-// Ajout du 23/12 : deux vraies pages du guide (public/store/<slug>-page-1.jpg
-// et -2.jpg, 910 px de large, entieres), le pack qui le contient et les
+// Ajout du 23/12 : une seule page du guide, l'introduction (choix de Sandrine, 23/12 :
+// ne pas reveler le contenu ; public/store/<slug>-page-1.jpg, 910 px, entiere), le pack qui le contient et les
 // questions avant d'acheter. Les packs n'ont pas d'extrait.
 const PACKS = ["beginner-pack", "build-pack"];
 const IN_PACK: Record<string, string> = {
@@ -77,9 +77,9 @@ export default async function GuidePage({ params }: Props) {
         </section>
         {!isPack && (
           <section className={st.section}>
-            <Display size="m" as="h2">Two pages from the guide</Display>
-            <div className={st.pages}>
-              {[1, 2].map((n) => (
+            <Display size="m" as="h2">A page from the guide</Display>
+            <div className={st.pages} style={{ gridTemplateColumns: "1fr", maxWidth: "420px" }}>
+              {[1].map((n) => (
                 <a key={n} href={`/store/${g.slug}-page-${n}.jpg`} target="_blank" rel="noopener" aria-label={`A page of ${g.name} (opens larger)`}>
                   <img src={`/store/${g.slug}-page-${n}.jpg`} alt={`A page of the guide ${g.name}`} width={910} height={1288} loading="lazy" />
                 </a>
