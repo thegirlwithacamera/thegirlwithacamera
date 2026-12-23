@@ -19,6 +19,8 @@ This article is the overview. Each part has its own guide in [my Store](/en/stor
 
 **A social media planner.** It posts for me, even when my computer is off.
 
+![My social media planner, built with Claude](/images/journal/claude/planner.jpg)
+
 **A content studio.** Claude prepares my reels, carousels, stories, TikToks, Shorts, Threads posts and pins. It learns from what works. I stay the one who decides.
 
 **A comment to DM machine.** Someone comments a keyword, they get my link in a DM with a button. It runs on Meta's official API, with no monthly fee.
