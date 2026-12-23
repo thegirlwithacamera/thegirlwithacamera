@@ -41,8 +41,8 @@ export default async function HomePage({ params }: Props) {
       film={FILM}
       filmVertical={FILM_VERTICAL}
       label="Aerial view of a village above a waterfall, Lake Como, filmed by Sandrine Ceuppens"
-      tl={<p>Brussels<br />Belgium</p>}
-      tr={<Link href="/en/about">The Girl With A Camera</Link>}
+      tl={<p>The Girl With A Camera</p>}
+      tr={<p>Sandrine Ceuppens</p>}
       br={
         <>
           {NAV_MORE.map((l) => (

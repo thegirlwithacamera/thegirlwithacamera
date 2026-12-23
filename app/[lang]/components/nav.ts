@@ -6,8 +6,11 @@ export const NAV = [
   { href: "/en/destinations", label: "Destinations" },
   { href: "/en/creator", label: "Brands" },
 ];
+// Choix de Sandrine (23/12) : la boutique entre dans le menu, le Journal
+// s'appelle Blog ici (son adresse ne change pas), et Contact sort : le
+// formulaire est sur About.
 export const NAV_MORE = [
-  { href: "/en/journal", label: "Journal" },
-  { href: "/en/about#contact", label: "Contact" },
   { href: "/en/about", label: "About" },
+  { href: "/en/store", label: "Store" },
+  { href: "/en/journal", label: "Blog" },
 ];
