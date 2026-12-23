@@ -2,21 +2,22 @@
 title: "Where to stay in Vienna: Altstadt Vienna"
 tile: Altstadt Vienna
 kind: stay
-date: 2026-09-19
+date: 2026-12-23
 section: travel
 series: austria
 place: Vienna, Austria
 cover: /images/portfolio/hospitality/altstadt-vienna/02-red-salon/2.jpg
 seoTitle: "Altstadt Vienna review: an art hotel in Spittelberg"
+description: "My stay at Altstadt Vienna: the Sari's Home suite, one of the best hotel breakfasts of my life, afternoon tea by the fireplace, and who this art hotel is for."
 excerpt: Two nights at Altstadt Vienna, the boutique hotel in Spittelberg where every room is different and the owner's art hangs on the walls.
-draft: true
+draft: false
 ---
 
 *I worked with Altstadt Vienna during this stay. The opinions and the photographs are my own.*
 
 We stayed two nights at Altstadt Vienna, in September 2026, during our four nights in the city.
 
-> À COMPLÉTER : en une ou deux phrases, ce que tu as ressenti en arrivant.
+I was very impressed. It is a very high-end hotel, and at the same time it is not intimidating, which is what makes it so pleasant.
 
 ## The hotel
 
@@ -42,7 +43,7 @@ Kirchengasse 41, in Spittelberg, in the 7th district, a five minute walk from th
 
 ## The room
 
-> À COMPLÉTER : ta chambre (nom ou numéro si tu l'as), ce qu'elle avait de particulier, la vue, le lit, la salle de bain.
+I had Sari's Home, which is a suite. It is yellow, with a huge living room, and the light pours into it. It was magnificent.
 
 ![Sari's Home](/images/portfolio/hospitality/altstadt-vienna/03-saris-home/4.jpg)
 
@@ -52,7 +53,7 @@ Kirchengasse 41, in Spittelberg, in the 7th district, a five minute walk from th
 
 ## Breakfast
 
-> À COMPLÉTER : servi où, jusqu'à quelle heure, ce qu'il y avait, ce que tu en as pensé.
+Incredible. I have nothing to say against it: it is one of the best hotel breakfasts I have had in my life.
 
 ![Breakfast cakes at Altstadt Vienna](/images/journal/vienna/altstadt-breakfast.jpg)
 
@@ -60,23 +61,23 @@ Kirchengasse 41, in Spittelberg, in the 7th district, a five minute walk from th
 
 Every afternoon, tea and homemade cake are served by the fireplace of the Red Salon, included for guests. Some afternoons there is a pianist. In the evening the same room serves drinks and small plates.
 
-> À COMPLÉTER : tu en as profité ? c'était comment ?
+I went, and it was lovely: sweets, cupcakes, tea and coffee.
 
 ## What I loved
 
-> À COMPLÉTER : trois choses maximum.
+- **The service.**
+- **The originality.** No two rooms alike, and art everywhere.
+- **The breakfast.**
 
 ## The downside
 
-> À COMPLÉTER : sois honnête, un vrai défaut, même petit.
+Not a real one. When I was there, the facade was being renovated and there was scaffolding on it, which was a bit of a pity. But that is not a flaw of the hotel.
 
 ## Who is it for?
 
-> À COMPLÉTER : pour qui, et pour qui non.
+For people who want to treat themselves. Even if you do not have a huge budget, it is a good place to experience luxury hospitality: Altstadt Vienna is a member of Small Luxury Hotels of the World, and you can also book it through Hilton.
 
 ## Practical
-
-**Price:** > À COMPLÉTER (fourchette par nuit)
 
 **Neighbourhood:** Spittelberg, a quiet grid of Biedermeier houses with small restaurants, five minutes from the museums.
 
@@ -88,7 +89,7 @@ Every afternoon, tea and homemade cake are served by the fireplace of the Red Sa
 Kirchengasse 41, in Spittelberg, in the 7th district.
 
 **Is Altstadt Vienna worth it?**
-> À COMPLÉTER
+For me, yes. The service, the originality of the rooms and the breakfast are what I remember most.
 
 **What makes Altstadt Vienna different?**
 It was founded by an art collector in 1991, in a 1902 townhouse. There are 62 rooms, each designed by a different creative, more than 400 contemporary artworks on the walls, and tea and homemade cake by the fireplace every afternoon.

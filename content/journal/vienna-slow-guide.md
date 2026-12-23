@@ -39,6 +39,8 @@ Kirchengasse 41, in Spittelberg. A boutique hotel in a historic building, a five
 
 ![Breakfast at Altstadt Vienna](/images/journal/vienna/altstadt-breakfast.jpg)
 
+[Read my full review of Altstadt Vienna](/en/journal/stay-altstadt-vienna)
+
 [Check prices and availability at Altstadt Vienna](https://www.kqzyfj.com/click-101884973-15734897?url=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fat%2Faltstadt-vienna.html)
 
 ### Hotel Rathaus Wein & Design, 8th district
