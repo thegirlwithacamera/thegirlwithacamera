@@ -33,6 +33,8 @@ export function productJsonLd({ path, name, description, price, images }: Produc
     name,
     description,
     url,
+    // Même identifiant que g:id dans app/pinterest-feed.xml.
+    sku: path.split("/").pop(),
     image: images.map((i) => `${site.url}${i}`),
     brand: { "@type": "Brand", name: site.tagline },
     offers: {
