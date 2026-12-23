@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { site } from "@/lib/site";
 import TrustLogos from "../components/TrustLogos";
+import { allTestimonials } from "../photographer/constants";
 import PrintButton from "./PrintButton";
 import s from "./media-kit.module.css";
 
@@ -56,7 +58,49 @@ const nf = new Intl.NumberFormat("en-GB");
 const n = (v: number | null | undefined) => (v === null || v === undefined ? "–" : nf.format(v));
 const compact = (v: number) => new Intl.NumberFormat("en-GB", { notation: "compact", maximumFractionDigits: 1 }).format(v);
 
-const GENRES: Record<string, string> = { F: "Women", M: "Men", U: "Not specified" };
+const GENRES: Record<string, string> = { F: "Women", M: "Men" };
+
+// Les commandes de 2026, en texte et par voyage, de la plus recente a la plus
+// ancienne. Pas de vignettes : la grille "Selected work" a ete retiree le 27/11.
+const YEAR_2026: { when: string; where: string; items: { label: string; href: string }[] }[] = [
+  {
+    when: "October",
+    where: "Japan",
+    items: [
+      { label: "Nishimuraya Hotel Shogetsutei", href: "/photographer/hospitality/nishimuraya" },
+      { label: "Mizuya, Miyazu", href: "/photographer/hospitality/mizuya" },
+      { label: "Lake Biwa, with Koke-Musu:inn", href: "/photographer/travel/otsu" },
+    ],
+  },
+  {
+    when: "September",
+    where: "Vienna and the night train to Lake Como",
+    items: [
+      { label: "Altstadt Vienna", href: "/photographer/hospitality/altstadt-vienna" },
+      { label: "Hotel Rathaus Wein & Design", href: "/photographer/hospitality/hotel-rathaus-wien" },
+      { label: "European Sleeper", href: "/destinations#european-sleeper" },
+    ],
+  },
+  {
+    when: "August",
+    where: "Germany and Austria by train",
+    items: [
+      { label: "Interrail", href: "/destinations#interrail" },
+      { label: "Graz Tourismus", href: "/photographer/travel/graz" },
+      { label: "Region Villach Tourismus", href: "/photographer/travel/villach" },
+      { label: "Naturel Dorf Schönleitn", href: "/photographer/hospitality/naturel-dorf-schonleitn" },
+      { label: "mk hotel München City", href: "/destinations#munich" },
+    ],
+  },
+  {
+    when: "July",
+    where: "Liège",
+    items: [
+      { label: "Van der Valk Sélys", href: "/photographer/restaurants/van-der-valk-selys" },
+      { label: "Cé·pages", href: "/photographer/restaurants/ce-pages" },
+    ],
+  },
+];
 
 const SERVICES = [
   { title: "Hotels & houses", text: "Photographs and a film made on the same visit, in natural light, with nothing staged." },
@@ -66,6 +110,11 @@ const SERVICES = [
 
 export default async function MediaKitPage() {
   const k = await getKit();
+  // Meta range a part les comptes qui n'indiquent pas leur genre (U). On calcule
+  // les parts sur les comptes qui l'indiquent, et le titre de la section le dit.
+  const stated = k ? k.genres.filter(([g]) => g !== "U") : [];
+  const statedTotal = stated.reduce((sum, [, v]) => sum + v, 0);
+  const genders = statedTotal > 0 ? stated.map(([g, v]): [string, number] => [g, (v / statedTotal) * 100]) : [];
   const maj = k ? new Date(k.releve).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : null;
 
   return (
@@ -112,24 +161,24 @@ export default async function MediaKitPage() {
         )}
       </section>
 
-      {k && (k.ages.length > 0 || k.genres.length > 0) && (
+      {k && (k.ages.length > 0 || genders.length > 0) && (
         <section className={`${s.block} ${s.audience}`}>
           <div>
             <h2 className={s.label}>Audience by age</h2>
             {k.ages.filter(([, v]) => v >= 1).map(([a, v]) => (
               <div key={a} className={s.bar}>
                 <span className={s.barName}>{a}</span>
-                <span className={s.barTrack}><span style={{ width: `${Math.min(100, v * 2)}%` }} /></span>
+                <span className={s.barTrack}><span style={{ width: `${Math.min(100, v)}%` }} /></span>
                 <span className={s.barValue}>{Math.round(v)}%</span>
               </div>
             ))}
           </div>
           <div>
-            <h2 className={s.label}>Audience by gender</h2>
-            {k.genres.map(([g, v]) => (
+            <h2 className={s.label}>Audience by gender, where stated</h2>
+            {genders.map(([g, v]) => (
               <div key={g} className={s.bar}>
                 <span className={s.barName}>{GENRES[g] ?? g}</span>
-                <span className={s.barTrack}><span style={{ width: `${Math.min(100, v * 2)}%` }} /></span>
+                <span className={s.barTrack}><span style={{ width: `${Math.min(100, v)}%` }} /></span>
                 <span className={s.barValue}>{Math.round(v)}%</span>
               </div>
             ))}
@@ -140,6 +189,42 @@ export default async function MediaKitPage() {
       <section className={s.block}>
         <h2 className={s.label}>They trusted me</h2>
         <TrustLogos lang="en" hideLabel />
+      </section>
+
+      <section className={s.block}>
+        <h2 className={s.label}>Commissions and stays, 2026</h2>
+        <dl className={s.year}>
+          {YEAR_2026.map((y) => (
+            <div key={y.when} className={s.yearRow}>
+              <dt>
+                {y.when}
+                <span>{y.where}</span>
+              </dt>
+              <dd>
+                {y.items.map((x) => (
+                  <Link key={x.href} href={`/en${x.href}`}>{x.label}</Link>
+                ))}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className={s.block}>
+        <h2 className={s.label}>In their words</h2>
+        <div className={s.quotes}>
+          {allTestimonials().map(({ t }) => (
+            <figure key={t.company}>
+              <blockquote>{t.quote.en}</blockquote>
+              <figcaption>
+                {t.author}, {t.role.en}, {t.company}
+                {t.links?.map((l) => (
+                  <a key={l.href} href={l.href} target="_blank" rel="noopener">{l.label}</a>
+                ))}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
       </section>
 
       <section className={s.block}>

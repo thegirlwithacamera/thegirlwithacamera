@@ -215,6 +215,85 @@
   margin-top: 8px;
 }
 
+.year {
+  margin: 18px 0 0;
+}
+
+.yearRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  break-inside: avoid;
+}
+
+.yearRow:last-child {
+  border-bottom: 0;
+}
+
+.yearRow dt {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+.yearRow dt span {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--stone);
+  margin-top: 4px;
+}
+
+.yearRow dd {
+  margin: 0;
+}
+
+.yearRow dd a {
+  display: block;
+  padding: 4px 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.yearRow dd a:hover {
+  color: var(--brick);
+}
+
+.quotes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  margin-top: 18px;
+}
+
+.quotes figure {
+  margin: 0;
+  break-inside: avoid;
+}
+
+.quotes blockquote {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+.quotes figcaption {
+  margin-top: 12px;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--stone);
+}
+
+.quotes figcaption a {
+  display: inline-block;
+  margin-left: 12px;
+  color: var(--brick);
+}
+
 .services {
   display: grid;
   grid-template-columns: 1fr;
@@ -309,6 +388,14 @@
   }
   .work {
     grid-template-columns: repeat(3, 1fr);
+  }
+  .yearRow {
+    grid-template-columns: 280px 1fr;
+    gap: 44px;
+  }
+  .quotes {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 48px;
   }
   .services {
     grid-template-columns: repeat(3, 1fr);
