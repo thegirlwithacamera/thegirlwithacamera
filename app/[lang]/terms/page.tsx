@@ -31,7 +31,7 @@ export default async function TermsPage({ params }: Props) {
       <article className={s.body}>
         <section className="section">
           <div className="text">
-            <p>Last updated: 28 November 2026.</p>
+            <p>Last updated: 26 December 2026.</p>
             <p>
               This site is run by Sandrine Ceuppens, a photographer and filmmaker based in Brussels,
               Belgium, working as The Girl With A Camera. By using it, you agree to these terms.
@@ -48,7 +48,8 @@ export default async function TermsPage({ params }: Props) {
             <p>
               Presets, LUTs and guides are digital products for your personal and professional
               work. You may not resell, share or redistribute the files. Purchases are handled by
-              Gumroad, under its own terms.
+              Gumroad, under its own terms. You can ask for a refund within 7 days: see{" "}
+              <Link href="/en/refunds">refunds and delivery</Link>.
             </p>
 
             <h2>The Girl with a Camera Planner</h2>

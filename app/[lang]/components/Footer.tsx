@@ -49,7 +49,7 @@ export default function Footer() {
         ))}
       </nav>}
       <div className={s.bottom}>
-        <p className={s.copy}>© {new Date().getFullYear()} Sandrine Ceuppens · Brussels · <Link href="/en/privacy-policy">Privacy</Link> · <Link href="/en/terms">Terms</Link></p>
+        <p className={s.copy}>© {new Date().getFullYear()} Sandrine Ceuppens · Brussels · <Link href="/en/privacy-policy">Privacy</Link> · <Link href="/en/terms">Terms</Link> · <Link href="/en/refunds">Refunds</Link></p>
         <a href="mailto:hello@thegirlwithacamera.com" className={s.mail}>hello@thegirlwithacamera.com</a>
       </div>
     </footer>

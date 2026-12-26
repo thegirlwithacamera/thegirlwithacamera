@@ -50,7 +50,7 @@ export default async function HomePage({ params }: Props) {
           ))}
           {/* Liens legaux discrets, demandes pour l'audit de l'API YouTube (02/12). */}
           <span style={{ fontSize: "0.62em", opacity: 0.75, marginTop: "0.6em" }}>
-            <Link href="/en/privacy-policy">Privacy</Link> · <Link href="/en/terms">Terms</Link>
+            <Link href="/en/privacy-policy">Privacy</Link> · <Link href="/en/terms">Terms</Link> · <Link href="/en/refunds">Refunds</Link>
           </span>
         </>
       }

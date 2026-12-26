@@ -32,6 +32,7 @@ const ITEMS: StoreItem[] = [
 
 const FAQ = [
   ["How do I get my purchase?", "Right after you pay, as a download and by email. Payment and delivery go through Gumroad."],
+  ["Can I get a refund?", "Yes, within 7 days of your purchase. Write to hello@thegirlwithacamera.com with the email address you used to pay."],
   ["Which language are the guides in?", "English. Shy With A Camera also has a recap page in French."],
   ["What does Street work with?", "Lightroom and Lightroom Classic on your computer, and the free Lightroom app on your phone. The PDF guide that comes with it explains the install step by step."],
   ["Do I need to code for the Claude guides?", "No. Claude writes the code. The guides give you the exact requests to make, step by step."],

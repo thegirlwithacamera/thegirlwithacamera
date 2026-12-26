@@ -43,6 +43,13 @@ export function productJsonLd({ path, name, description, price, images }: Produc
       price: priceAmount(price),
       priceCurrency: "EUR",
       availability: "https://schema.org/InStock",
+      // Même règle que la page /refunds.
+      hasMerchantReturnPolicy: {
+        "@type": "MerchantReturnPolicy",
+        returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+        merchantReturnDays: 7,
+        merchantReturnLink: `${site.url}/en/refunds`,
+      },
     },
   });
 }
